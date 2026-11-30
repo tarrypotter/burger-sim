@@ -1107,11 +1107,11 @@ let bossTab = 'open';
 const TABS = [['open', '영업'], ['loan', '대출'], ['price', '가격'], ['stock', '재고'], ['staff', '직원'], ['review', '리뷰']];
 const recipeCost = id => MENU[id].recipe.reduce((a, x) => a + ING[x].cost, 0);
 const capacity = () => {
-  const base = state.staff.length ? state.staff.reduce((a, s) => a + 20 + s.skill * 4, 0) : 12;
+  const base = state.staff.length ? state.staff.reduce((a, s) => a + 24 + s.skill * 4, 0) : 14;
   return Math.round(base * (1 + (state.grill - 1) * 0.4));
 };
 const priceRatio = () => DATA.menus.reduce((a, m) => a + state.prices[m.id] / m.price, 0) / DATA.menus.length;
-const demandBase = () => Math.round((18 + state.rep * 0.35) * Math.pow(priceRatio(), -1.6));
+const demandBase = () => Math.round((16 + state.rep * 0.33) * Math.pow(priceRatio(), -1.6));
 const wages = () => state.staff.reduce((a, s) => a + s.wage * DATA.dayHours, 0);
 /* ---------- 대출 ---------- */
 const LOAN = DATA.loan;
@@ -1157,7 +1157,7 @@ const BOSS = {
           <tr><td>월세 하루치</td><td class="neg">-${won(DATA.rent)}</td></tr>
           ${state.loan > 0 ? `<tr><td>대출 이자 (하루 ${LOAN_RATE}%)</td><td class="neg">-${won(loanInterest())}</td></tr>` : ''}
         </tbody></table>
-        ${dem > cap ? '<p class="neg fw-bold mt-2 mb-0" style="font-size:14px">손님이 받을 수 있는 수보다 많아요. 직원을 더 뽑거나 그릴을 바꿔 보세요.</p>' : ''}
+        ${dem > cap ? '<p class="fw-bold mt-2 mb-0" style="font-size:14px">자리가 모자라 몇 명은 그냥 돌아가요. 직원을 더 뽑거나 그릴을 올리면 더 받을 수 있어요.</p>' : ''}
         ${state.cash < wages() + DATA.rent + loanInterest() ? '<p class="neg fw-bold mt-2 mb-0" style="font-size:14px">현금이 부족해 인건비·월세를 못 낼 수 있어요. 대출 탭에서 빌려 버틸 수 있어요.</p>' : ''}
       </div>
       <button class="btn btn-ketchup w-100 py-3 fs-5 mb-3" type="button" data-act="openday" id="openBtn">${state.day}일차 영업 시작</button>
@@ -1223,7 +1223,7 @@ const BOSS = {
   },
   staff() {
     return `<h3 class="fs-6 fw-bold mb-2">지금 일하는 직원 (${state.staff.length}/4)</h3>
-      <div class="paper mb-4">${state.staff.length ? state.staff.map(s => `<div class="row-item"><span style="font-size:26px" aria-hidden="true">🧑‍🍳</span><div class="grow"><b>${esc(s.name)} <span class="skill">${skillDots(s.skill)}</span></b><small>시급 ${won(s.wage)} · 하루 ${won(s.wage * DATA.dayHours)}</small></div><button class="btn btn-line btn-sm" type="button" data-act="fire" data-id="${s.id}">내보내기</button></div>`).join('') : '<div class="row-item muted">직원이 없어요. 사장님 혼자 하루 12명만 받을 수 있어요.</div>'}</div>
+      <div class="paper mb-4">${state.staff.length ? state.staff.map(s => `<div class="row-item"><span style="font-size:26px" aria-hidden="true">🧑‍🍳</span><div class="grow"><b>${esc(s.name)} <span class="skill">${skillDots(s.skill)}</span></b><small>시급 ${won(s.wage)} · 하루 ${won(s.wage * DATA.dayHours)}</small></div><button class="btn btn-line btn-sm" type="button" data-act="fire" data-id="${s.id}">내보내기</button></div>`).join('') : '<div class="row-item muted">직원이 없어요. 사장님 혼자 하루 14명만 받을 수 있어요.</div>'}</div>
       <h3 class="fs-6 fw-bold mb-2">지원자</h3>
       <div class="paper">${state.candidates.length ? state.candidates.map(c => `<div class="row-item"><span style="font-size:26px" aria-hidden="true">🙋</span><div class="grow"><b>${esc(c.name)} <span class="skill">${skillDots(c.skill)}</span></b><small>희망 시급 ${won(c.wage)}</small></div><button class="btn btn-ketchup btn-sm" type="button" data-act="hire" data-id="${c.id}">뽑기</button></div>`).join('') : '<div class="row-item muted">오늘 지원자를 다 봤어요. 내일 새 지원자가 와요.</div>'}</div>
       <p class="muted mt-2" style="font-size:13px">실력이 높을수록 실수가 적고 손님을 더 많이 받아요.</p>`;

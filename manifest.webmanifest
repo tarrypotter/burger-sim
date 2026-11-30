@@ -1,0 +1,21 @@
+{
+  "name": "오늘도 버거집 - 사장·손님·알바 시뮬레이터",
+  "short_name": "오늘도 버거집",
+  "description": "햄버거 가게를 알바, 손님, 사장 세 가지 입장에서 플레이하는 시뮬레이터예요.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "id": "/burger-sim/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#E6EFEA",
+  "theme_color": "#D93A2B",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

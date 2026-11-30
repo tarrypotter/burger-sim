@@ -6,13 +6,20 @@
 <meta name="theme-color" content="#D93A2B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="오늘도 버거집">
+<meta name="application-name" content="오늘도 버거집">
 <title>오늘도 버거집 - 사장·손님·알바 시뮬레이터</title>
 <meta name="description" content="햄버거 가게를 알바, 손님, 사장 세 가지 입장에서 플레이하는 시뮬레이터예요.">
 <meta property="og:title" content="오늘도 버거집">
 <meta property="og:description" content="주문받고, 사 먹고, 가게를 굴려 보세요. 세 역할이 같은 가게를 공유해요.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,27 +42,33 @@ input,textarea{-webkit-user-select:text;user-select:text;font-size:16px}
   background-color:var(--tile);
   background-image:linear-gradient(var(--grout) 2px,transparent 2px),linear-gradient(90deg,var(--grout) 2px,transparent 2px);
   background-size:36px 36px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+/* inline svg icons (아이콘 폰트 의존 제거) */
+.ico{width:1em;height:1em;display:block;fill:currentColor;flex:0 0 auto;pointer-events:none}
 /* top bar */
 .topbar{flex:0 0 auto;height:var(--top);padding-top:env(safe-area-inset-top);background:var(--ketchup);color:#fff;
-  display:flex;align-items:center;gap:6px;padding-left:8px;padding-right:12px;position:relative;z-index:5}
+  display:flex;align-items:center;gap:4px;padding-left:8px;padding-right:10px;position:relative;z-index:5}
 .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;
   background:radial-gradient(circle at 10px 0,var(--ketchup) 9px,transparent 9.5px) repeat-x;background-size:20px 10px}
-.topbar h1{font-family:var(--display);font-weight:400;font-size:21px;margin:0;letter-spacing:-.01em;flex:1}
-.icon-btn{width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;font-size:22px}
+.topbar h1{font-family:var(--display);font-weight:400;font-size:21px;margin:0;letter-spacing:-.01em;flex:1;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;font-size:22px;padding:0}
+.icon-btn .ico{width:22px;height:22px}
 .icon-btn:active{background:rgba(255,255,255,.18)}
 .icon-btn:focus-visible,.btn:focus-visible,.navbtn:focus-visible,.ing:focus-visible,.role:focus-visible,.menu-item:focus-visible,.star:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
 .icon-btn[hidden]{display:none}
-.top-chip{font-size:13px;font-weight:700;background:rgba(0,0,0,.18);border-radius:99px;padding:3px 10px;font-variant-numeric:tabular-nums}
+#soundBtn{width:38px;height:38px;flex:0 0 auto}
+#soundBtn .ico{width:20px;height:20px}
+#soundBtn[aria-pressed="true"] .ico{opacity:.65}
+.top-chip{font-size:13px;font-weight:700;background:rgba(0,0,0,.18);border-radius:99px;padding:3px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* scroll area */
 main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:22px 16px 24px;position:relative}
 .screen[hidden]{display:none!important}
 /* bottom nav */
 .bottomnav{flex:0 0 auto;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);background:var(--paper);border-top:2px solid var(--ink);
   display:grid;grid-template-columns:repeat(4,1fr);z-index:5}
-.navbtn{border:0;background:none;color:#7A6F64;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:600}
-.navbtn i{font-size:21px;line-height:1}
+.navbtn{border:0;background:none;color:#7A6F64;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:600;padding:0}
+.navbtn .ico{width:21px;height:21px}
 .navbtn[aria-current="page"]{color:var(--ketchup)}
-.navbtn[aria-current="page"] i{transform:translateY(-1px)}
 /* type */
 .display{font-family:var(--display);font-weight:400;letter-spacing:-.01em;line-height:1.15}
 .muted{color:#6E6459}
@@ -122,7 +135,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .hud span{font-size:11px;opacity:.75}
 .hud .warn{background:var(--ketchup)}
 .patience{height:8px;background:#EEE7DA;border-radius:99px;overflow:hidden;margin-top:10px}
-.patience i{display:block;height:100%;background:var(--pickle);border-radius:99px;transform-origin:left;transition:background .3s}
+.patience i{display:block;height:100%;background:var(--pickle);border-radius:99px;transform-origin:left;transition:background .3s;will-change:transform}
 .patience.low i{background:var(--ketchup)}
 .steps{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
 .steps li{font-size:13px;font-weight:600;border:1.5px solid var(--line);border-radius:8px;padding:2px 8px 2px 4px;display:flex;align-items:center;gap:5px;background:#fff}
@@ -131,12 +144,13 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .steps li.done em{background:var(--pickle);color:#fff}
 .steps li.bad{border-color:var(--ketchup);background:#FBE9E6}
 .note{display:inline-block;background:var(--mustard);font-weight:800;border-radius:6px;padding:1px 8px;margin-top:6px;font-size:14px}
+.note[hidden]{display:none}
 .plate-wrap{position:relative;height:178px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;margin:12px 0 6px}
 .plate-wrap .stack{max-height:160px}
 .plate{width:240px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--ink);margin-top:-6px;flex:0 0 auto}
 .plate-sides{position:absolute;right:8px;bottom:22px;display:flex;flex-direction:column;gap:4px;font-size:30px}
-.flash{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;white-space:nowrap;
-  font-family:var(--display);font-size:26px;padding:6px 16px;border-radius:12px;border:2px solid var(--ink);background:#fff;transition:opacity .2s,transform .25s var(--spring)}
+.flash{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;white-space:normal;text-align:center;line-height:1.25;
+  font-family:var(--display);font-size:24px;padding:6px 16px;border-radius:12px;border:2px solid var(--ink);background:#fff;transition:opacity .2s,transform .25s var(--spring);will-change:transform,opacity;max-width:92%}
 .flash.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .flash.good{background:#EAF4E6;color:var(--pickle)}
 .flash.bad{background:#FBE9E6;color:var(--ketchup-d)}
@@ -148,7 +162,8 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .ing[aria-pressed="true"]{background:#FFF2CC;border-color:var(--ketchup)}
 .ing:disabled{opacity:.4}
 .actions{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:14px}
-.actions .btn{padding:13px 0;font-size:17px}
+.actions .btn{padding:13px 0;font-size:17px;display:flex;align-items:center;justify-content:center;gap:6px}
+.actions .btn .ico{width:20px;height:20px}
 /* guest */
 .wallet{display:flex;align-items:center;gap:12px;padding:14px 16px}
 .wallet b{font-size:24px}
@@ -157,7 +172,8 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .menu-item .pic{height:64px;display:flex;align-items:flex-end;justify-content:center}
 .menu-item b{font-size:17px}
 .menu-item .price{font-weight:800;color:var(--ketchup-d)}
-.cartbar{position:sticky;bottom:0;margin:16px -16px -24px;padding:12px 16px calc(12px);background:linear-gradient(transparent,var(--tile) 30%)}
+.cartbar{position:sticky;bottom:0;margin:16px -16px -24px;padding:12px 16px;background:linear-gradient(rgba(230,239,234,0),var(--tile) 32%)}
+.cartbar:empty{display:none}
 .opt{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #EEE7DA;font-weight:600}
 .opt input{width:22px;height:22px;accent-color:var(--ketchup)}
 .opt span.ms-auto{font-weight:700;color:#6E6459}
@@ -210,10 +226,23 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15.2 4.6 8.4 12l6.8 7.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M11.4 3.1a1 1 0 0 1 1.2 0l8.3 6.6a1 1 0 0 1-.6 1.8H19v8.1a1 1 0 0 1-1 1h-4.2v-5.4h-3.6V20.6H6a1 1 0 0 1-1-1v-8.1H3.1a1 1 0 0 1-.6-1.8z"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12.9 1.8c.2 2 .8 3.4 2 4.8 2 2.4 4.4 4.4 4.4 8a7.3 7.3 0 0 1-14.6 0c0-2.2.9-3.9 2.3-5.4.3 1.1.8 1.9 1.6 2.5.2-3.1.6-6.6 4.3-9.9z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M8 7.2V5.6a4 4 0 0 1 8 0v1.6h3.1a.9.9 0 0 1 .9 1l-1.1 11.7a1.4 1.4 0 0 1-1.4 1.3H6.5a1.4 1.4 0 0 1-1.4-1.3L4 8.2a.9.9 0 0 1 .9-1zm2 0h4V5.6a2 2 0 0 0-4 0zm2 4.1c-1.1-1.3-3.2-.7-3.2 1.1 0 1.7 3.2 3.6 3.2 3.6s3.2-1.9 3.2-3.6c0-1.8-2.1-2.4-3.2-1.1z"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3.2 3.6h17.6l-.9 4.1a2.6 2.6 0 0 1-4.8.7 2.6 2.6 0 0 1-4.4 0 2.6 2.6 0 0 1-4.8-.7zM5 9.9V19a1.6 1.6 0 0 0 1.6 1.6h3.1v-4.4h4.6v4.4h3.1A1.6 1.6 0 0 0 19 19V9.9a4.1 4.1 0 0 1-4.5-1 4.1 4.1 0 0 1-5 0 4.1 4.1 0 0 1-4.5 1z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M9.2 3h5.6l1 2.1H20v2.2H4V5.1h4.2zM5.8 8.6h12.4l-.9 11.1a1.7 1.7 0 0 1-1.7 1.6H8.4a1.7 1.7 0 0 1-1.7-1.6z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.7 4.3 12 10.6l6.3-6.3 1.4 1.4L13.4 12l6.3 6.3-1.4 1.4L12 13.4l-6.3 6.3-1.4-1.4L10.6 12 4.3 5.7z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.4h3.2L12 5.5a.8.8 0 0 1 1.3.7v11.6a.8.8 0 0 1-1.3.7L7.2 14.6H4a.8.8 0 0 1-.8-.8V10.2a.8.8 0 0 1 .8-.8z"/><path d="M16.2 8.4a5 5 0 0 1 0 7.2M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.4h3.2L12 5.5a.8.8 0 0 1 1.3.7v11.6a.8.8 0 0 1-1.3.7L7.2 14.6H4a.8.8 0 0 1-.8-.8V10.2a.8.8 0 0 1 .8-.8z"/><path d="M16.2 9.6l5.2 5.2M21.4 9.6l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
 <div class="app" id="app">
   <header class="topbar">
-    <button class="icon-btn" id="backBtn" type="button" aria-label="뒤로 가기" hidden><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+    <button class="icon-btn" id="backBtn" type="button" aria-label="뒤로 가기" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg></button>
     <h1 id="title">오늘도 버거집</h1>
+    <button class="icon-btn" id="soundBtn" type="button" aria-label="효과음 끄기" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sound"></use></svg></button>
     <span class="top-chip" id="topChip"></span>
   </header>
 
@@ -225,10 +254,10 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
   </main>
 
   <nav class="bottomnav" aria-label="메뉴">
-    <button class="navbtn" type="button" data-go="home"><i class="bi bi-house-door-fill" aria-hidden="true"></i>홈</button>
-    <button class="navbtn" type="button" data-go="work"><i class="bi bi-fire" aria-hidden="true"></i>알바</button>
-    <button class="navbtn" type="button" data-go="guest"><i class="bi bi-bag-heart-fill" aria-hidden="true"></i>손님</button>
-    <button class="navbtn" type="button" data-go="boss"><i class="bi bi-shop" aria-hidden="true"></i>사장</button>
+    <button class="navbtn" type="button" data-go="home"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg>홈</button>
+    <button class="navbtn" type="button" data-go="work"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-fire"></use></svg>알바</button>
+    <button class="navbtn" type="button" data-go="guest"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bag"></use></svg>손님</button>
+    <button class="navbtn" type="button" data-go="boss"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shop"></use></svg>사장</button>
   </nav>
 
   <div class="toast-lite" id="toast" role="status" aria-live="polite"></div>
@@ -255,7 +284,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 <script type="application/json" id="game-data">
 {
   "start": { "cash": 300000, "wallet": 15000, "rep": 60 },
-  "shift": { "seconds": 90, "wage": 10000 },
+  "shift": { "seconds": 100, "wage": 12000 },
   "rent": 50000,
   "dayHours": 8,
   "grillCost": [0, 200000, 400000],
@@ -274,15 +303,15 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
     { "id": "cola", "name": "콜라", "cost": 300, "stock": 50, "layer": false, "icon": "🥤" }
   ],
   "menus": [
-    { "id": "classic", "name": "클래식 버거", "price": 5500, "pop": 3, "desc": "양상추와 토마토, 기본에 충실한 맛",
+    { "id": "classic", "name": "클래식 버거", "price": 5500, "pop": 3, "unlock": 1, "desc": "양상추와 토마토, 기본에 충실한 맛",
       "recipe": ["bun_bottom", "patty", "lettuce", "tomato", "sauce", "bun_top"] },
-    { "id": "cheese", "name": "치즈버거", "price": 6000, "pop": 3, "desc": "녹은 치즈에 피클과 양파",
+    { "id": "cheese", "name": "치즈버거", "price": 6000, "pop": 3, "unlock": 1, "desc": "녹은 치즈에 피클과 양파",
       "recipe": ["bun_bottom", "patty", "cheese", "pickle", "onion", "bun_top"] },
-    { "id": "double", "name": "더블 치즈버거", "price": 7900, "pop": 2, "desc": "패티 두 장, 치즈 두 장",
+    { "id": "double", "name": "더블 치즈버거", "price": 7900, "pop": 2, "unlock": 3, "desc": "패티 두 장, 치즈 두 장",
       "recipe": ["bun_bottom", "patty", "cheese", "patty", "cheese", "bun_top"] },
-    { "id": "bacon", "name": "베이컨 버거", "price": 7500, "pop": 2, "desc": "바삭한 베이컨과 특제 소스",
+    { "id": "bacon", "name": "베이컨 버거", "price": 7500, "pop": 2, "unlock": 4, "desc": "바삭한 베이컨과 특제 소스",
       "recipe": ["bun_bottom", "patty", "bacon", "cheese", "lettuce", "sauce", "bun_top"] },
-    { "id": "veggie", "name": "채소 버거", "price": 5000, "pop": 1, "desc": "고기 없이 채소만 가득",
+    { "id": "veggie", "name": "채소 버거", "price": 5000, "pop": 1, "unlock": 2, "desc": "고기 없이 채소만 가득",
       "recipe": ["bun_bottom", "lettuce", "tomato", "onion", "pickle", "sauce", "bun_top"] }
   ],
   "sides": [
@@ -317,6 +346,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ico = n => `<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-${n}"></use></svg>`;
 
 function makeCandidates() {
   const used = new Set(state ? state.staff.map(s => s.name) : []);
@@ -344,6 +374,126 @@ if (!state || !state.prices) state = freshState();
 if (!state.candidates.length) state.candidates = makeCandidates();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 save();
+
+/* ---------- 효과음 (Web Audio API) ---------- */
+const Sound = (() => {
+  const MUTE_KEY = 'burgerSim.muted';
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ctx = null, master = null;
+  let muted = (() => { try { return localStorage.getItem(MUTE_KEY) === '1'; } catch (e) { return false; } })();
+  const live = () => ctx && !muted;
+  function ensure() {
+    if (!AC) return null;
+    if (!ctx) {
+      try { ctx = new AC(); } catch (e) { return null; }
+      master = ctx.createGain();
+      master.gain.value = muted ? 0 : 0.4;
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function tone(o) {
+    if (!live()) return;
+    const t0 = ctx.currentTime + (o.delay || 0);
+    const dur = o.dur || 0.15;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = o.type || 'sine';
+    osc.frequency.setValueAtTime(o.freq, t0);
+    if (o.to) osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.to), t0 + dur);
+    const peak = o.gain == null ? 0.2 : o.gain;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(peak, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(master);
+    osc.start(t0); osc.stop(t0 + dur + 0.03);
+  }
+  function noise(o) {
+    if (!live()) return;
+    const dur = o.dur || 0.16;
+    const t0 = ctx.currentTime + (o.delay || 0);
+    const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const flt = ctx.createBiquadFilter();
+    flt.type = o.filter || 'lowpass';
+    flt.frequency.setValueAtTime(o.freq || 1400, t0);
+    if (o.to) flt.frequency.exponentialRampToValueAtTime(Math.max(60, o.to), t0 + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(o.gain == null ? 0.2 : o.gain, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(flt); flt.connect(g); g.connect(master);
+    src.start(t0); src.stop(t0 + dur + 0.02);
+  }
+  return {
+    unlock() { ensure(); },
+    get muted() { return muted; },
+    setMuted(v) {
+      muted = !!v;
+      try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch (e) {}
+      if (master) master.gain.value = muted ? 0 : 0.4;
+      if (!muted) ensure();
+    },
+    /* 재료 쌓기: 쌓은 높이에 따라 살짝 올라가는 챱/팝 */
+    tap(depth) {
+      const d = Math.min(depth || 1, 12);
+      tone({ type: 'triangle', freq: 420 + d * 42, to: 760 + d * 46, dur: 0.085, gain: 0.16 });
+      noise({ dur: 0.045, freq: 3800, filter: 'highpass', gain: 0.07 });
+    },
+    /* 사이드 담기/빼기 */
+    pop() { tone({ type: 'sine', freq: 780, to: 1240, dur: 0.1, gain: 0.16 }); },
+    /* 완벽 서빙: 두 음 벨 */
+    perfect() {
+      tone({ freq: 880, dur: 0.5, gain: 0.17 });
+      tone({ freq: 1318, dur: 0.45, gain: 0.12, delay: 0.07 });
+      tone({ freq: 1760, dur: 0.4, gain: 0.07, delay: 0.14 });
+    },
+    /* 서빙은 됐지만 아쉬움 */
+    ok() {
+      tone({ type: 'triangle', freq: 660, dur: 0.16, gain: 0.16 });
+      tone({ type: 'triangle', freq: 990, dur: 0.2, gain: 0.1, delay: 0.09 });
+    },
+    /* 실수 */
+    fail() {
+      tone({ type: 'sawtooth', freq: 240, to: 110, dur: 0.26, gain: 0.11 });
+      noise({ dur: 0.12, freq: 700, gain: 0.1 });
+    },
+    /* 버리기 */
+    dump() { noise({ dur: 0.22, freq: 1100, to: 260, gain: 0.16 }); },
+    /* 손님 등장 */
+    order() {
+      tone({ freq: 740, dur: 0.12, gain: 0.13 });
+      tone({ freq: 988, dur: 0.16, gain: 0.11, delay: 0.1 });
+    },
+    /* 영업 정산 */
+    cash() {
+      tone({ type: 'triangle', freq: 1046, dur: 0.26, gain: 0.13 });
+      tone({ type: 'triangle', freq: 1318, dur: 0.26, gain: 0.11, delay: 0.09 });
+      tone({ type: 'triangle', freq: 1568, dur: 0.34, gain: 0.09, delay: 0.18 });
+    },
+    ui() { tone({ type: 'square', freq: 340, dur: 0.04, gain: 0.05 }); }
+  };
+})();
+document.addEventListener('pointerdown', () => Sound.unlock(), { passive: true, once: true });
+document.addEventListener('keydown', () => Sound.unlock(), { once: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) Sound.unlock(); });
+
+const soundBtn = $('#soundBtn');
+function syncSoundBtn() {
+  const m = Sound.muted;
+  soundBtn.setAttribute('aria-pressed', m ? 'true' : 'false');
+  soundBtn.setAttribute('aria-label', m ? '효과음 켜기' : '효과음 끄기');
+  soundBtn.firstElementChild.firstElementChild.setAttribute('href', m ? '#i-mute' : '#i-sound');
+}
+soundBtn.addEventListener('click', () => {
+  Sound.setMuted(!Sound.muted);
+  syncSoundBtn();
+  if (!Sound.muted) Sound.pop();
+});
+syncSoundBtn();
 
 /* ---------- 공통 UI ---------- */
 function layersHTML(list, dropFrom = Infinity) {
@@ -407,23 +557,14 @@ function topChip(text) { $('#topChip').textContent = text; }
 $('#backBtn').addEventListener('click', () => {
   if (navStack.length > 1) history.back(); else { location.replace('#home'); }
 });
-document.querySelector('.bottomnav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+document.querySelector('.bottomnav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { Sound.ui(); go(b.dataset.go); } });
 
-/* ---------- 확대 막기 ---------- */
+/* ---------- 확대 막기 ----------
+   전역 touchstart/touchend(passive:false)는 스크롤 시작을 매번 JS로 넘겨
+   모바일에서 스크롤이 끊기는 주범이었다. 여기서는 제스처 이벤트만 막는다. */
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('gesturechange', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
-document.addEventListener('touchstart', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
-let lastTouch = 0;
-document.addEventListener('touchend', e => {
-  const now = Date.now();
-  if (now - lastTouch < 350) {
-    e.preventDefault();
-    const t = e.target.closest('button,a,label,input,[data-act]');
-    if (t) t.click();
-  }
-  lastTouch = now;
-}, { passive: false });
 document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 
 /* ---------- 홈 ---------- */
@@ -441,7 +582,7 @@ RENDER.home = () => {
     <div class="roles">
       <button class="role" type="button" data-go="work">
         <span class="badge-ic" style="background:var(--mustard)" aria-hidden="true">🍳</span>
-        <span><b>알바로 일하기</b><small>주문서대로 재료를 쌓아 90초 동안 버거를 내보내요</small></span>
+        <span><b>알바로 일하기</b><small>주문서대로 재료를 쌓아 ${DATA.shift.seconds}초 동안 버거를 내보내요</small></span>
         <span class="stat num">최고<br>${state.best}개</span>
       </button>
       <button class="role" type="button" data-go="guest">
@@ -462,37 +603,49 @@ RENDER.home = () => {
     </div>`;
   heroPlayed = true;
 };
-document.getElementById('s-home').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+document.getElementById('s-home').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { Sound.ui(); go(b.dataset.go); } });
 
 /* ---------- 알바 모드 ---------- */
+const WORK = DATA.shift;
 let shift = null;
+let W = null;           // 알바 화면 DOM 캐시 (전체 재렌더 대신 부분 갱신용)
 const workEl = $('#s-work');
+
+/* 난이도: 날짜가 오를수록 메뉴가 하나씩 열리고, 주문 옵션도 천천히 붙는다 */
+function menuPool() {
+  const pool = DATA.menus.filter(m => (m.unlock || 1) <= state.day);
+  return pool.length ? pool : [DATA.menus[0]];
+}
 function makeOrder() {
-  const m = pick(DATA.menus);
+  const m = pick(menuPool());
   let expect = [...m.recipe], note = '';
+  const noteP = Math.min(0.30, 0.10 + (state.day - 1) * 0.035);
   const r = Math.random();
-  if (r < 0.22) {
+  if (r < noteP * 0.65) {
     const rem = [...new Set(expect.filter(x => DATA.removable.includes(x)))];
     if (rem.length) { const x = pick(rem); expect = expect.filter(y => y !== x); note = `${ING[x].name} 빼 주세요`; }
-  } else if (r < 0.34) {
+  } else if (r < noteP && state.day >= 2) {
     expect.splice(expect.indexOf('patty') + 1 || 1, 0, 'cheese'); note = '패티 위에 치즈 한 장 추가요';
   }
+  const sideP = Math.min(0.45, 0.22 + (state.day - 1) * 0.03);
   const sides = [];
-  if (Math.random() < 0.4) sides.push('fries');
-  if (Math.random() < 0.4) sides.push('cola');
-  const patience = Math.max(14, 30 - (state.day - 1) * 0.6);
+  if (Math.random() < sideP) sides.push('fries');
+  if (Math.random() < sideP) sides.push('cola');
+  const patience = Math.round((Math.max(24, 42 - (state.day - 1) * 0.45)
+    + Math.max(0, expect.length - 6) * 3 + (note ? 4 : 0)) * 10) / 10;
   return { menu: m.id, expect, note, sides, patience, left: patience, who: pick(DATA.customers) };
 }
+
 RENDER.work = () => {
-  topChip(`시급 ${won(DATA.shift.wage)}`);
-  if (shift) return drawShift();
+  topChip(`시급 ${won(WORK.wage)}`);
+  if (shift) return;      // 근무 중에는 이미 그려진 화면을 그대로 쓴다
   const empty = DATA.ingredients.filter(i => state.stock[i.id] < 5);
   workEl.innerHTML = `
     <div class="ticket mb-4">
       <h2 class="display fs-2 mb-2">오늘 근무</h2>
       <p class="mb-2">손님 주문서를 보고 <b>아랫빵부터 윗빵까지 순서대로</b> 재료를 눌러 쌓은 뒤 서빙하세요. 사이드도 같이 챙겨야 해요.</p>
       <ul class="mb-0 ps-3 muted" style="font-size:14px">
-        <li>근무 시간 ${DATA.shift.seconds}초, 끝나면 시급 ${won(DATA.shift.wage)}을 받아요</li>
+        <li>근무 시간 ${WORK.seconds}초, 끝나면 시급 ${won(WORK.wage)}을 받아요</li>
         <li>빨리, 정확하게 내면 팁이 붙어요</li>
         <li>누른 재료는 가게 재고에서 빠져요. 버리면 손해예요</li>
       </ul>
@@ -505,23 +658,23 @@ RENDER.work = () => {
     </div>
     <button class="btn btn-ketchup w-100 py-3 fs-5" type="button" data-act="start">근무 시작</button>`;
 };
-function drawShift() {
-  const o = shift.order, m = MENU[o.menu];
+
+/* 근무 화면은 근무 시작 때 한 번만 만들고, 이후엔 바뀌는 부분만 갱신한다 */
+function buildShiftUI() {
   workEl.innerHTML = `
     <div class="hud">
       <div id="hudTimeBox"><b class="num" id="hudTime">${Math.ceil(shift.left)}</b><span>남은 초</span></div>
-      <div><b class="num" id="hudServed">${shift.perfect}/${shift.served}</b><span>완벽/서빙</span></div>
-      <div><b class="num" id="hudTips">${shift.tips.toLocaleString('ko-KR')}</b><span>팁(원)</span></div>
+      <div><b class="num" id="hudServed">0/0</b><span>완벽/서빙</span></div>
+      <div><b class="num" id="hudTips">0</b><span>팁(원)</span></div>
     </div>
     <div class="ticket">
       <div class="d-flex align-items-center gap-2">
-        <span style="font-size:28px" aria-hidden="true">${o.who.face}</span>
-        <div class="flex-grow-1"><small class="muted d-block" style="line-height:1.2">${o.who.name}</small><b class="fs-5">${m.name}</b>
-          ${o.sides.map(s => `<span class="ms-1">${ING[s].icon}${ING[s].name}</span>`).join('')}</div>
+        <span class="who-face" style="font-size:28px" aria-hidden="true"></span>
+        <div class="flex-grow-1"><small class="who-name muted d-block" style="line-height:1.2"></small><b class="fs-5 order-name"></b><span class="order-sides"></span></div>
       </div>
-      ${o.note ? `<span class="note">${o.note}</span>` : ''}
+      <span class="note" id="orderNote" hidden></span>
       <ol class="steps" id="steps" aria-label="쌓는 순서"></ol>
-      <div class="patience" id="pat" role="progressbar" aria-label="손님 인내심"><i id="patBar"></i></div>
+      <div class="patience" id="pat" role="progressbar" aria-label="손님 인내심" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="patBar"></i></div>
     </div>
     <div class="plate-wrap">
       <div class="stack" id="plateStack" aria-label="내가 쌓은 버거"></div>
@@ -530,73 +683,139 @@ function drawShift() {
       <div class="flash" id="flash" role="status" aria-live="assertive"></div>
     </div>
     <div class="ing-grid" id="ingGrid">
-      ${DATA.ingredients.map(i => `<button class="ing" type="button" data-act="ing" data-id="${i.id}" ${!i.layer ? 'aria-pressed="false"' : ''}>${swatch(i.id)}${i.name}<small class="num" data-stock="${i.id}"></small></button>`).join('')}
+      ${DATA.ingredients.map(i => `<button class="ing" type="button" data-act="ing" data-id="${i.id}"${i.layer ? '' : ' data-side="1" aria-pressed="false"'}>${swatch(i.id)}${i.name}<small class="num" data-stock="${i.id}"></small></button>`).join('')}
     </div>
     <div class="actions">
-      <button class="btn btn-line" type="button" data-act="trash"><i class="bi bi-trash3" aria-hidden="true"></i> 버리기</button>
+      <button class="btn btn-line" type="button" data-act="trash">${ico('trash')}<span>버리기</span></button>
       <button class="btn btn-ketchup" type="button" data-act="serve">서빙하기</button>
     </div>`;
-  updatePlate(false); updateStock(); tickUI();
+  W = {
+    face: workEl.querySelector('.who-face'),
+    whoName: workEl.querySelector('.who-name'),
+    orderName: workEl.querySelector('.order-name'),
+    orderSides: workEl.querySelector('.order-sides'),
+    note: $('#orderNote'),
+    steps: $('#steps'),
+    pat: $('#pat'),
+    patBar: $('#patBar'),
+    patShown: -1,
+    stack: $('#plateStack'),
+    plateSides: $('#plateSides'),
+    flashEl: $('#flash'),
+    time: $('#hudTime'),
+    timeBox: $('#hudTimeBox'),
+    servedEl: $('#hudServed'),
+    tipsEl: $('#hudTips'),
+    ing: Array.from(workEl.querySelectorAll('[data-act="ing"]')),
+    lastTime: '', lastWarn: null, lastServed: '', lastTips: -1, lastLow: null
+  };
+  W.ing.forEach(b => { b._small = b.querySelector('[data-stock]'); });
+  W.stepLis = [];
+  renderOrder();
+  syncStock();
+  syncHud();
 }
-function updateSteps() {
+function renderOrder() {
+  const o = shift.order, m = MENU[o.menu];
+  W.face.textContent = o.who.face;
+  W.whoName.textContent = o.who.name;
+  W.orderName.textContent = m.name;
+  W.orderSides.innerHTML = o.sides.map(s => `<span class="ms-1">${ING[s].icon}${ING[s].name}</span>`).join('');
+  W.note.hidden = !o.note;
+  W.note.textContent = o.note || '';
+  W.steps.innerHTML = o.expect.map((id, i) => `<li><em>${i + 1}</em>${ING[id].name}</li>`).join('');
+  W.stepLis = Array.from(W.steps.children);
+  W.stack.textContent = '';
+  W.plateSides.textContent = '';
+  W.ing.forEach(b => { if (b.dataset.side) b.setAttribute('aria-pressed', 'false'); });
+  syncSteps();
+  syncHud();
+  Sound.order();
+}
+function syncSteps() {
   const o = shift.order, st = shift.stack;
-  $('#steps').innerHTML = o.expect.map((id, i) => {
-    const cls = i < st.length ? (st[i] === id ? 'done' : 'bad') : '';
-    return `<li class="${cls}"><em>${i + 1}</em>${ING[id].name}</li>`;
-  }).join('');
+  for (let i = 0; i < W.stepLis.length; i++) {
+    const li = W.stepLis[i];
+    const done = i < st.length;
+    const cls = done ? (st[i] === o.expect[i] ? 'done' : 'bad') : '';
+    if (li.className !== cls) li.className = cls;
+  }
 }
-function updatePlate(dropLast = true) {
-  const el = $('#plateStack');
-  el.innerHTML = layersHTML(shift.stack, dropLast ? shift.stack.length - 1 : Infinity);
-  $('#plateSides').innerHTML = shift.sides.map(s => ING[s].icon).join('<br>');
-  document.querySelectorAll('[data-act="ing"][aria-pressed]').forEach(b => b.setAttribute('aria-pressed', shift.sides.includes(b.dataset.id)));
-  updateSteps();
+function pushLayer(id) {
+  const el = document.createElement('div');
+  el.className = 'layer l-' + id + ' drop';
+  W.stack.appendChild(el);
 }
-function updateStock() {
-  document.querySelectorAll('[data-stock]').forEach(s => {
-    const n = state.stock[s.dataset.stock];
-    s.textContent = n > 0 ? `${n}개` : '없음';
-    s.parentElement.classList.toggle('low', n < 10);
+function syncSides() {
+  W.ing.forEach(b => {
+    if (!b.dataset.side) return;
+    const on = shift.sides.includes(b.dataset.id) ? 'true' : 'false';
+    if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on);
   });
+  W.plateSides.innerHTML = shift.sides.map(s => ING[s].icon).join('<br>');
 }
-function tickUI() {
-  if (!shift) return;
-  const o = shift.order, ratio = clamp(o.left / o.patience, 0, 1);
-  const t = $('#hudTime'); if (!t) return;
-  t.textContent = Math.ceil(shift.left);
-  $('#hudTimeBox').classList.toggle('warn', shift.left <= 10);
-  $('#patBar').style.transform = `scaleX(${ratio})`;
-  $('#pat').classList.toggle('low', ratio < 0.3);
-  $('#pat').setAttribute('aria-valuenow', Math.round(ratio * 100));
+function syncStock() {
+  for (const b of W.ing) {
+    const n = state.stock[b.dataset.id];
+    const txt = n > 0 ? `${n}개` : '없음';
+    if (b._small.textContent !== txt) b._small.textContent = txt;
+    const low = n < 10;
+    if (b.classList.contains('low') !== low) b.classList.toggle('low', low);
+  }
+}
+function syncHud() {
+  const t = String(Math.ceil(shift.left));
+  if (W.lastTime !== t) { W.lastTime = t; W.time.textContent = t; }
+  const warn = shift.left <= 10;
+  if (W.lastWarn !== warn) { W.lastWarn = warn; W.timeBox.classList.toggle('warn', warn); }
+  const s = `${shift.perfect}/${shift.served}`;
+  if (W.lastServed !== s) { W.lastServed = s; W.servedEl.textContent = s; }
+  if (W.lastTips !== shift.tips) { W.lastTips = shift.tips; W.tipsEl.textContent = shift.tips.toLocaleString('ko-KR'); }
+}
+function tick() {
+  if (!shift || !W) return;
+  const o = shift.order;
+  const ratio = clamp(o.left / o.patience, 0, 1);
+  W.patBar.style.transform = `scaleX(${ratio.toFixed(3)})`;
+  const low = ratio < 0.3;
+  if (W.lastLow !== low) { W.lastLow = low; W.pat.classList.toggle('low', low); }
+  const pct = Math.round(ratio * 100);
+  if (W.patShown !== pct) { W.patShown = pct; W.pat.setAttribute('aria-valuenow', pct); }
+  syncHud();
 }
 function startShift() {
-  shift = { left: DATA.shift.seconds, served: 0, perfect: 0, missed: 0, tips: 0, sales: 0, stack: [], sides: [], order: makeOrder(), lock: false };
-  drawShift();
+  Sound.unlock();
+  shift = { left: WORK.seconds, served: 0, perfect: 0, missed: 0, tips: 0, sales: 0, stack: [], sides: [], order: makeOrder(), lock: false };
+  buildShiftUI();
   let last = performance.now();
   shift.timer = setInterval(() => {
-    const now = performance.now(), dt = (now - last) / 1000; last = now;
     if (!shift) return;
+    const now = performance.now(), dt = Math.min(0.5, (now - last) / 1000);
+    last = now;
     shift.left -= dt;
     if (!shift.lock) shift.order.left -= dt;
-    if (shift.order.left <= 0 && !shift.lock) {
-      shift.missed++; state.rep = clamp(state.rep - 1.5, 0, 100);
-      flash('손님이 나갔어요', 'bad'); nextOrder();
+    if (!shift.lock && shift.order.left <= 0) {
+      shift.missed++; state.rep = clamp(state.rep - 1.0, 0, 100);
+      flash('손님이 나갔어요', 'bad'); Sound.fail();
+      nextOrder();
     }
     if (shift.left <= 0) { endShift(false); return; }
-    tickUI();
+    tick();
   }, 200);
 }
 function nextOrder() {
+  if (!shift) return;
   shift.lock = true;
   setTimeout(() => {
     if (!shift) return;
     shift.order = makeOrder(); shift.stack = []; shift.sides = []; shift.lock = false;
-    drawShift();
-  }, 650);
+    renderOrder();
+    syncStock();
+  }, 450);
 }
 let flashT;
 function flash(msg, kind) {
-  const f = $('#flash'); if (!f) return;
+  const f = W && W.flashEl; if (!f) return;
   f.textContent = msg; f.className = `flash show ${kind}`;
   clearTimeout(flashT); flashT = setTimeout(() => f.classList.remove('show'), 900);
 }
@@ -606,43 +825,55 @@ function tapIngredient(id) {
   if (!ing.layer) {
     const i = shift.sides.indexOf(id);
     if (i >= 0) { shift.sides.splice(i, 1); state.stock[id]++; }
-    else { if (state.stock[id] <= 0) return toast('재고가 없어요. 사장 모드에서 채워 주세요'); state.stock[id]--; shift.sides.push(id); }
+    else {
+      if (state.stock[id] <= 0) { toast(`${ing.name} 재고가 없어요. 사장 모드에서 채워 주세요`); Sound.fail(); return; }
+      state.stock[id]--; shift.sides.push(id);
+    }
+    Sound.pop(); syncSides();
   } else {
-    if (state.stock[id] <= 0) return toast(`${ing.name} 재고가 없어요. 사장 모드에서 채워 주세요`);
-    if (shift.stack.length >= 12) return toast('더 쌓으면 무너져요');
+    if (state.stock[id] <= 0) { toast(`${ing.name} 재고가 없어요. 사장 모드에서 채워 주세요`); Sound.fail(); return; }
+    if (shift.stack.length >= 12) { toast('더 쌓으면 무너져요'); Sound.fail(); return; }
     state.stock[id]--; shift.stack.push(id);
+    pushLayer(id); syncSteps();
+    Sound.tap(shift.stack.length);
   }
-  updatePlate(ing.layer); updateStock();
+  syncStock();
 }
 function serve() {
   if (!shift || shift.lock) return;
   const o = shift.order;
-  if (!shift.stack.length) return toast('먼저 재료를 쌓아 주세요');
+  if (!shift.stack.length) { toast('먼저 재료를 쌓아 주세요'); return; }
   const okStack = o.expect.join() === shift.stack.join();
   const okSides = sameMulti(o.sides, shift.sides);
   const pay = state.prices[o.menu] + shift.sides.filter(s => o.sides.includes(s)).reduce((a, s) => a + state.prices[s], 0);
   shift.served++; shift.sales += pay; state.cash += pay;
   if (okStack && okSides) {
-    const tip = Math.round((300 + 1200 * (o.left / o.patience)) / 100) * 100;
+    const tip = Math.round((400 + 1400 * (o.left / o.patience)) / 100) * 100;
     shift.perfect++; shift.tips += tip; state.rep = clamp(state.rep + 0.6, 0, 100);
-    flash(`완벽해요! 팁 +${tip.toLocaleString('ko-KR')}원`, 'good');
+    flash(`완벽해요! 팁 +${tip.toLocaleString('ko-KR')}원`, 'good'); Sound.perfect();
+  } else if (okStack) {
+    /* 버거는 맞고 사이드만 빠진 경우: 실패로 몰지 않고 팁만 줄인다 */
+    const tip = Math.round((400 + 1400 * (o.left / o.patience)) * 0.55 / 100) * 100;
+    shift.tips += tip; state.rep = clamp(state.rep + 0.2, 0, 100);
+    flash(`버거는 완벽! 사이드만 +${tip.toLocaleString('ko-KR')}원`, 'good'); Sound.ok();
   } else {
-    const why = okStack ? (o.sides.length > shift.sides.length ? '사이드가 빠졌어요' : '사이드가 달라요') : diffText(o.expect, shift.stack)[0];
+    const why = diffText(o.expect, shift.stack)[0] || '주문과 달라요';
     state.rep = clamp(state.rep - 1.2, 0, 100);
-    flash(why, 'bad');
+    flash(why, 'bad'); Sound.fail();
   }
-  save(); nextOrder();
+  save(); syncHud(); nextOrder();
 }
 function endShift(early) {
   if (!shift) return;
   clearInterval(shift.timer);
-  const s = shift; shift = null;
-  const worked = (DATA.shift.seconds - Math.max(0, s.left)) / DATA.shift.seconds;
-  const wage = Math.round(DATA.shift.wage * worked / 100) * 100;
+  const s = shift; shift = null; W = null;
+  const worked = (WORK.seconds - Math.max(0, s.left)) / WORK.seconds;
+  const wage = Math.round(WORK.wage * worked / 100) * 100;
   state.cash -= wage; state.wallet += wage + s.tips; state.earned += wage + s.tips;
   state.shifts++; state.best = Math.max(state.best, s.perfect);
   save();
   if (early) { toast(`근무를 일찍 마쳤어요. ${won(wage + s.tips)}을 받았어요`); return; }
+  Sound.cash();
   dialog('근무 끝!', `
     <table class="w-100 report"><tbody>
       <tr><td>서빙한 버거</td><td>${s.served}개</td></tr>
@@ -660,12 +891,14 @@ function endShift(early) {
 workEl.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
-  if (a === 'start') startShift();
+  if (a === 'start') { Sound.ui(); startShift(); }
   else if (a === 'ing') tapIngredient(b.dataset.id);
   else if (a === 'serve') serve();
   else if (a === 'trash') {
     if (!shift || shift.lock || (!shift.stack.length && !shift.sides.length)) return;
-    shift.stack = []; shift.sides = []; updatePlate(false); save(); toast('버렸어요. 쓴 재료는 돌아오지 않아요');
+    shift.stack = []; shift.sides = [];
+    W.stack.textContent = ''; W.plateSides.textContent = ''; syncSides(); syncSteps();
+    Sound.dump(); toast('버렸어요. 쓴 재료는 돌아오지 않아요');
   }
 });
 
@@ -679,36 +912,45 @@ function buildExpect(menuId, remove, extraCheese) {
 }
 const itemPrice = it => state.prices[it.menu] + (it.extraCheese ? DATA.extraCheesePrice : 0) + it.sides.reduce((a, s) => a + state.prices[s], 0);
 const cartTotal = () => guest.cart.reduce((a, it) => a + itemPrice(it), 0);
+/* 메뉴 목록은 가격·평판·지갑이 바뀔 때만 다시 그리고, 장바구니만 따로 갱신한다 */
+let guestMenuSig = '';
 RENDER.guest = () => {
   topChip(`지갑 ${won(state.wallet)}`);
   if (guest.phase === 'kitchen') return drawKitchen();
   if (guest.phase === 'result') return drawResult();
-  const total = cartTotal();
-  guestEl.innerHTML = `
-    <div class="paper wallet mb-3">
-      <span style="font-size:30px" aria-hidden="true">👛</span>
-      <div class="flex-grow-1"><small class="muted d-block">내 지갑</small><b class="num">${won(state.wallet)}</b></div>
-      <button class="btn btn-mustard btn-sm px-3" type="button" data-act="earn">알바로 벌기</button>
-    </div>
-    <div class="d-flex justify-content-between align-items-end mb-2">
-      <h2 class="display fs-3 m-0">메뉴</h2>
-      <small class="muted">가게 평판 <span class="skill">${repStars(state.rep)}</span></small>
-    </div>
-    <div class="d-grid gap-2">
-      ${DATA.menus.map(m => `
-        <button class="menu-item" type="button" data-act="menu" data-id="${m.id}">
-          <span class="pic">${stackHTML(m.recipe, 'mini')}</span>
-          <span><b class="d-block">${m.name}</b><small class="muted d-block" style="line-height:1.4">${m.desc}</small><span class="price num">${won(state.prices[m.id])}</span></span>
-        </button>`).join('')}
-    </div>
-    ${guest.cart.length ? `
-    <div class="cartbar">
-      <div class="paper p-3">
-        ${guest.cart.map((it, i) => `<div class="d-flex align-items-center gap-2 mb-1"><span class="flex-grow-1">${MENU[it.menu].name}${it.remove.length ? ` <small class="muted">${it.remove.map(r => ING[r].name).join(', ')} 빼기</small>` : ''}${it.extraCheese ? ' <small class="muted">치즈 추가</small>' : ''}${it.sides.map(s => ' ' + ING[s].icon).join('')}</span><b class="num">${won(itemPrice(it))}</b><button class="icon-btn" style="width:32px;height:32px;font-size:16px" type="button" data-act="rmcart" data-i="${i}" aria-label="${MENU[it.menu].name} 빼기"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>`).join('')}
-        <button class="btn btn-ketchup w-100 py-2 mt-2 fs-5" type="button" data-act="pay">${won(total)} 결제하기</button>
+  const sig = [state.wallet, Math.round(state.rep), ...DATA.menus.map(m => state.prices[m.id])].join('|');
+  if (sig !== guestMenuSig) {
+    guestMenuSig = sig;
+    guestEl.innerHTML = `
+      <div class="paper wallet mb-3">
+        <span style="font-size:30px" aria-hidden="true">👛</span>
+        <div class="flex-grow-1"><small class="muted d-block">내 지갑</small><b class="num">${won(state.wallet)}</b></div>
+        <button class="btn btn-mustard btn-sm px-3" type="button" data-act="earn">알바로 벌기</button>
       </div>
-    </div>` : ''}`;
+      <div class="d-flex justify-content-between align-items-end mb-2">
+        <h2 class="display fs-3 m-0">메뉴</h2>
+        <small class="muted">가게 평판 <span class="skill">${repStars(state.rep)}</span></small>
+      </div>
+      <div class="d-grid gap-2">
+        ${DATA.menus.map(m => `
+          <button class="menu-item" type="button" data-act="menu" data-id="${m.id}">
+            <span class="pic">${stackHTML(m.recipe, 'mini')}</span>
+            <span><b class="d-block">${m.name}</b><small class="muted d-block" style="line-height:1.4">${m.desc}</small><span class="price num">${won(state.prices[m.id])}</span></span>
+          </button>`).join('')}
+      </div>
+      <div class="cartbar" id="guestCart"></div>`;
+  }
+  renderCart();
 };
+function renderCart() {
+  const el = $('#guestCart'); if (!el) return;
+  if (!guest.cart.length) { if (el.innerHTML) el.innerHTML = ''; return; }
+  el.innerHTML = `
+    <div class="paper p-3">
+      ${guest.cart.map((it, i) => `<div class="d-flex align-items-center gap-2 mb-1"><span class="flex-grow-1">${MENU[it.menu].name}${it.remove.length ? ` <small class="muted">${it.remove.map(r => ING[r].name).join(', ')} 빼기</small>` : ''}${it.extraCheese ? ' <small class="muted">치즈 추가</small>' : ''}${it.sides.map(s => ' ' + ING[s].icon).join('')}</span><b class="num">${won(itemPrice(it))}</b><button class="icon-btn" style="width:32px;height:32px;font-size:16px" type="button" data-act="rmcart" data-i="${i}" aria-label="${MENU[it.menu].name} 빼기">${ico('close')}</button></div>`).join('')}
+      <button class="btn btn-ketchup w-100 py-2 mt-2 fs-5" type="button" data-act="pay">${won(cartTotal())} 결제하기</button>
+    </div>`;
+}
 let sheetMenu = null;
 function openOptions(id) {
   sheetMenu = id; const m = MENU[id];
@@ -729,7 +971,10 @@ sheetEl.addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
   guest.cart.push({ menu: sheetMenu, remove: f.getAll('remove'), extraCheese: !!f.get('extra'), sides: f.getAll('side') });
-  sheet.hide(); toast(`${MENU[sheetMenu].name}을(를) 담았어요`); RENDER.guest();
+  sheet.hide(); Sound.pop();
+  topChip(`지갑 ${won(state.wallet)}`);
+  renderCart();
+  toast(`${MENU[sheetMenu].name}을(를) 담았어요`);
 });
 function applyMistake(expect, skill) {
   const got = [...expect];
@@ -758,6 +1003,7 @@ function pay() {
     return { ...it, expect, got, gotSides: sides, shown: 0 };
   });
   guest.cart = []; guest.phase = 'kitchen'; guest.stars = 0; guest.tags = [];
+  guestMenuSig = '';   // 결제 후 메뉴로 돌아오면 지갑이 바뀌었으니 새로 그린다
   save(); RENDER.guest(); runKitchen();
 }
 let kitchenT = null;
@@ -782,7 +1028,11 @@ function runKitchen() {
     it.shown++;
     if (current === 'guest') {
       const k = $('#kStack');
-      if (k && it.shown > 1) k.insertAdjacentHTML('beforeend', `<div class="layer l-${it.got[it.shown - 1]} drop"></div>`); else drawKitchen();
+      if (k && it.shown > 1) {
+        const el = document.createElement('div');
+        el.className = 'layer l-' + it.got[it.shown - 1] + ' drop';
+        k.appendChild(el);
+      } else drawKitchen();
     }
   }, speed);
 }
@@ -813,18 +1063,20 @@ function drawResult() {
 guestEl.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
-  if (a === 'menu') openOptions(b.dataset.id);
+  if (a === 'menu') { Sound.ui(); openOptions(b.dataset.id); }
   else if (a === 'earn') go('work');
-  else if (a === 'rmcart') { guest.cart.splice(+b.dataset.i, 1); RENDER.guest(); }
+  else if (a === 'rmcart') { guest.cart.splice(+b.dataset.i, 1); Sound.ui(); renderCart(); }
   else if (a === 'pay') pay();
-  else if (a === 'star') { guest.stars = +b.dataset.n; drawResult(); }
-  else if (a === 'tag') { const t = b.dataset.t; guest.tags = guest.tags.includes(t) ? guest.tags.filter(x => x !== t) : [...guest.tags, t]; b.setAttribute('aria-pressed', guest.tags.includes(t)); }
+  else if (a === 'star') { guest.stars = +b.dataset.n; Sound.pop(); drawResult(); }
+  else if (a === 'tag') { const t = b.dataset.t; guest.tags = guest.tags.includes(t) ? guest.tags.filter(x => x !== t) : [...guest.tags, t]; b.setAttribute('aria-pressed', guest.tags.includes(t)); Sound.ui(); }
   else if (a === 'review') {
     const delta = (guest.stars - 3) * 1.5;
     state.rep = clamp(state.rep + delta, 0, 100);
     state.reviews.unshift({ day: state.day, stars: guest.stars, tags: guest.tags, menus: guest.made.map(m => MENU[m.menu].name), staff: guest.staff.name });
     state.reviews = state.reviews.slice(0, 40);
-    save(); guest = { phase: 'menu', cart: [], made: [], staff: null, stars: 0, tags: [] };
+    save();
+    guest = { phase: 'menu', cart: [], made: [], staff: null, stars: 0, tags: [] };
+    guestMenuSig = '';
     toast(`리뷰를 남겼어요. 가게 평판 ${delta >= 0 ? '+' : ''}${delta}`); RENDER.guest();
   }
 });
@@ -879,7 +1131,7 @@ const BOSS = {
       <div class="paper">${[...DATA.menus, ...DATA.sides].map(m => {
         const cost = MENU[m.id] ? recipeCost(m.id) : ING[m.id].cost;
         return `<div class="row-item"><div class="grow"><b>${m.name}</b><small>재료비 ${won(cost)}, 남는 돈 ${won(state.prices[m.id] - cost)}</small></div>
-          <div class="stepper"><button type="button" data-act="price" data-id="${m.id}" data-d="-100" aria-label="${m.name} 100원 내리기">−</button><span class="num">${won(state.prices[m.id])}</span><button type="button" data-act="price" data-id="${m.id}" data-d="100" aria-label="${m.name} 100원 올리기">+</button></div></div>`;
+          <div class="stepper"><button type="button" data-act="price" data-id="${m.id}" data-d="-100" aria-label="${m.name} 100원 내리기">−</button><span class="num" data-price="${m.id}">${won(state.prices[m.id])}</span><button type="button" data-act="price" data-id="${m.id}" data-d="100" aria-label="${m.name} 100원 올리기">+</button></div></div>`;
       }).join('')}</div>
       <p class="muted mt-2 mb-0" style="font-size:13px">기준가 대비 평균 ${Math.round(priceRatio() * 100)}%</p>`;
   },
@@ -931,6 +1183,7 @@ function simulateDay() {
   state.day++; state.candidates = makeCandidates();
   save();
   const best = Object.entries(sold).sort((a, b) => b[1] - a[1])[0];
+  Sound.cash();
   dialog(`${day}일차 마감`, `
     <table class="w-100 report"><tbody>
       <tr><td>찾아온 손님</td><td>${demand}명</td></tr>
@@ -952,33 +1205,44 @@ function simulateDay() {
 bossEl.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, id = b.dataset.id;
-  if (a === 'tab') { bossTab = b.dataset.k; RENDER.boss(); return; }
-  if (a === 'price') { state.prices[id] = clamp(state.prices[id] + +b.dataset.d, 500, 30000); }
-  else if (a === 'buy') {
+  if (a === 'tab') { bossTab = b.dataset.k; Sound.ui(); RENDER.boss(); return; }
+  if (a === 'price') {
+    state.prices[id] = clamp(state.prices[id] + +b.dataset.d, 500, 30000);
+    /* 가격 탭은 해당 줄의 숫자만 바꿔 전체 재렌더를 피한다 */
+    const cell = bossEl.querySelector(`[data-price="${id}"]`);
+    if (cell) cell.textContent = won(state.prices[id]);
+    const row = cell && cell.closest('.row-item');
+    const small = row && row.querySelector('small');
+    if (small) small.textContent = `재료비 ${won(MENU[id] ? recipeCost(id) : ING[id].cost)}, 남는 돈 ${won(state.prices[id] - (MENU[id] ? recipeCost(id) : ING[id].cost))}`;
+    Sound.ui(); save(); return;
+  }
+  if (a === 'buy') {
     const n = +b.dataset.n, cost = ING[id].cost * n;
-    if (state.cash < cost) return toast('가게 현금이 모자라요');
-    state.cash -= cost; state.stock[id] += n; toast(`${ING[id].name} ${n}개를 샀어요. -${won(cost)}`);
+    if (state.cash < cost) { Sound.fail(); return toast('가게 현금이 모자라요'); }
+    state.cash -= cost; state.stock[id] += n; Sound.pop();
+    toast(`${ING[id].name} ${n}개를 샀어요. -${won(cost)}`);
   }
   else if (a === 'hire') {
-    if (state.staff.length >= 4) return toast('직원은 4명까지 뽑을 수 있어요');
+    if (state.staff.length >= 4) { Sound.fail(); return toast('직원은 4명까지 뽑을 수 있어요'); }
     const c = state.candidates.find(x => x.id === id);
     state.candidates = state.candidates.filter(x => x.id !== id);
-    state.staff.push({ ...c, id: 's' + Date.now() }); toast(`${c.name} 님을 뽑았어요`);
+    state.staff.push({ ...c, id: 's' + Date.now() }); Sound.pop(); toast(`${c.name} 님을 뽑았어요`);
   }
-  else if (a === 'fire') { const s = state.staff.find(x => x.id === id); state.staff = state.staff.filter(x => x.id !== id); toast(`${s.name} 님이 그만뒀어요`); }
+  else if (a === 'fire') { const s = state.staff.find(x => x.id === id); state.staff = state.staff.filter(x => x.id !== id); Sound.ui(); toast(`${s.name} 님이 그만뒀어요`); }
   else if (a === 'grill') {
     const c = DATA.grillCost[state.grill];
-    if (state.cash < c) return toast('가게 현금이 모자라요');
-    state.cash -= c; state.grill++; toast(`그릴을 ${state.grill}단계로 바꿨어요`);
+    if (state.cash < c) { Sound.fail(); return toast('가게 현금이 모자라요'); }
+    state.cash -= c; state.grill++; Sound.cash(); toast(`그릴을 ${state.grill}단계로 바꿨어요`);
   }
   else if (a === 'toguest') { go('guest'); return; }
   else if (a === 'openday') {
     b.disabled = true; b.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>장사하는 중';
+    Sound.ui();
     setTimeout(simulateDay, 1200); return;
   }
   else if (a === 'reset') {
     dialog('처음부터 다시 할까요?', '<p class="mb-0">가게 현금, 재고, 직원, 리뷰, 지갑이 모두 처음 상태로 돌아가요.</p>',
-      [{ label: '처음부터 다시 하기', cls: 'btn-ketchup', fn: () => { state = freshState(); state.candidates = makeCandidates(); guest = { phase: 'menu', cart: [], made: [], staff: null, stars: 0, tags: [] }; save(); bossTab = 'open'; RENDER.boss(); toast('새 가게를 열었어요'); } }, { label: '그만두기' }]);
+      [{ label: '처음부터 다시 하기', cls: 'btn-ketchup', fn: () => { state = freshState(); state.candidates = makeCandidates(); guest = { phase: 'menu', cart: [], made: [], staff: null, stars: 0, tags: [] }; guestMenuSig = ''; save(); bossTab = 'open'; RENDER.boss(); toast('새 가게를 열었어요'); } }, { label: '그만두기' }]);
     return;
   }
   save(); RENDER.boss();
@@ -986,6 +1250,13 @@ bossEl.addEventListener('click', e => {
 
 window.addEventListener('hashchange', route);
 route();
+
+/* ---------- PWA ---------- */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+  });
+}
 })();
 </script>
 </body>

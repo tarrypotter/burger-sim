@@ -742,7 +742,6 @@ function buildShiftUI() {
     ing: Array.from(workEl.querySelectorAll('[data-act="ing"]')),
     lastTime: '', lastWarn: null, lastServed: '', lastTips: -1, lastLow: null
   };
-  W.ing.forEach(b => { b._small = null; });
   W.stepLis = [];
   renderOrder();
   syncHud();

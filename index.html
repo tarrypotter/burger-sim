@@ -1571,7 +1571,7 @@ function renderCart() {
   if (!guest.cart.length) { if (el.innerHTML) el.innerHTML = ''; return; }
   el.innerHTML = `
     <div class="paper p-3">
-      ${guest.cart.map((it, i) => `<div class="d-flex align-items-center gap-2 mb-1"><span class="flex-grow-1">${MENU[it.menu].name}${it.remove.length ? ` <small class="muted">${it.remove.map(r => ING[r].name).join(', ')} 빼기</small>` : ''}${it.extraCheese ? ' <small class="muted">치즈 추가</small>' : ''}${it.sides.map(s => ' ' + ING[s].icon).join('')}</span><b class="num">${won(itemPrice(it))}</b><button class="icon-btn" style="width:32px;height:32px;font-size:16px" type="button" data-act="rmcart" data-i="${i}" aria-label="${MENU[it.menu].name} 빼기">${ico('close')}</button></div>`).join('')}
+      ${guest.cart.map((it, i) => `<div class="d-flex align-items-center gap-2 mb-1"><span class="flex-grow-1">${itemName(it)}${it.remove.length ? ` <small class="muted">${it.remove.map(r => ING[r].name).join(', ')} 빼기</small>` : ''}${it.extraCheese ? ' <small class="muted">치즈 추가</small>' : ''}${it.sides.map(s => ' ' + ING[s].icon).join('')}</span><b class="num">${won(itemPrice(it))}</b><button class="icon-btn" style="width:32px;height:32px;font-size:16px" type="button" data-act="rmcart" data-i="${i}" aria-label="${itemName(it)} 빼기">${ico('close')}</button></div>`).join('')}
       <button class="btn btn-ketchup w-100 py-2 mt-2 fs-5" type="button" data-act="pay">${won(cartTotal())} 결제하기</button>
     </div>`;
 }
@@ -1733,7 +1733,7 @@ guestEl.addEventListener('click', e => {
   else if (a === 'review') {
     const delta = (guest.stars - 3) * 1.5;
     state.rep = clamp(state.rep + delta, 0, 100);
-    state.reviews.unshift({ day: state.day, stars: guest.stars, tags: guest.tags, menus: guest.made.map(m => MENU[m.menu].name), staff: guest.staff.name });
+    state.reviews.unshift({ day: state.day, stars: guest.stars, tags: guest.tags, menus: guest.made.map(m => itemName(m)), staff: guest.staff.name });
     state.reviews = state.reviews.slice(0, 40);
     bump('guest_review', 1);
     save();
@@ -1984,6 +1984,7 @@ function resetGame() {
   guestMenuSig = '';
   bossTab = 'open';
   save();
+  paintQuestBadge();
   Sound.pop();
   toast('가게를 처음 상태로 되돌렸이요');
   if (current === 'boss') RENDER.boss(); else go('boss');

@@ -1995,7 +1995,9 @@ const BOSS = {
     const todaySupport = hqLeft('supply') + hqLeft('labor') + hqLeft('marketing');
     const season = seasonNow();
     const rev = live ? Math.round(live.revenue) : 0;
-    const est = rev - (wages() + DATA.rent + storeDaily() + loanInterest() + Math.round(rev * franchiseRoyalty()));
+    const fixedAll = wages() + DATA.rent + storeDaily() + loanInterest();
+    const royal = Math.round(rev * franchiseRoyalty());
+    const est = rev - fixedAll * (live ? clamp(live.hour / 24, 0, 1) : 1) - royal;
     return `
       <div class="ticket mb-4">
         <div class="d-flex justify-content-between align-items-baseline">
@@ -2007,13 +2009,10 @@ const BOSS = {
           <tr><td>오늘 손님 <span class="muted" style="font-size:12px">(예상 ${live ? live.target : 0}명)</span></td><td>${live ? live.served : 0}명</td></tr>
           <tr><td>하루 수용 인원</td><td>${cap}명</td></tr>
           <tr><td>오늘 매출</td><td>${won(rev)}</td></tr>
-          <tr><td>인건비 (${state.staff.length + managersOf().length}명 · ${DATA.dayHours}시간)</td><td class="neg">-${won(wages())}</td></tr>
-          <tr><td>월세 하루치</td><td class="neg">-${won(DATA.rent)}</td></tr>
-          ${storeDaily() ? `<tr><td>지점 운영비 (${storeCount() - 1}곳)</td><td class="neg">-${won(storeDaily())}</td></tr>` : ''}
-          ${state.loan > 0 ? `<tr><td>대출 이자 (하루 ${LOAN_RATE}%)</td><td class="neg">-${won(loanInterest())}</td></tr>` : ''}
           <tr class="total"><td>오늘 순이익 <span class="muted" style="font-size:12px">(지금까지)</span></td><td class="${est >= 0 ? 'pos' : 'neg'}">${est >= 0 ? '+' : ''}${won(est)}</td></tr>
         </tbody></table>
-        <p class="muted mt-2 mb-0" style="font-size:13px">직원 효과 — 사이드 판매 +${Math.round(bon.sales * 100)}% · 실수 ${Math.round(mistakeRate() * 100)}% · 평판 +${bon.rep.toFixed(1)}/일</p>
+        <p class="muted mt-2 mb-0" style="font-size:12.5px;line-height:1.5">하루 고정비 — 인건비 ${won(wages())}(${state.staff.length + managersOf().length}명 · ${DATA.dayHours}시간) · 월세 ${won(DATA.rent)}${storeDaily() ? ` · 지점 운영비 ${won(storeDaily())}` : ''}${state.loan > 0 ? ` · 대출 이자 ${won(loanInterest())}` : ''}. 자정에 한꺼번에 정산돼요.</p>
+        <p class="muted mb-0" style="font-size:13px">직원 효과 — 사이드 판매 +${Math.round(bon.sales * 100)}% · 실수 ${Math.round(mistakeRate() * 100)}% · 평판 +${bon.rep.toFixed(1)}/일</p>
         <p class="mb-0 mt-1" style="font-size:13px">✨ 시즌 한정 ${season.items.length}종 판매 중 · ${season.endsOn}일차까지 (D-${Math.max(0, season.endsOn - state.day)}) · 본사 표준가 ${Math.round((state.priceInfo ? state.priceInfo.factor : 1) * 100)}%</p>
       </div>
       <div class="paper loan-mini mb-3">

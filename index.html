@@ -1873,6 +1873,7 @@ function noCash(cost, what) {
 RENDER.boss = () => {
   topChip(`${state.day}일차`);
   initLive();
+  const keepY = ($('#main') && $('#main').scrollTop) || 0;
   bossEl.innerHTML = `
     <div class="d-flex align-items-center justify-content-between mb-2">
       <span class="muted" style="font-size:12.5px">가맹점 · 직원 ${state.staff.length}명 · 관리직 ${managersOf().length}명</span>
@@ -1885,9 +1886,9 @@ RENDER.boss = () => {
     ${guideHTML()}
     <div id="liveSlot"></div>
     <div class="tabs" role="tablist">${TABS.map(([k, l]) => `<button class="tabbtn" type="button" role="tab" aria-selected="${k === bossTab}" data-act="tab" data-k="${k}">${l}</button>`).join('')}</div>
-    <div role="tabpanel">${BOSS[bossTab]()}</div>`;
+    <div role="tabpanel" id="bossTabPanel">${BOSS[bossTab]()}</div>`;
   mountLive();
-  $('#main').scrollTop = 0;
+  $('#main').scrollTop = keepY;
 };
 
 /* ---------- 선택형 운영 가이드 알림 ---------- */
@@ -3897,7 +3898,7 @@ paintQuestBadge();
 bossEl.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, id = b.dataset.id;
-  if (a === 'tab') { bossTab = b.dataset.k; Sound.ui(); RENDER.boss(); return; }
+  if (a === 'tab') { bossTab = b.dataset.k; Sound.ui(); RENDER.boss(); requestAnimationFrame(() => { const panelEl = document.getElementById('bossTabPanel'); if (panelEl) panelEl.scrollIntoView({ block: 'start' }); }); return; }
   if (a === 'buy') {
     const room = STOCK_MAX - state.stock[id];
     const n = Math.min(+b.dataset.n, room);

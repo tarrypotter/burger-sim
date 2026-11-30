@@ -1759,16 +1759,22 @@ function guideHTML() {
 /* ---------- 자동 발주 ---------- */
 function autoRestock() {
   if (!state.autoOrder) return 0;
-  const LOW = 80, TARGET = 240;
+  const LOW = 80, TARGET = 210;
+  /* 현금의 35%까지만 쓴다 — 장사 이어 갈 돈은 남겨 둔다 */
+  let budget = Math.floor(Math.max(0, state.cash) * 0.35);
   let spent = 0; const bought = [];
-  DATA.ingredients.forEach(i => {
-    const cur = state.stock[i.id] || 0;
-    if (cur >= LOW) return;
+  const need = DATA.ingredients
+    .map(i => ({ i, cur: state.stock[i.id] || 0 }))
+    .filter(x => x.cur < LOW)
+    .sort((a, b) => a.cur - b.cur);
+  need.forEach(({ i, cur }) => {
+    if (budget <= 0) return;
     const want = Math.min(STOCK_MAX - cur, TARGET - cur);
-    const afford = Math.floor(Math.max(0, state.cash) / i.cost);
+    const afford = Math.floor(budget / i.cost);
     const n = Math.min(want, afford);
     if (n <= 0) return;
-    state.cash -= i.cost * n; state.stock[i.id] = cur + n; spent += i.cost * n;
+    const cost = i.cost * n;
+    state.cash -= cost; budget -= cost; spent += cost; state.stock[i.id] = cur + n;
     bought.push(`${i.name} ${n}개`);
   });
   if (spent) {
@@ -1817,7 +1823,7 @@ const BOSS = {
           ${state.loan > 0 ? `<tr><td>대출 이자 (하루 ${LOAN_RATE}%)</td><td class="neg">-${won(loanInterest())}</td></tr>` : ''}
         </tbody></table>
         <p class="muted mt-2 mb-0" style="font-size:13px">직원 효과 — 사이드 판매 +${Math.round(bon.sales * 100)}% · 실수 ${Math.round(mistakeRate() * 100)}% · 평판 +${bon.rep.toFixed(1)}/일</p>
-        <p class="mb-0 mt-1" style="font-size:13px">✨ 시즌 한정 ${season.items.length}종 판매 중 · ${season.endsOn}일차까지 (D-${Math.max(0, season.endsOn - state.day)}) · 본사 표준가 ${won(Math.round(state.priceInfo ? state.priceInfo.factor * 100 : 100))}%</p>
+        <p class="mb-0 mt-1" style="font-size:13px">✨ 시즌 한정 ${season.items.length}종 판매 중 · ${season.endsOn}일차까지 (D-${Math.max(0, season.endsOn - state.day)}) · 본사 표준가 ${Math.round((state.priceInfo ? state.priceInfo.factor : 1) * 100)}%</p>
         ${dem > cap ? '<p class="fw-bold mt-2 mb-0" style="font-size:14px">자리가 모자라 몇 명은 그냥 돌아가요. 직원을 더 뽑거나 그릴을 올리면 더 받을 수 있어요.</p>' : ''}
         ${state.cash < wages() + DATA.rent + storeDaily() + loanInterest() ? '<p class="neg fw-bold mt-2 mb-0" style="font-size:14px">현금이 조금 부족해요. 본사 지원이나 대출로 채우고 장사를 시작해도 돼요.</p>' : ''}
       </div>

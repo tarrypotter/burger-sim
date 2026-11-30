@@ -563,7 +563,7 @@ const seasonItems = () => seasonNow().items;
 const seasonBurgers = () => seasonItems().filter(m => m.kind === 'burger');
 const seasonSides = () => seasonItems().filter(m => m.kind === 'side');
 const seasonDrinks = () => seasonItems().filter(m => m.kind === 'drink');
-const allMenus = () => [...DATA.menus, ...seasonBurgers()];
+const allMenus = () => [...seasonBurgers(), ...DATA.menus];
 const allSides = () => [...DATA.sides, ...seasonSides(), ...seasonDrinks()];
 const seasonIds = () => new Set(seasonItems().map(m => m.id));
 const TEAM_INFO = {

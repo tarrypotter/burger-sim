@@ -287,8 +287,8 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .player-bar{display:flex;align-items:center;gap:8px;margin:8px 0 10px}
 .pl-auto{font-size:12px;font-weight:900;padding:6px 10px;border-radius:99px;border:2px solid var(--ink);background:#2E7D32;color:#fff;white-space:nowrap}
 .pl-auto[aria-pressed="false"]{background:#B3261B}
-.pl-pad{display:grid;grid-template-columns:repeat(3,30px);grid-template-rows:repeat(2,26px);gap:3px}
-.pl-pad button{border:2px solid var(--ink);background:#FFFDF7;border-radius:8px;font-size:12px;line-height:1;padding:0}
+.pl-pad{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,30px);gap:3px}
+.pl-pad button{border:2px solid var(--ink);background:#FFFDF7;border-radius:8px;font-size:14px;line-height:1;padding:0}
 .pl-pad button:active{background:var(--mustard)}
 .pl-up{grid-column:2;grid-row:1}
 .pl-left{grid-column:1;grid-row:2}
@@ -2696,7 +2696,7 @@ function makeShopScene(canvas, res, opts) {
   }
   if (PLAYER) {
     me = {
-      icon: '🙋', role: 'me', team: 'owner', x: SHOP.door.x - 46, y: FLOOR_Y(1), floor: 1, walk: false, phase: 0,
+      icon: '🙋', role: 'me', team: 'owner', x: SHOP.door.x + 44, y: FLOOR_Y(1), floor: 1, walk: false, phase: 0,
       skin: '#F1C9A5', hair: '#2B2320',
       shirt: PLAYER.mode === 'guest' ? '#8E5BD9' : (PLAYER.mode === 'work' ? '#2F6FD0' : '#B3261B'),
       apron: PLAYER.mode === 'guest' ? null : '#FFF6E0', hat: null, cap: null, pants: '#2F3A46',

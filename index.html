@@ -663,7 +663,7 @@ function makeCandidates(n) {
     const speed = clamp(52 + stars * 9 + Math.round(rand(-4, 6)), 40, 100);
     const quality = clamp(48 + stars * 10 + Math.round(rand(-5, 7)), 40, 100);
     const bonus = Math.max(0, (stars - 1) * 2 + Math.round(rand(0, 3)));
-    const wage = Math.round(wageOfStars(stars) * (1 + rand(-0.02, 0.02)) / 10) * 10;
+    const wage = Math.max(MIN_WAGE, Math.round(wageOfStars(stars) * (1 + rand(-0.02, 0.02)) / 10) * 10);
     out.push({ id: 'c' + Date.now() + i + Math.floor(Math.random() * 999), name, role: role.key, skill: stars, stars, speed, quality, bonus, wage });
   }
   return out.sort((a, b) => b.stars - a.stars || a.wage - b.wage);

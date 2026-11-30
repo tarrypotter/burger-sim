@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#D93A2B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>오늘도 버거집 - 사장·손님·알바 시뮬레이터</title>
+<meta name="description" content="햄버거 가게를 알바, 손님, 사장 세 가지 입장에서 플레이하는 시뮬레이터예요.">
+<meta property="og:title" content="오늘도 버거집">
+<meta property="og:description" content="주문받고, 사 먹고, 가게를 굴려 보세요. 세 역할이 같은 가게를 공유해요.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<style>
+:root{
+  --ketchup:#D93A2B; --ketchup-d:#A9261A; --mustard:#F5B82E; --pickle:#3F7D45;
+  --bun:#E7A955; --tile:#E6EFEA; --grout:#F7FBF8; --ink:#2A2420; --paper:#FFFDF7; --line:#D8D1C2;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --display:"Black Han Sans",var(--sans);
+  --ease-out:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.2,.9,.3,1.25);
+  --top:calc(56px + env(safe-area-inset-top)); --nav:calc(64px + env(safe-area-inset-bottom));
+}
+*{-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{position:fixed;inset:0;font-family:var(--sans);color:var(--ink);background:#C9D8CF;word-break:keep-all;line-height:1.65;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text;font-size:16px}
+.app{position:absolute;inset:0;max-width:540px;margin:0 auto;display:flex;flex-direction:column;
+  background-color:var(--tile);
+  background-image:linear-gradient(var(--grout) 2px,transparent 2px),linear-gradient(90deg,var(--grout) 2px,transparent 2px);
+  background-size:36px 36px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+/* top bar */
+.topbar{flex:0 0 auto;height:var(--top);padding-top:env(safe-area-inset-top);background:var(--ketchup);color:#fff;
+  display:flex;align-items:center;gap:6px;padding-left:8px;padding-right:12px;position:relative;z-index:5}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;
+  background:radial-gradient(circle at 10px 0,var(--ketchup) 9px,transparent 9.5px) repeat-x;background-size:20px 10px}
+.topbar h1{font-family:var(--display);font-weight:400;font-size:21px;margin:0;letter-spacing:-.01em;flex:1}
+.icon-btn{width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;font-size:22px}
+.icon-btn:active{background:rgba(255,255,255,.18)}
+.icon-btn:focus-visible,.btn:focus-visible,.navbtn:focus-visible,.ing:focus-visible,.role:focus-visible,.menu-item:focus-visible,.star:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.icon-btn[hidden]{display:none}
+.top-chip{font-size:13px;font-weight:700;background:rgba(0,0,0,.18);border-radius:99px;padding:3px 10px;font-variant-numeric:tabular-nums}
+/* scroll area */
+main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:22px 16px 24px;position:relative}
+.screen[hidden]{display:none!important}
+/* bottom nav */
+.bottomnav{flex:0 0 auto;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);background:var(--paper);border-top:2px solid var(--ink);
+  display:grid;grid-template-columns:repeat(4,1fr);z-index:5}
+.navbtn{border:0;background:none;color:#7A6F64;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:600}
+.navbtn i{font-size:21px;line-height:1}
+.navbtn[aria-current="page"]{color:var(--ketchup)}
+.navbtn[aria-current="page"] i{transform:translateY(-1px)}
+/* type */
+.display{font-family:var(--display);font-weight:400;letter-spacing:-.01em;line-height:1.15}
+.muted{color:#6E6459}
+.num{font-variant-numeric:tabular-nums}
+/* surfaces */
+.paper{background:var(--paper);border:2px solid var(--ink);border-radius:14px}
+.ticket{background:#fff;border-radius:4px;position:relative;padding:14px 16px 18px;box-shadow:0 2px 0 var(--line)}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;
+  background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/12px 8px repeat-x,linear-gradient(225deg,#fff 50%,transparent 50%) 0 0/12px 8px repeat-x}
+.btn{font-weight:700;border-radius:12px;border-width:2px}
+.btn-ketchup{background:var(--ketchup);border-color:var(--ink);color:#fff;box-shadow:0 3px 0 var(--ink)}
+.btn-ketchup:hover,.btn-ketchup:focus{background:var(--ketchup-d);color:#fff;border-color:var(--ink)}
+.btn-ketchup:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink);background:var(--ketchup-d)!important;color:#fff!important}
+.btn-mustard{background:var(--mustard);border-color:var(--ink);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn-mustard:hover,.btn-mustard:focus{background:#E8A814;color:var(--ink);border-color:var(--ink)}
+.btn-mustard:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink);background:#E8A814!important}
+.btn-line{background:var(--paper);border-color:var(--ink);color:var(--ink)}
+.btn-line:active{background:#F1EBDD!important}
+.btn:disabled{opacity:.45}
+/* home */
+.hero{text-align:center;padding:6px 0 4px}
+.hero h2{font-size:44px;margin:12px 0 6px}
+.hero p{margin:0 auto;max-width:22em;color:#5B5249}
+.roles{display:grid;gap:12px;margin-top:26px}
+.role{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;text-align:left;width:100%;
+  background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 14px 14px 12px;box-shadow:0 4px 0 var(--ink);color:var(--ink);transition:transform .12s var(--ease-out),box-shadow .12s var(--ease-out)}
+.role:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.role .badge-ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:28px;border:2px solid var(--ink)}
+.role b{font-size:18px;display:block}
+.role small{color:#6E6459;display:block;line-height:1.45}
+.role .stat{font-size:12px;font-weight:700;text-align:right;color:#5B5249;line-height:1.3}
+.status-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.status-row div{background:rgba(255,255,255,.7);border-radius:12px;padding:10px;text-align:center}
+.status-row b{display:block;font-size:17px}
+.status-row span{font-size:12px;color:#6E6459}
+/* burger layers */
+.stack{--w:180px;font-size:10px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start}
+.layer{width:var(--w);flex:0 0 auto;position:relative;margin-top:-.3em}
+.layer.drop{animation:drop .3s var(--spring) both}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+.l-bun_bottom{height:2.4em;background:#DE9C4B;border-radius:.6em .6em 1.8em 1.8em;box-shadow:inset 0 -.45em 0 #C27F35}
+.l-bun_top{height:4.6em;border-radius:9em 9em .8em .8em;background-color:#E7A955;box-shadow:inset 0 -.55em 0 #C98838;
+  background-image:radial-gradient(ellipse .35em .22em at 28% 30%,#FFF3D8 70%,transparent 75%),radial-gradient(ellipse .35em .22em at 46% 18%,#FFF3D8 70%,transparent 75%),
+  radial-gradient(ellipse .35em .22em at 64% 32%,#FFF3D8 70%,transparent 75%),radial-gradient(ellipse .35em .22em at 38% 48%,#FFF3D8 70%,transparent 75%),
+  radial-gradient(ellipse .35em .22em at 72% 52%,#FFF3D8 70%,transparent 75%),radial-gradient(ellipse .35em .22em at 20% 55%,#FFF3D8 70%,transparent 75%)}
+.l-patty{height:1.9em;width:calc(var(--w)*1.04);background:#6B3A22;border-radius:1em;box-shadow:inset 0 .3em 0 #8A5232,inset 0 -.3em 0 #4C2814}
+.l-cheese{height:1.3em;width:calc(var(--w)*1.08);background:var(--mustard);clip-path:polygon(0 0,100% 0,100% 55%,86% 55%,82% 100%,78% 55%,34% 55%,29% 90%,24% 55%,0 55%)}
+.l-lettuce{height:1.1em;width:calc(var(--w)*1.1);background:#6DB04A;border-radius:.3em .3em .9em .9em/.3em .3em .6em .6em;box-shadow:inset 0 -.25em 0 #4F8E33}
+.l-tomato{height:1em;width:calc(var(--w)*.92);background:#E2483A;border-radius:.5em;box-shadow:inset 0 -.25em 0 #B8342A}
+.l-onion{height:.8em;width:calc(var(--w)*.88);background:#F6ECF4;border:.22em solid #B67AAE;border-radius:.6em}
+.l-pickle{height:.8em;width:calc(var(--w)*.86);background:repeating-linear-gradient(90deg,#4E8B3A 0 2.2em,transparent 2.2em 3em);border-radius:.4em}
+.l-bacon{height:.9em;width:calc(var(--w)*1.06);background:repeating-linear-gradient(90deg,#B5462E 0 1em,#E9A48D 1em 1.4em);border-radius:.4em}
+.l-sauce{height:.7em;width:calc(var(--w)*.96);background:#EE8A3C;border-radius:.4em .4em 1em 1em}
+.stack.mini{--w:66px;font-size:3.7px}
+.stack.small{--w:110px;font-size:6px}
+.swatch{width:40px;height:22px;display:flex;align-items:center;justify-content:center}
+.swatch .layer{--w:38px;font-size:5px;margin:0}
+.swatch .l-bun_top{font-size:4px}
+.side-ic{font-size:22px;line-height:1}
+/* work mode */
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.hud div{background:var(--ink);color:#fff;border-radius:10px;padding:6px 8px;text-align:center}
+.hud b{font-size:20px;display:block;line-height:1.2}
+.hud span{font-size:11px;opacity:.75}
+.hud .warn{background:var(--ketchup)}
+.patience{height:8px;background:#EEE7DA;border-radius:99px;overflow:hidden;margin-top:10px}
+.patience i{display:block;height:100%;background:var(--pickle);border-radius:99px;transform-origin:left;transition:background .3s}
+.patience.low i{background:var(--ketchup)}
+.steps{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{font-size:13px;font-weight:600;border:1.5px solid var(--line);border-radius:8px;padding:2px 8px 2px 4px;display:flex;align-items:center;gap:5px;background:#fff}
+.steps li em{font-style:normal;font-size:11px;width:18px;height:18px;border-radius:50%;background:#EEE7DA;display:grid;place-items:center}
+.steps li.done{border-color:var(--pickle);background:#EAF4E6}
+.steps li.done em{background:var(--pickle);color:#fff}
+.steps li.bad{border-color:var(--ketchup);background:#FBE9E6}
+.note{display:inline-block;background:var(--mustard);font-weight:800;border-radius:6px;padding:1px 8px;margin-top:6px;font-size:14px}
+.plate-wrap{position:relative;height:178px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;margin:12px 0 6px}
+.plate-wrap .stack{max-height:160px}
+.plate{width:240px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--ink);margin-top:-6px;flex:0 0 auto}
+.plate-sides{position:absolute;right:8px;bottom:22px;display:flex;flex-direction:column;gap:4px;font-size:30px}
+.flash{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;white-space:nowrap;
+  font-family:var(--display);font-size:26px;padding:6px 16px;border-radius:12px;border:2px solid var(--ink);background:#fff;transition:opacity .2s,transform .25s var(--spring)}
+.flash.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.flash.good{background:#EAF4E6;color:var(--pickle)}
+.flash.bad{background:#FBE9E6;color:var(--ketchup-d)}
+.ing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ing{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--ink);transition:transform .08s}
+.ing:active{transform:scale(.94);background:#FFF2CC}
+.ing small{font-weight:500;color:#7A6F64;font-size:11px}
+.ing.low small{color:var(--ketchup);font-weight:800}
+.ing[aria-pressed="true"]{background:#FFF2CC;border-color:var(--ketchup)}
+.ing:disabled{opacity:.4}
+.actions{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:14px}
+.actions .btn{padding:13px 0;font-size:17px}
+/* guest */
+.wallet{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.wallet b{font-size:24px}
+.menu-item{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;width:100%;text-align:left;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:12px;color:var(--ink)}
+.menu-item:active{background:#FFF7E2}
+.menu-item .pic{height:64px;display:flex;align-items:flex-end;justify-content:center}
+.menu-item b{font-size:17px}
+.menu-item .price{font-weight:800;color:var(--ketchup-d)}
+.cartbar{position:sticky;bottom:0;margin:16px -16px -24px;padding:12px 16px calc(12px);background:linear-gradient(transparent,var(--tile) 30%)}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #EEE7DA;font-weight:600}
+.opt input{width:22px;height:22px;accent-color:var(--ketchup)}
+.opt span.ms-auto{font-weight:700;color:#6E6459}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.compare > div{background:#fff;border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:150px}
+.stars{display:flex;gap:6px;justify-content:center}
+.star{border:0;background:none;font-size:38px;color:#D8D1C2;line-height:1;padding:0 2px}
+.star.on{color:var(--mustard);-webkit-text-stroke:1.5px var(--ink)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.kitchen-who{display:flex;align-items:center;gap:10px}
+/* boss */
+.boss-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.boss-stats .paper{padding:12px 14px}
+.boss-stats b{font-size:22px;display:block;line-height:1.25}
+.boss-stats span{font-size:12px;color:#6E6459}
+.repbar{height:6px;background:#EEE7DA;border-radius:9px;margin-top:6px;overflow:hidden}
+.repbar i{display:block;height:100%;background:var(--pickle)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:18px -16px 14px;padding:0 16px 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabbtn{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px;color:var(--ink)}
+.tabbtn[aria-selected="true"]{background:var(--ink);color:#fff}
+.row-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #EEE7DA}
+.row-item:last-child{border-bottom:0}
+.row-item .grow{flex:1;min-width:0}
+.row-item b{display:block}
+.row-item small{color:#6E6459}
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper button{width:34px;height:34px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-weight:800;line-height:1;padding:0}
+.stepper button:active{background:#FFF2CC}
+.stepper span{min-width:66px;text-align:center;font-weight:800}
+.skill{color:var(--mustard);letter-spacing:1px;-webkit-text-stroke:.6px var(--ink)}
+.report td{padding:5px 0}
+.report td:last-child{text-align:right;font-weight:700}
+.report tr.total td{border-top:2px solid var(--ink);padding-top:9px;font-size:18px}
+.pos{color:var(--pickle)} .neg{color:var(--ketchup-d)}
+/* toast */
+.toast-lite{position:absolute;left:50%;bottom:calc(var(--nav) + 14px);transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:20;
+  background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;max-width:90%;text-align:center;transition:opacity .18s,transform .25s var(--ease-out)}
+.toast-lite.show{opacity:1;transform:translate(-50%,0)}
+.modal-content{border:2px solid var(--ink);border-radius:18px;background:var(--paper)}
+.modal-title{font-family:var(--display);font-weight:400;font-size:24px}
+.offcanvas-bottom{height:auto;max-height:82vh;border-radius:20px 20px 0 0;border-top:2px solid var(--ink)!important;background:var(--paper);max-width:540px;margin:0 auto}
+.offcanvas-body{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){
+  .layer.drop{animation:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <button class="icon-btn" id="backBtn" type="button" aria-label="뒤로 가기" hidden><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+    <h1 id="title">오늘도 버거집</h1>
+    <span class="top-chip" id="topChip"></span>
+  </header>
+
+  <main id="main">
+    <section class="screen" id="s-home" aria-label="홈"></section>
+    <section class="screen" id="s-work" aria-label="알바 모드" hidden></section>
+    <section class="screen" id="s-guest" aria-label="손님 모드" hidden></section>
+    <section class="screen" id="s-boss" aria-label="사장 모드" hidden></section>
+  </main>
+
+  <nav class="bottomnav" aria-label="메뉴">
+    <button class="navbtn" type="button" data-go="home"><i class="bi bi-house-door-fill" aria-hidden="true"></i>홈</button>
+    <button class="navbtn" type="button" data-go="work"><i class="bi bi-fire" aria-hidden="true"></i>알바</button>
+    <button class="navbtn" type="button" data-go="guest"><i class="bi bi-bag-heart-fill" aria-hidden="true"></i>손님</button>
+    <button class="navbtn" type="button" data-go="boss"><i class="bi bi-shop" aria-hidden="true"></i>사장</button>
+  </nav>
+
+  <div class="toast-lite" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div class="modal fade" id="dlg" tabindex="-1" aria-labelledby="dlgTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered px-2">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0"><h2 class="modal-title" id="dlgTitle"></h2></div>
+      <div class="modal-body" id="dlgBody"></div>
+      <div class="modal-footer border-0 pt-0 d-grid gap-2" id="dlgFoot" style="grid-template-columns:1fr"></div>
+    </div>
+  </div>
+</div>
+
+<div class="offcanvas offcanvas-bottom" tabindex="-1" id="sheet" aria-labelledby="sheetTitle">
+  <div class="offcanvas-header pb-1">
+    <h2 class="offcanvas-title display fs-3" id="sheetTitle"></h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="닫기"></button>
+  </div>
+  <div class="offcanvas-body pt-1" id="sheetBody"></div>
+</div>
+
+<script type="application/json" id="game-data">
+{
+  "start": { "cash": 300000, "wallet": 15000, "rep": 60 },
+  "shift": { "seconds": 90, "wage": 10000 },
+  "rent": 50000,
+  "dayHours": 8,
+  "grillCost": [0, 200000, 400000],
+  "ingredients": [
+    { "id": "bun_bottom", "name": "아랫빵", "cost": 150, "stock": 60, "layer": true },
+    { "id": "patty", "name": "패티", "cost": 900, "stock": 60, "layer": true },
+    { "id": "cheese", "name": "치즈", "cost": 250, "stock": 60, "layer": true },
+    { "id": "bacon", "name": "베이컨", "cost": 600, "stock": 30, "layer": true },
+    { "id": "lettuce", "name": "양상추", "cost": 120, "stock": 60, "layer": true },
+    { "id": "tomato", "name": "토마토", "cost": 180, "stock": 60, "layer": true },
+    { "id": "onion", "name": "양파", "cost": 80, "stock": 60, "layer": true },
+    { "id": "pickle", "name": "피클", "cost": 60, "stock": 60, "layer": true },
+    { "id": "sauce", "name": "소스", "cost": 70, "stock": 80, "layer": true },
+    { "id": "bun_top", "name": "윗빵", "cost": 150, "stock": 60, "layer": true },
+    { "id": "fries", "name": "감자튀김", "cost": 500, "stock": 40, "layer": false, "icon": "🍟" },
+    { "id": "cola", "name": "콜라", "cost": 300, "stock": 50, "layer": false, "icon": "🥤" }
+  ],
+  "menus": [
+    { "id": "classic", "name": "클래식 버거", "price": 5500, "pop": 3, "desc": "양상추와 토마토, 기본에 충실한 맛",
+      "recipe": ["bun_bottom", "patty", "lettuce", "tomato", "sauce", "bun_top"] },
+    { "id": "cheese", "name": "치즈버거", "price": 6000, "pop": 3, "desc": "녹은 치즈에 피클과 양파",
+      "recipe": ["bun_bottom", "patty", "cheese", "pickle", "onion", "bun_top"] },
+    { "id": "double", "name": "더블 치즈버거", "price": 7900, "pop": 2, "desc": "패티 두 장, 치즈 두 장",
+      "recipe": ["bun_bottom", "patty", "cheese", "patty", "cheese", "bun_top"] },
+    { "id": "bacon", "name": "베이컨 버거", "price": 7500, "pop": 2, "desc": "바삭한 베이컨과 특제 소스",
+      "recipe": ["bun_bottom", "patty", "bacon", "cheese", "lettuce", "sauce", "bun_top"] },
+    { "id": "veggie", "name": "채소 버거", "price": 5000, "pop": 1, "desc": "고기 없이 채소만 가득",
+      "recipe": ["bun_bottom", "lettuce", "tomato", "onion", "pickle", "sauce", "bun_top"] }
+  ],
+  "sides": [
+    { "id": "fries", "name": "감자튀김", "price": 2500 },
+    { "id": "cola", "name": "콜라", "price": 2000 }
+  ],
+  "removable": ["lettuce", "tomato", "onion", "pickle", "sauce"],
+  "extraCheesePrice": 500,
+  "customers": [
+    { "name": "출근길 직장인", "face": "🧑‍💼" }, { "name": "하교한 학생", "face": "🧒" },
+    { "name": "배고픈 택배 기사님", "face": "🧔" }, { "name": "산책 나온 할머니", "face": "👵" },
+    { "name": "운동 끝난 대학생", "face": "🧑‍🎓" }, { "name": "주말 가족 손님", "face": "👨‍👩‍👧" },
+    { "name": "야근하는 개발자", "face": "🧑‍💻" }, { "name": "단골 아저씨", "face": "👨" }
+  ],
+  "names": ["김민지", "이서준", "박하은", "최도윤", "정예린", "강지호", "윤서아", "임태민", "한소율", "오건우", "신다인", "조현우"],
+  "reviewTags": ["맛있어요", "빨리 나왔어요", "친절해요", "주문이 틀렸어요", "가격이 비싸요", "또 올게요"]
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(() => {
+'use strict';
+/* ---------- 데이터 ---------- */
+const DATA = JSON.parse(document.getElementById('game-data').textContent);
+const ING = Object.fromEntries(DATA.ingredients.map(i => [i.id, i]));
+const MENU = Object.fromEntries(DATA.menus.map(m => [m.id, m]));
+const SIDE = Object.fromEntries(DATA.sides.map(s => [s.id, s]));
+const KEY = 'burgerSim.v1';
+const $ = s => document.querySelector(s);
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function makeCandidates() {
+  const used = new Set(state ? state.staff.map(s => s.name) : []);
+  const pool = DATA.names.filter(n => !used.has(n));
+  const out = [];
+  for (let i = 0; i < 3 && pool.length; i++) {
+    const name = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+    const skill = 1 + Math.floor(Math.random() * 5);
+    out.push({ id: 'c' + Date.now() + i, name, skill, wage: Math.round((9600 + skill * 700 + rand(-300, 300)) / 100) * 100 });
+  }
+  return out;
+}
+function freshState() {
+  return {
+    day: 1, cash: DATA.start.cash, rep: DATA.start.rep, grill: 1,
+    prices: Object.fromEntries([...DATA.menus, ...DATA.sides].map(m => [m.id, m.price])),
+    stock: Object.fromEntries(DATA.ingredients.map(i => [i.id, i.stock])),
+    staff: [{ id: 's1', name: '김민지', skill: 2, wage: 10000 }],
+    candidates: [], wallet: DATA.start.wallet, earned: 0, shifts: 0, best: 0, reviews: [], log: []
+  };
+}
+let state = null;
+try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; }
+if (!state || !state.prices) state = freshState();
+if (!state.candidates.length) state.candidates = makeCandidates();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+save();
+
+/* ---------- 공통 UI ---------- */
+function layersHTML(list, dropFrom = Infinity) {
+  return list.map((id, i) => `<div class="layer l-${id}${i >= dropFrom ? ' drop' : ''}"></div>`).join('');
+}
+function stackHTML(list, cls = '') { return `<div class="stack ${cls}" aria-hidden="true">${layersHTML(list)}</div>`; }
+function swatch(id) {
+  const ing = ING[id];
+  return ing.layer ? `<span class="swatch" aria-hidden="true"><span class="layer l-${id}"></span></span>` : `<span class="swatch side-ic" aria-hidden="true">${ing.icon}</span>`;
+}
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200);
+}
+const dlgEl = $('#dlg'); const dlg = new bootstrap.Modal(dlgEl, { backdrop: 'static' });
+let dlgActions = [];
+function dialog(title, body, buttons = [{ label: '확인', cls: 'btn-ketchup' }]) {
+  $('#dlgTitle').textContent = title; $('#dlgBody').innerHTML = body;
+  dlgActions = buttons;
+  $('#dlgFoot').innerHTML = buttons.map((b, i) => `<button type="button" class="btn ${b.cls || 'btn-line'} py-2" data-dlg="${i}">${b.label}</button>`).join('');
+  dlg.show();
+}
+$('#dlgFoot').addEventListener('click', e => {
+  const b = e.target.closest('[data-dlg]'); if (!b) return;
+  const a = dlgActions[+b.dataset.dlg]; dlg.hide(); if (a && a.fn) a.fn();
+});
+const sheetEl = $('#sheet'); const sheet = new bootstrap.Offcanvas(sheetEl);
+const repStars = r => '★'.repeat(Math.round(r / 20)) + '☆'.repeat(5 - Math.round(r / 20));
+const skillDots = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+function sameMulti(a, b) { return [...a].sort().join() === [...b].sort().join(); }
+function diffText(expect, got) {
+  const cnt = arr => arr.reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), {});
+  const e = cnt(expect), g = cnt(got), msgs = [];
+  Object.keys(e).forEach(k => { if ((g[k] || 0) < e[k]) msgs.push(`${ING[k].name}이(가) 빠졌어요`); });
+  Object.keys(g).forEach(k => { if ((e[k] || 0) < g[k]) msgs.push(`${ING[k].name}이(가) 더 들어갔어요`); });
+  if (!msgs.length && expect.join() !== got.join()) msgs.push('쌓는 순서가 달라요');
+  return msgs;
+}
+
+/* ---------- 라우터 (뒤로 가기 지원) ---------- */
+const TITLES = { home: '오늘도 버거집', work: '알바 모드', guest: '손님 모드', boss: '사장 모드' };
+const RENDER = {};
+const navStack = [];
+let current = null;
+function go(name) { if (name === current) { RENDER[name](); return; } location.hash = name; }
+function route() {
+  let r = location.hash.slice(1) || 'home';
+  if (!TITLES[r]) r = 'home';
+  if (navStack[navStack.length - 2] === r) navStack.pop(); else if (navStack[navStack.length - 1] !== r) navStack.push(r);
+  if (current === 'work' && r !== 'work' && shift) endShift(true);
+  current = r;
+  Object.keys(TITLES).forEach(k => { $('#s-' + k).hidden = k !== r; });
+  $('#title').textContent = TITLES[r];
+  $('#backBtn').hidden = r === 'home';
+  document.querySelectorAll('.navbtn').forEach(b => b.toggleAttribute('aria-current', false) || (b.dataset.go === r && b.setAttribute('aria-current', 'page')));
+  $('#main').scrollTop = 0;
+  RENDER[r]();
+}
+function topChip(text) { $('#topChip').textContent = text; }
+$('#backBtn').addEventListener('click', () => {
+  if (navStack.length > 1) history.back(); else { location.replace('#home'); }
+});
+document.querySelector('.bottomnav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+
+/* ---------- 확대 막기 ---------- */
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('gesturechange', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
+document.addEventListener('touchstart', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+let lastTouch = 0;
+document.addEventListener('touchend', e => {
+  const now = Date.now();
+  if (now - lastTouch < 350) {
+    e.preventDefault();
+    const t = e.target.closest('button,a,label,input,[data-act]');
+    if (t) t.click();
+  }
+  lastTouch = now;
+}, { passive: false });
+document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+
+/* ---------- 홈 ---------- */
+let heroPlayed = false;
+RENDER.home = () => {
+  topChip(`${state.day}일차`);
+  const hero = ['bun_bottom', 'patty', 'cheese', 'lettuce', 'tomato', 'bun_top'];
+  const lowStock = DATA.ingredients.filter(i => state.stock[i.id] < 10).length;
+  $('#s-home').innerHTML = `
+    <div class="hero">
+      <div class="stack" style="--w:170px;height:150px" aria-hidden="true">${layersHTML(hero, heroPlayed ? Infinity : 0)}</div>
+      <h2 class="display">오늘도 버거집</h2>
+      <p>주문받고, 사 먹고, 가게를 굴려 보세요. 세 역할이 같은 가게를 함께 써요.</p>
+    </div>
+    <div class="roles">
+      <button class="role" type="button" data-go="work">
+        <span class="badge-ic" style="background:var(--mustard)" aria-hidden="true">🍳</span>
+        <span><b>알바로 일하기</b><small>주문서대로 재료를 쌓아 90초 동안 버거를 내보내요</small></span>
+        <span class="stat num">최고<br>${state.best}개</span>
+      </button>
+      <button class="role" type="button" data-go="guest">
+        <span class="badge-ic" style="background:#BFE0B5" aria-hidden="true">🛍️</span>
+        <span><b>손님으로 사 먹기</b><small>내 돈으로 주문하고, 받은 버거에 별점을 남겨요</small></span>
+        <span class="stat num">지갑<br>${won(state.wallet)}</span>
+      </button>
+      <button class="role" type="button" data-go="boss">
+        <span class="badge-ic" style="background:#F6C3BC" aria-hidden="true">🏪</span>
+        <span><b>사장으로 운영하기</b><small>가격과 재고, 직원을 정하고 하루 장사를 돌려요</small></span>
+        <span class="stat num">현금<br>${won(state.cash)}</span>
+      </button>
+    </div>
+    <div class="status-row">
+      <div><b class="num">${state.day}일차</b><span>영업일</span></div>
+      <div><b class="num">${Math.round(state.rep)}점</b><span>가게 평판</span></div>
+      <div><b class="num ${lowStock ? 'neg' : ''}">${lowStock ? lowStock + '종' : '넉넉'}</b><span>떨어져 가는 재료</span></div>
+    </div>`;
+  heroPlayed = true;
+};
+document.getElementById('s-home').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+
+/* ---------- 알바 모드 ---------- */
+let shift = null;
+const workEl = $('#s-work');
+function makeOrder() {
+  const m = pick(DATA.menus);
+  let expect = [...m.recipe], note = '';
+  const r = Math.random();
+  if (r < 0.22) {
+    const rem = [...new Set(expect.filter(x => DATA.removable.includes(x)))];
+    if (rem.length) { const x = pick(rem); expect = expect.filter(y => y !== x); note = `${ING[x].name} 빼 주세요`; }
+  } else if (r < 0.34) {
+    expect.splice(expect.indexOf('patty') + 1 || 1, 0, 'cheese'); note = '패티 위에 치즈 한 장 추가요';
+  }
+  const sides = [];
+  if (Math.random() < 0.4) sides.push('fries');
+  if (Math.random() < 0.4) sides.push('cola');
+  const patience = Math.max(14, 30 - (state.day - 1) * 0.6);
+  return { menu: m.id, expect, note, sides, patience, left: patience, who: pick(DATA.customers) };
+}
+RENDER.work = () => {
+  topChip(`시급 ${won(DATA.shift.wage)}`);
+  if (shift) return drawShift();
+  const empty = DATA.ingredients.filter(i => state.stock[i.id] < 5);
+  workEl.innerHTML = `
+    <div class="ticket mb-4">
+      <h2 class="display fs-2 mb-2">오늘 근무</h2>
+      <p class="mb-2">손님 주문서를 보고 <b>아랫빵부터 윗빵까지 순서대로</b> 재료를 눌러 쌓은 뒤 서빙하세요. 사이드도 같이 챙겨야 해요.</p>
+      <ul class="mb-0 ps-3 muted" style="font-size:14px">
+        <li>근무 시간 ${DATA.shift.seconds}초, 끝나면 시급 ${won(DATA.shift.wage)}을 받아요</li>
+        <li>빨리, 정확하게 내면 팁이 붙어요</li>
+        <li>누른 재료는 가게 재고에서 빠져요. 버리면 손해예요</li>
+      </ul>
+    </div>
+    ${empty.length ? `<div class="paper p-3 mb-3"><b class="neg">재고가 거의 없어요</b><div class="muted" style="font-size:14px">${empty.map(i => i.name).join(', ')}. 사장 모드에서 채울 수 있어요.</div></div>` : ''}
+    <div class="row g-2 text-center mb-4">
+      <div class="col"><div class="paper py-2"><b class="num d-block fs-5">${state.shifts}번</b><small class="muted">근무 횟수</small></div></div>
+      <div class="col"><div class="paper py-2"><b class="num d-block fs-5">${state.best}개</b><small class="muted">최고 완벽 서빙</small></div></div>
+      <div class="col"><div class="paper py-2"><b class="num d-block fs-5">${won(state.earned)}</b><small class="muted">번 돈</small></div></div>
+    </div>
+    <button class="btn btn-ketchup w-100 py-3 fs-5" type="button" data-act="start">근무 시작</button>`;
+};
+function drawShift() {
+  const o = shift.order, m = MENU[o.menu];
+  workEl.innerHTML = `
+    <div class="hud">
+      <div id="hudTimeBox"><b class="num" id="hudTime">${Math.ceil(shift.left)}</b><span>남은 초</span></div>
+      <div><b class="num" id="hudServed">${shift.perfect}/${shift.served}</b><span>완벽/서빙</span></div>
+      <div><b class="num" id="hudTips">${shift.tips.toLocaleString('ko-KR')}</b><span>팁(원)</span></div>
+    </div>
+    <div class="ticket">
+      <div class="d-flex align-items-center gap-2">
+        <span style="font-size:28px" aria-hidden="true">${o.who.face}</span>
+        <div class="flex-grow-1"><small class="muted d-block" style="line-height:1.2">${o.who.name}</small><b class="fs-5">${m.name}</b>
+          ${o.sides.map(s => `<span class="ms-1">${ING[s].icon}${ING[s].name}</span>`).join('')}</div>
+      </div>
+      ${o.note ? `<span class="note">${o.note}</span>` : ''}
+      <ol class="steps" id="steps" aria-label="쌓는 순서"></ol>
+      <div class="patience" id="pat" role="progressbar" aria-label="손님 인내심"><i id="patBar"></i></div>
+    </div>
+    <div class="plate-wrap">
+      <div class="stack" id="plateStack" aria-label="내가 쌓은 버거"></div>
+      <div class="plate" aria-hidden="true"></div>
+      <div class="plate-sides" id="plateSides" aria-hidden="true"></div>
+      <div class="flash" id="flash" role="status" aria-live="assertive"></div>
+    </div>
+    <div class="ing-grid" id="ingGrid">
+      ${DATA.ingredients.map(i => `<button class="ing" type="button" data-act="ing" data-id="${i.id}" ${!i.layer ? 'aria-pressed="false"' : ''}>${swatch(i.id)}${i.name}<small class="num" data-stock="${i.id}"></small></button>`).join('')}
+    </div>
+    <div class="actions">
+      <button class="btn btn-line" type="button" data-act="trash"><i class="bi bi-trash3" aria-hidden="true"></i> 버리기</button>
+      <button class="btn btn-ketchup" type="button" data-act="serve">서빙하기</button>
+    </div>`;
+  updatePlate(false); updateStock(); tickUI();
+}
+function updateSteps() {
+  const o = shift.order, st = shift.stack;
+  $('#steps').innerHTML = o.expect.map((id, i) => {
+    const cls = i < st.length ? (st[i] === id ? 'done' : 'bad') : '';
+    return `<li class="${cls}"><em>${i + 1}</em>${ING[id].name}</li>`;
+  }).join('');
+}
+function updatePlate(dropLast = true) {
+  const el = $('#plateStack');
+  el.innerHTML = layersHTML(shift.stack, dropLast ? shift.stack.length - 1 : Infinity);
+  $('#plateSides').innerHTML = shift.sides.map(s => ING[s].icon).join('<br>');
+  document.querySelectorAll('[data-act="ing"][aria-pressed]').forEach(b => b.setAttribute('aria-pressed', shift.sides.includes(b.dataset.id)));
+  updateSteps();
+}
+function updateStock() {
+  document.querySelectorAll('[data-stock]').forEach(s => {
+    const n = state.stock[s.dataset.stock];
+    s.textContent = n > 0 ? `${n}개` : '없음';
+    s.parentElement.classList.toggle('low', n < 10);
+  });
+}
+function tickUI() {
+  if (!shift) return;
+  const o = shift.order, ratio = clamp(o.left / o.patience, 0, 1);
+  const t = $('#hudTime'); if (!t) return;
+  t.textContent = Math.ceil(shift.left);
+  $('#hudTimeBox').classList.toggle('warn', shift.left <= 10);
+  $('#patBar').style.transform = `scaleX(${ratio})`;
+  $('#pat').classList.toggle('low', ratio < 0.3);
+  $('#pat').setAttribute('aria-valuenow', Math.round(ratio * 100));
+}
+function startShift() {
+  shift = { left: DATA.shift.seconds, served: 0, perfect: 0, missed: 0, tips: 0, sales: 0, stack: [], sides: [], order: makeOrder(), lock: false };
+  drawShift();
+  let last = performance.now();
+  shift.timer = setInterval(() => {
+    const now = performance.now(), dt = (now - last) / 1000; last = now;
+    if (!shift) return;
+    shift.left -= dt;
+    if (!shift.lock) shift.order.left -= dt;
+    if (shift.order.left <= 0 && !shift.lock) {
+      shift.missed++; state.rep = clamp(state.rep - 1.5, 0, 100);
+      flash('손님이 나갔어요', 'bad'); nextOrder();
+    }
+    if (shift.left <= 0) { endShift(false); return; }
+    tickUI();
+  }, 200);
+}
+function nextOrder() {
+  shift.lock = true;
+  setTimeout(() => {
+    if (!shift) return;
+    shift.order = makeOrder(); shift.stack = []; shift.sides = []; shift.lock = false;
+    drawShift();
+  }, 650);
+}
+let flashT;
+function flash(msg, kind) {
+  const f = $('#flash'); if (!f) return;
+  f.textContent = msg; f.className = `flash show ${kind}`;
+  clearTimeout(flashT); flashT = setTimeout(() => f.classList.remove('show'), 900);
+}
+function tapIngredient(id) {
+  if (!shift || shift.lock) return;
+  const ing = ING[id];
+  if (!ing.layer) {
+    const i = shift.sides.indexOf(id);
+    if (i >= 0) { shift.sides.splice(i, 1); state.stock[id]++; }
+    else { if (state.stock[id] <= 0) return toast('재고가 없어요. 사장 모드에서 채워 주세요'); state.stock[id]--; shift.sides.push(id); }
+  } else {
+    if (state.stock[id] <= 0) return toast(`${ing.name} 재고가 없어요. 사장 모드에서 채워 주세요`);
+    if (shift.stack.length >= 12) return toast('더 쌓으면 무너져요');
+    state.stock[id]--; shift.stack.push(id);
+  }
+  updatePlate(ing.layer); updateStock();
+}
+function serve() {
+  if (!shift || shift.lock) return;
+  const o = shift.order;
+  if (!shift.stack.length) return toast('먼저 재료를 쌓아 주세요');
+  const okStack = o.expect.join() === shift.stack.join();
+  const okSides = sameMulti(o.sides, shift.sides);
+  const pay = state.prices[o.menu] + shift.sides.filter(s => o.sides.includes(s)).reduce((a, s) => a + state.prices[s], 0);
+  shift.served++; shift.sales += pay; state.cash += pay;
+  if (okStack && okSides) {
+    const tip = Math.round((300 + 1200 * (o.left / o.patience)) / 100) * 100;
+    shift.perfect++; shift.tips += tip; state.rep = clamp(state.rep + 0.6, 0, 100);
+    flash(`완벽해요! 팁 +${tip.toLocaleString('ko-KR')}원`, 'good');
+  } else {
+    const why = okStack ? (o.sides.length > shift.sides.length ? '사이드가 빠졌어요' : '사이드가 달라요') : diffText(o.expect, shift.stack)[0];
+    state.rep = clamp(state.rep - 1.2, 0, 100);
+    flash(why, 'bad');
+  }
+  save(); nextOrder();
+}
+function endShift(early) {
+  if (!shift) return;
+  clearInterval(shift.timer);
+  const s = shift; shift = null;
+  const worked = (DATA.shift.seconds - Math.max(0, s.left)) / DATA.shift.seconds;
+  const wage = Math.round(DATA.shift.wage * worked / 100) * 100;
+  state.cash -= wage; state.wallet += wage + s.tips; state.earned += wage + s.tips;
+  state.shifts++; state.best = Math.max(state.best, s.perfect);
+  save();
+  if (early) { toast(`근무를 일찍 마쳤어요. ${won(wage + s.tips)}을 받았어요`); return; }
+  dialog('근무 끝!', `
+    <table class="w-100 report"><tbody>
+      <tr><td>서빙한 버거</td><td>${s.served}개</td></tr>
+      <tr><td>완벽하게 낸 버거</td><td class="pos">${s.perfect}개</td></tr>
+      <tr><td>기다리다 나간 손님</td><td class="neg">${s.missed}명</td></tr>
+      <tr><td>가게 매출에 보탠 돈</td><td>${won(s.sales)}</td></tr>
+      <tr><td>시급</td><td>${won(wage)}</td></tr>
+      <tr><td>팁</td><td>${won(s.tips)}</td></tr>
+      <tr class="total"><td>내 지갑에 들어온 돈</td><td class="pos">${won(wage + s.tips)}</td></tr>
+    </tbody></table>
+    <p class="muted mt-3 mb-0" style="font-size:14px">번 돈은 손님 모드에서 버거 사 먹는 데 쓸 수 있어요.</p>`,
+    [{ label: '한 번 더 근무', cls: 'btn-ketchup', fn: startShift }, { label: '손님으로 사 먹으러 가기', cls: 'btn-line', fn: () => go('guest') }]);
+  RENDER.work();
+}
+workEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'start') startShift();
+  else if (a === 'ing') tapIngredient(b.dataset.id);
+  else if (a === 'serve') serve();
+  else if (a === 'trash') {
+    if (!shift || shift.lock || (!shift.stack.length && !shift.sides.length)) return;
+    shift.stack = []; shift.sides = []; updatePlate(false); save(); toast('버렸어요. 쓴 재료는 돌아오지 않아요');
+  }
+});
+
+/* ---------- 손님 모드 ---------- */
+const guestEl = $('#s-guest');
+let guest = { phase: 'menu', cart: [], made: [], staff: null, stars: 0, tags: [] };
+function buildExpect(menuId, remove, extraCheese) {
+  let e = MENU[menuId].recipe.filter(x => !remove.includes(x));
+  if (extraCheese) e.splice(e.indexOf('patty') + 1 || 1, 0, 'cheese');
+  return e;
+}
+const itemPrice = it => state.prices[it.menu] + (it.extraCheese ? DATA.extraCheesePrice : 0) + it.sides.reduce((a, s) => a + state.prices[s], 0);
+const cartTotal = () => guest.cart.reduce((a, it) => a + itemPrice(it), 0);
+RENDER.guest = () => {
+  topChip(`지갑 ${won(state.wallet)}`);
+  if (guest.phase === 'kitchen') return drawKitchen();
+  if (guest.phase === 'result') return drawResult();
+  const total = cartTotal();
+  guestEl.innerHTML = `
+    <div class="paper wallet mb-3">
+      <span style="font-size:30px" aria-hidden="true">👛</span>
+      <div class="flex-grow-1"><small class="muted d-block">내 지갑</small><b class="num">${won(state.wallet)}</b></div>
+      <button class="btn btn-mustard btn-sm px-3" type="button" data-act="earn">알바로 벌기</button>
+    </div>
+    <div class="d-flex justify-content-between align-items-end mb-2">
+      <h2 class="display fs-3 m-0">메뉴</h2>
+      <small class="muted">가게 평판 <span class="skill">${repStars(state.rep)}</span></small>
+    </div>
+    <div class="d-grid gap-2">
+      ${DATA.menus.map(m => `
+        <button class="menu-item" type="button" data-act="menu" data-id="${m.id}">
+          <span class="pic">${stackHTML(m.recipe, 'mini')}</span>
+          <span><b class="d-block">${m.name}</b><small class="muted d-block" style="line-height:1.4">${m.desc}</small><span class="price num">${won(state.prices[m.id])}</span></span>
+        </button>`).join('')}
+    </div>
+    ${guest.cart.length ? `
+    <div class="cartbar">
+      <div class="paper p-3">
+        ${guest.cart.map((it, i) => `<div class="d-flex align-items-center gap-2 mb-1"><span class="flex-grow-1">${MENU[it.menu].name}${it.remove.length ? ` <small class="muted">${it.remove.map(r => ING[r].name).join(', ')} 빼기</small>` : ''}${it.extraCheese ? ' <small class="muted">치즈 추가</small>' : ''}${it.sides.map(s => ' ' + ING[s].icon).join('')}</span><b class="num">${won(itemPrice(it))}</b><button class="icon-btn" style="width:32px;height:32px;font-size:16px" type="button" data-act="rmcart" data-i="${i}" aria-label="${MENU[it.menu].name} 빼기"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>`).join('')}
+        <button class="btn btn-ketchup w-100 py-2 mt-2 fs-5" type="button" data-act="pay">${won(total)} 결제하기</button>
+      </div>
+    </div>` : ''}`;
+};
+let sheetMenu = null;
+function openOptions(id) {
+  sheetMenu = id; const m = MENU[id];
+  const rem = [...new Set(m.recipe.filter(x => DATA.removable.includes(x)))];
+  $('#sheetTitle').textContent = m.name;
+  $('#sheetBody').innerHTML = `
+    <form id="optForm">
+      <p class="muted mb-1" style="font-size:14px">빼고 싶은 재료를 고르세요</p>
+      ${rem.map(r => `<label class="opt"><input type="checkbox" name="remove" value="${r}">${swatch(r)}${ING[r].name} 빼기</label>`).join('')}
+      ${m.recipe.includes('patty') ? `<label class="opt"><input type="checkbox" name="extra" value="1">${swatch('cheese')}치즈 추가<span class="ms-auto">+${won(DATA.extraCheesePrice)}</span></label>` : ''}
+      <p class="muted mb-1 mt-3" style="font-size:14px">사이드</p>
+      ${DATA.sides.map(s => `<label class="opt"><input type="checkbox" name="side" value="${s.id}">${swatch(s.id)}${s.name}<span class="ms-auto">+${won(state.prices[s.id])}</span></label>`).join('')}
+      <button class="btn btn-ketchup w-100 py-2 mt-3 fs-5" type="submit">장바구니에 담기</button>
+    </form>`;
+  sheet.show();
+}
+sheetEl.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  guest.cart.push({ menu: sheetMenu, remove: f.getAll('remove'), extraCheese: !!f.get('extra'), sides: f.getAll('side') });
+  sheet.hide(); toast(`${MENU[sheetMenu].name}을(를) 담았어요`); RENDER.guest();
+});
+function applyMistake(expect, skill) {
+  const got = [...expect];
+  if (Math.random() > 0.34 - skill * 0.065) return got;
+  const mid = got.map((x, i) => i).filter(i => i > 0 && i < got.length - 1);
+  const t = Math.random();
+  if (t < 0.4 && mid.length) got.splice(pick(mid), 1);
+  else if (t < 0.7 && mid.length > 1) { const i = mid[Math.floor(Math.random() * (mid.length - 1))]; [got[i], got[i + 1]] = [got[i + 1], got[i]]; }
+  else got.splice(1 + Math.floor(Math.random() * (got.length - 1)), 0, pick(DATA.removable));
+  return got;
+}
+function pay() {
+  const total = cartTotal();
+  if (total > state.wallet) {
+    dialog('돈이 모자라요', `<p class="mb-0">${won(total - state.wallet)}이 더 필요해요. 알바 모드에서 일하면 시급과 팁이 지갑에 들어와요.</p>`,
+      [{ label: '알바하러 가기', cls: 'btn-ketchup', fn: () => go('work') }, { label: '닫기' }]);
+    return;
+  }
+  state.wallet -= total; state.cash += total;
+  guest.staff = state.staff.length ? pick(state.staff) : { name: '사장님', skill: 3 };
+  guest.made = guest.cart.map(it => {
+    const expect = buildExpect(it.menu, it.remove, it.extraCheese);
+    let got = applyMistake(expect, guest.staff.skill);
+    got = got.filter(id => { if (state.stock[id] > 0) { state.stock[id]--; return true; } return false; });
+    const sides = it.sides.filter(s => { if (state.stock[s] > 0) { state.stock[s]--; return true; } return false; });
+    return { ...it, expect, got, gotSides: sides, shown: 0 };
+  });
+  guest.cart = []; guest.phase = 'kitchen'; guest.stars = 0; guest.tags = [];
+  save(); RENDER.guest(); runKitchen();
+}
+let kitchenT = null;
+function drawKitchen() {
+  const idx = guest.made.findIndex(x => x.shown < x.got.length);
+  const it = guest.made[idx < 0 ? guest.made.length - 1 : idx];
+  guestEl.innerHTML = `
+    <div class="ticket mb-3">
+      <div class="kitchen-who"><span style="font-size:32px" aria-hidden="true">🧑‍🍳</span>
+        <div><b>${esc(guest.staff.name)}</b> ${guest.staff.name !== '사장님' ? '알바가' : '이'} 만들고 있어요<br><small class="muted">실력 <span class="skill">${skillDots(guest.staff.skill)}</span></small></div></div>
+    </div>
+    <p class="text-center fw-bold mb-0">${MENU[it.menu].name} <span class="muted">(${Math.min(idx < 0 ? guest.made.length : idx + 1, guest.made.length)}/${guest.made.length})</span></p>
+    <div class="plate-wrap"><div class="stack" id="kStack">${layersHTML(it.got.slice(0, it.shown))}</div><div class="plate" aria-hidden="true"></div></div>
+    <p class="text-center muted" role="status">조금만 기다려 주세요</p>`;
+}
+function runKitchen() {
+  clearInterval(kitchenT);
+  const speed = 620 - guest.staff.skill * 80;
+  kitchenT = setInterval(() => {
+    const it = guest.made.find(x => x.shown < x.got.length);
+    if (!it) { clearInterval(kitchenT); setTimeout(() => { guest.phase = 'result'; if (current === 'guest') RENDER.guest(); }, 500); return; }
+    it.shown++;
+    if (current === 'guest') {
+      const k = $('#kStack');
+      if (k && it.shown > 1) k.insertAdjacentHTML('beforeend', `<div class="layer l-${it.got[it.shown - 1]} drop"></div>`); else drawKitchen();
+    }
+  }, speed);
+}
+function drawResult() {
+  guestEl.innerHTML = `
+    <h2 class="display fs-2 mb-3">나왔어요!</h2>
+    ${guest.made.map(it => {
+      const d = diffText(it.expect, it.got); const missSide = it.sides.length - it.gotSides.length;
+      if (missSide > 0) d.push('사이드가 다 떨어져서 못 받았어요');
+      return `<div class="paper p-3 mb-3">
+        <b class="d-block mb-2">${MENU[it.menu].name}</b>
+        <div class="compare">
+          <div>${stackHTML(it.expect, 'small')}<small class="muted mt-2">주문한 버거</small></div>
+          <div>${stackHTML(it.got, 'small')}<small class="muted mt-2">받은 버거 ${it.gotSides.map(s => ING[s].icon).join('')}</small></div>
+        </div>
+        <p class="mt-2 mb-0 fw-bold ${d.length ? 'neg' : 'pos'}">${d.length ? d.join(' / ') : '주문 그대로 나왔어요'}</p>
+      </div>`;
+    }).join('')}
+    <div class="paper p-3 text-center">
+      <b class="d-block mb-2">별점을 남겨 주세요</b>
+      <div class="stars mb-3" role="radiogroup" aria-label="별점">
+        ${[1, 2, 3, 4, 5].map(n => `<button class="star ${n <= guest.stars ? 'on' : ''}" type="button" role="radio" aria-checked="${n === guest.stars}" aria-label="${n}점" data-act="star" data-n="${n}">★</button>`).join('')}
+      </div>
+      <div class="chipset mb-3">${DATA.reviewTags.map(t => `<button class="chip" type="button" data-act="tag" data-t="${t}" aria-pressed="${guest.tags.includes(t)}">${t}</button>`).join('')}</div>
+      <button class="btn btn-ketchup w-100 py-2 fs-5" type="button" data-act="review" ${guest.stars ? '' : 'disabled'}>리뷰 남기기</button>
+    </div>`;
+}
+guestEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'menu') openOptions(b.dataset.id);
+  else if (a === 'earn') go('work');
+  else if (a === 'rmcart') { guest.cart.splice(+b.dataset.i, 1); RENDER.guest(); }
+  else if (a === 'pay') pay();
+  else if (a === 'star') { guest.stars = +b.dataset.n; drawResult(); }
+  else if (a === 'tag') { const t = b.dataset.t; guest.tags = guest.tags.includes(t) ? guest.tags.filter(x => x !== t) : [...guest.tags, t]; b.setAttribute('aria-pressed', guest.tags.includes(t)); }
+  else if (a === 'review') {
+    const delta = (guest.stars - 3) * 1.5;
+    state.rep = clamp(state.rep + delta, 0, 100);
+    state.reviews.unshift({ day: state.day, stars: guest.stars, tags: guest.tags, menus: guest.made.map(m => MENU[m.menu].name), staff: guest.staff.name });
+    state.reviews = state.reviews.slice(0, 40);
+    save(); guest = { phase: 'menu', cart: [], made: [], staff: null, stars: 0, tags: [] };
+    toast(`리뷰를 남겼어요. 가게 평판 ${delta >= 0 ? '+' : ''}${delta}`); RENDER.guest();
+  }
+});
+
+/* ---------- 사장 모드 ---------- */
+const bossEl = $('#s-boss');
+let bossTab = 'open';
+const TABS = [['open', '영업'], ['price', '가격'], ['stock', '재고'], ['staff', '직원'], ['review', '리뷰']];
+const recipeCost = id => MENU[id].recipe.reduce((a, x) => a + ING[x].cost, 0);
+const capacity = () => {
+  const base = state.staff.length ? state.staff.reduce((a, s) => a + 8 + s.skill * 4, 0) : 8;
+  return Math.round(base * (1 + (state.grill - 1) * 0.35));
+};
+const priceRatio = () => DATA.menus.reduce((a, m) => a + state.prices[m.id] / m.price, 0) / DATA.menus.length;
+const demandBase = () => Math.round((18 + state.rep * 0.35) * Math.pow(priceRatio(), -1.6));
+const wages = () => state.staff.reduce((a, s) => a + s.wage * DATA.dayHours, 0);
+RENDER.boss = () => {
+  topChip(`${state.day}일차`);
+  bossEl.innerHTML = `
+    <div class="boss-stats">
+      <div class="paper"><span>가게 현금</span><b class="num ${state.cash < 0 ? 'neg' : ''}">${won(state.cash)}</b></div>
+      <div class="paper"><span>평판</span><b class="num">${Math.round(state.rep)}점</b><div class="repbar"><i style="width:${state.rep}%"></i></div></div>
+    </div>
+    <div class="tabs" role="tablist">${TABS.map(([k, l]) => `<button class="tabbtn" type="button" role="tab" aria-selected="${k === bossTab}" data-act="tab" data-k="${k}">${l}</button>`).join('')}</div>
+    <div role="tabpanel">${BOSS[bossTab]()}</div>`;
+};
+const BOSS = {
+  open() {
+    const cap = capacity(), dem = demandBase(), next = DATA.grillCost[state.grill];
+    return `
+      <div class="ticket mb-4">
+        <h2 class="display fs-3 mb-2">${state.day}일차 장사 준비</h2>
+        <table class="w-100 report"><tbody>
+          <tr><td>예상 손님</td><td>${Math.round(dem * .85)}~${Math.round(dem * 1.15)}명</td></tr>
+          <tr><td>하루에 받을 수 있는 손님</td><td>${cap}명</td></tr>
+          <tr><td>인건비 (${state.staff.length}명, ${DATA.dayHours}시간)</td><td class="neg">-${won(wages())}</td></tr>
+          <tr><td>월세 하루치</td><td class="neg">-${won(DATA.rent)}</td></tr>
+        </tbody></table>
+        ${dem > cap ? '<p class="neg fw-bold mt-2 mb-0" style="font-size:14px">손님이 받을 수 있는 수보다 많아요. 직원을 더 뽑거나 그릴을 바꿔 보세요.</p>' : ''}
+      </div>
+      <button class="btn btn-ketchup w-100 py-3 fs-5 mb-4" type="button" data-act="openday" id="openBtn">${state.day}일차 영업 시작</button>
+      <div class="paper row-item">
+        <span style="font-size:28px" aria-hidden="true">🔥</span>
+        <div class="grow"><b>그릴 ${state.grill}단계</b><small>단계가 오를 때마다 하루에 받는 손님이 35% 늘어요</small></div>
+        ${next ? `<button class="btn btn-mustard btn-sm" type="button" data-act="grill">${won(next)}</button>` : '<small class="fw-bold">최고 단계</small>'}
+      </div>
+      ${state.log.length ? `<h3 class="fs-6 fw-bold mt-4 mb-2">지난 장사</h3><div class="paper">${state.log.slice(0, 5).map(l => `<div class="row-item"><div class="grow"><b>${l.day}일차</b><small>손님 ${l.served}명, 놓친 손님 ${l.lost}명</small></div><b class="num ${l.profit >= 0 ? 'pos' : 'neg'}">${l.profit >= 0 ? '+' : ''}${won(l.profit)}</b></div>`).join('')}</div>` : ''}
+      <button class="btn btn-link text-secondary w-100 mt-4" type="button" data-act="reset">처음부터 다시 하기</button>`;
+  },
+  price() {
+    return `<p class="muted" style="font-size:14px">비싸게 받으면 한 개당 남는 돈은 늘지만 손님이 줄어요. 손님 모드에서도 이 가격으로 팔려요.</p>
+      <div class="paper">${[...DATA.menus, ...DATA.sides].map(m => {
+        const cost = MENU[m.id] ? recipeCost(m.id) : ING[m.id].cost;
+        return `<div class="row-item"><div class="grow"><b>${m.name}</b><small>재료비 ${won(cost)}, 남는 돈 ${won(state.prices[m.id] - cost)}</small></div>
+          <div class="stepper"><button type="button" data-act="price" data-id="${m.id}" data-d="-100" aria-label="${m.name} 100원 내리기">−</button><span class="num">${won(state.prices[m.id])}</span><button type="button" data-act="price" data-id="${m.id}" data-d="100" aria-label="${m.name} 100원 올리기">+</button></div></div>`;
+      }).join('')}</div>
+      <p class="muted mt-2 mb-0" style="font-size:13px">기준가 대비 평균 ${Math.round(priceRatio() * 100)}%</p>`;
+  },
+  stock() {
+    return `<p class="muted" style="font-size:14px">알바가 쌓는 재료, 손님 주문, 하루 장사가 모두 이 재고를 써요.</p>
+      <div class="paper">${DATA.ingredients.map(i => `<div class="row-item">${swatch(i.id)}<div class="grow"><b>${i.name} <span class="num ${state.stock[i.id] < 10 ? 'neg' : ''}">${state.stock[i.id]}개</span></b><small>개당 ${won(i.cost)}</small></div>
+        <button class="btn btn-line btn-sm" type="button" data-act="buy" data-id="${i.id}" data-n="10">+10</button>
+        <button class="btn btn-mustard btn-sm" type="button" data-act="buy" data-id="${i.id}" data-n="50">+50</button></div>`).join('')}</div>`;
+  },
+  staff() {
+    return `<h3 class="fs-6 fw-bold mb-2">지금 일하는 직원 (${state.staff.length}/4)</h3>
+      <div class="paper mb-4">${state.staff.length ? state.staff.map(s => `<div class="row-item"><span style="font-size:26px" aria-hidden="true">🧑‍🍳</span><div class="grow"><b>${esc(s.name)} <span class="skill">${skillDots(s.skill)}</span></b><small>시급 ${won(s.wage)}</small></div><button class="btn btn-line btn-sm" type="button" data-act="fire" data-id="${s.id}">내보내기</button></div>`).join('') : '<div class="row-item muted">직원이 없어요. 사장님 혼자 하루 8명만 받을 수 있어요.</div>'}</div>
+      <h3 class="fs-6 fw-bold mb-2">지원자</h3>
+      <div class="paper">${state.candidates.length ? state.candidates.map(c => `<div class="row-item"><span style="font-size:26px" aria-hidden="true">🙋</span><div class="grow"><b>${esc(c.name)} <span class="skill">${skillDots(c.skill)}</span></b><small>희망 시급 ${won(c.wage)}</small></div><button class="btn btn-ketchup btn-sm" type="button" data-act="hire" data-id="${c.id}">뽑기</button></div>`).join('') : '<div class="row-item muted">오늘 지원자를 다 봤어요. 내일 새 지원자가 와요.</div>'}</div>
+      <p class="muted mt-2" style="font-size:13px">실력이 높을수록 실수가 적고 손님을 더 많이 받아요.</p>`;
+  },
+  review() {
+    if (!state.reviews.length) return `<div class="paper p-4 text-center"><b class="d-block mb-1">아직 리뷰가 없어요</b><p class="muted mb-3" style="font-size:14px">손님 모드에서 직접 사 먹고 별점을 남겨 보세요.</p><button class="btn btn-ketchup" type="button" data-act="toguest">손님으로 가 보기</button></div>`;
+    const avg = state.reviews.reduce((a, r) => a + r.stars, 0) / state.reviews.length;
+    return `<p class="fw-bold">평균 ${avg.toFixed(1)}점, ${state.reviews.length}개</p><div class="paper">${state.reviews.map(r => `<div class="row-item"><div class="grow"><b class="skill">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</b><small class="d-block">${r.day}일차, ${r.menus.join(', ')}, 만든 사람 ${esc(r.staff)}</small>${r.tags.length ? `<small class="d-block" style="color:var(--ink)">${r.tags.join(', ')}</small>` : ''}</div></div>`).join('')}</div>`;
+  }
+};
+function canMake(recipe) {
+  const need = {}; recipe.forEach(x => need[x] = (need[x] || 0) + 1);
+  return Object.keys(need).every(k => state.stock[k] >= need[k]);
+}
+function simulateDay() {
+  const ratio = priceRatio(), cap = capacity();
+  const demand = Math.max(0, Math.round(demandBase() * rand(0.85, 1.15)));
+  const avgSkill = state.staff.length ? state.staff.reduce((a, s) => a + s.skill, 0) / state.staff.length : 3;
+  let served = 0, lostStock = 0, revenue = 0, mistakes = 0, perfect = 0; const sold = {};
+  const lostCap = Math.max(0, demand - cap);
+  const weights = DATA.menus.map(m => m.pop / Math.pow(state.prices[m.id] / m.price, 2));
+  const wsum = weights.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < Math.min(demand, cap); i++) {
+    let r = Math.random() * wsum, k = 0; while (r > weights[k]) { r -= weights[k]; k++; }
+    const m = DATA.menus[Math.min(k, DATA.menus.length - 1)];
+    if (!canMake(m.recipe)) { lostStock++; continue; }
+    m.recipe.forEach(x => state.stock[x]--);
+    revenue += state.prices[m.id]; sold[m.id] = (sold[m.id] || 0) + 1; served++;
+    [['fries', .45], ['cola', .5]].forEach(([s, p]) => { if (Math.random() < p && state.stock[s] > 0) { state.stock[s]--; revenue += state.prices[s]; } });
+    if (Math.random() < 0.3 - avgSkill * 0.055) mistakes++; else perfect++;
+  }
+  const wage = wages(), profit = revenue - wage - DATA.rent;
+  const repDelta = clamp(perfect * 0.05 - mistakes * 0.3 - lostCap * 0.08 - lostStock * 0.2 - Math.max(0, ratio - 1.25) * 10, -12, 8);
+  state.cash += profit; state.rep = clamp(state.rep + repDelta, 0, 100);
+  const day = state.day;
+  state.log.unshift({ day, served, lost: lostCap + lostStock, profit }); state.log = state.log.slice(0, 30);
+  state.day++; state.candidates = makeCandidates();
+  save();
+  const best = Object.entries(sold).sort((a, b) => b[1] - a[1])[0];
+  dialog(`${day}일차 마감`, `
+    <table class="w-100 report"><tbody>
+      <tr><td>찾아온 손님</td><td>${demand}명</td></tr>
+      <tr><td>받은 손님</td><td>${served}명</td></tr>
+      ${lostCap ? `<tr><td>일손이 모자라 놓친 손님</td><td class="neg">${lostCap}명</td></tr>` : ''}
+      ${lostStock ? `<tr><td>재료가 떨어져 놓친 손님</td><td class="neg">${lostStock}명</td></tr>` : ''}
+      <tr><td>잘못 나간 주문</td><td>${mistakes}건</td></tr>
+      ${best ? `<tr><td>가장 많이 팔린 메뉴</td><td>${MENU[best[0]].name}</td></tr>` : ''}
+      <tr><td>매출</td><td class="pos">+${won(revenue)}</td></tr>
+      <tr><td>인건비</td><td class="neg">-${won(wage)}</td></tr>
+      <tr><td>월세</td><td class="neg">-${won(DATA.rent)}</td></tr>
+      <tr class="total"><td>오늘 남은 돈</td><td class="${profit >= 0 ? 'pos' : 'neg'}">${profit >= 0 ? '+' : ''}${won(profit)}</td></tr>
+    </tbody></table>
+    <p class="mt-3 mb-0">평판 ${repDelta >= 0 ? '+' : ''}${repDelta.toFixed(1)}점</p>
+    ${state.cash < 0 ? '<p class="neg fw-bold mt-2 mb-0">가게 현금이 바닥났어요. 가격을 올리거나 직원을 줄여 보세요.</p>' : ''}`,
+    [{ label: '다음 날 준비하기', cls: 'btn-ketchup' }]);
+  RENDER.boss();
+}
+bossEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, id = b.dataset.id;
+  if (a === 'tab') { bossTab = b.dataset.k; RENDER.boss(); return; }
+  if (a === 'price') { state.prices[id] = clamp(state.prices[id] + +b.dataset.d, 500, 30000); }
+  else if (a === 'buy') {
+    const n = +b.dataset.n, cost = ING[id].cost * n;
+    if (state.cash < cost) return toast('가게 현금이 모자라요');
+    state.cash -= cost; state.stock[id] += n; toast(`${ING[id].name} ${n}개를 샀어요. -${won(cost)}`);
+  }
+  else if (a === 'hire') {
+    if (state.staff.length >= 4) return toast('직원은 4명까지 뽑을 수 있어요');
+    const c = state.candidates.find(x => x.id === id);
+    state.candidates = state.candidates.filter(x => x.id !== id);
+    state.staff.push({ ...c, id: 's' + Date.now() }); toast(`${c.name} 님을 뽑았어요`);
+  }
+  else if (a === 'fire') { const s = state.staff.find(x => x.id === id); state.staff = state.staff.filter(x => x.id !== id); toast(`${s.name} 님이 그만뒀어요`); }
+  else if (a === 'grill') {
+    const c = DATA.grillCost[state.grill];
+    if (state.cash < c) return toast('가게 현금이 모자라요');
+    state.cash -= c; state.grill++; toast(`그릴을 ${state.grill}단계로 바꿨어요`);
+  }
+  else if (a === 'toguest') { go('guest'); return; }
+  else if (a === 'openday') {
+    b.disabled = true; b.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>장사하는 중';
+    setTimeout(simulateDay, 1200); return;
+  }
+  else if (a === 'reset') {
+    dialog('처음부터 다시 할까요?', '<p class="mb-0">가게 현금, 재고, 직원, 리뷰, 지갑이 모두 처음 상태로 돌아가요.</p>',
+      [{ label: '처음부터 다시 하기', cls: 'btn-ketchup', fn: () => { state = freshState(); state.candidates = makeCandidates(); guest = { phase: 'menu', cart: [], made: [], staff: null, stars: 0, tags: [] }; save(); bossTab = 'open'; RENDER.boss(); toast('새 가게를 열었어요'); } }, { label: '그만두기' }]);
+    return;
+  }
+  save(); RENDER.boss();
+});
+
+window.addEventListener('hashchange', route);
+route();
+})();
+</script>
+</body>
+</html>

@@ -31,7 +31,8 @@
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   --display:"Black Han Sans",var(--sans);
   --ease-out:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.2,.9,.3,1.25);
-  --top:calc(56px + env(safe-area-inset-top)); --nav:calc(64px + env(safe-area-inset-bottom));
+  --top:calc(56px + env(safe-area-inset-top)); --nav:0px;
+  --bar:var(--ketchup); --bar-ink:#fff;
 }
 *{-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -45,16 +46,25 @@ input,textarea{-webkit-user-select:text;user-select:text;font-size:16px}
 /* inline svg icons (아이콘 폰트 의존 제거) */
 .ico{width:1em;height:1em;display:block;fill:currentColor;flex:0 0 auto;pointer-events:none}
 /* top bar */
-.topbar{flex:0 0 auto;height:var(--top);padding-top:env(safe-area-inset-top);background:var(--ketchup);color:#fff;
-  display:flex;align-items:center;gap:4px;padding-left:8px;padding-right:10px;position:relative;z-index:5}
+.topbar{flex:0 0 auto;height:var(--top);padding-top:env(safe-area-inset-top);background:var(--bar);color:var(--bar-ink);
+  display:flex;align-items:center;gap:4px;padding-left:8px;padding-right:10px;position:relative;z-index:5;transition:background .25s}
 .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;
-  background:radial-gradient(circle at 10px 0,var(--ketchup) 9px,transparent 9.5px) repeat-x;background-size:20px 10px}
+  background:radial-gradient(circle at 10px 0,var(--bar) 9px,transparent 9.5px) repeat-x;background-size:20px 10px}
+.app.m-work{--bar:#F0A81E;--bar-ink:#2A2420}
+.app.m-boss{--bar:#241F1B;--bar-ink:#FFF3D6}
+.app.m-work .topbar::after,.app.m-boss .topbar::after{display:none}
+/* 상단 나가기 알약 */
+.icon-btn{width:44px;height:44px}
+#backBtn{width:auto;min-width:44px;gap:1px;padding:0 12px 0 4px;border-radius:99px;background:rgba(0,0,0,.16);font-size:14px;font-weight:800;letter-spacing:-.01em;flex:0 0 auto}
+#backBtn .ico{width:19px;height:19px}
+.app.m-work #backBtn{background:rgba(0,0,0,.12)}
+.app.m-boss #backBtn{background:rgba(255,255,255,.16)}
 .topbar h1{font-family:var(--display);font-weight:400;font-size:21px;margin:0;letter-spacing:-.01em;flex:1;min-width:0;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon-btn{width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;font-size:22px;padding:0}
 .icon-btn .ico{width:22px;height:22px}
 .icon-btn:active{background:rgba(255,255,255,.18)}
-.icon-btn:focus-visible,.btn:focus-visible,.navbtn:focus-visible,.ing:focus-visible,.role:focus-visible,.menu-item:focus-visible,.star:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.icon-btn:focus-visible,.btn:focus-visible,.ing:focus-visible,.role:focus-visible,.menu-item:focus-visible,.star:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
 .icon-btn[hidden]{display:none}
 #soundBtn{width:38px;height:38px;flex:0 0 auto}
 #soundBtn .ico{width:20px;height:20px}
@@ -64,11 +74,6 @@ input,textarea{-webkit-user-select:text;user-select:text;font-size:16px}
 main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:22px 16px 24px;position:relative}
 .screen[hidden]{display:none!important}
 /* bottom nav */
-.bottomnav{flex:0 0 auto;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);background:var(--paper);border-top:2px solid var(--ink);
-  display:grid;grid-template-columns:repeat(4,1fr);z-index:5}
-.navbtn{border:0;background:none;color:#7A6F64;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:600;padding:0}
-.navbtn .ico{width:21px;height:21px}
-.navbtn[aria-current="page"]{color:var(--ketchup)}
 /* type */
 .display{font-family:var(--display);font-weight:400;letter-spacing:-.01em;line-height:1.15}
 .muted{color:#6E6459}
@@ -206,9 +211,9 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .boss-stats span{font-size:12px;color:#6E6459}
 .repbar{height:6px;background:#EEE7DA;border-radius:9px;margin-top:6px;overflow:hidden}
 .repbar i{display:block;height:100%;background:var(--pickle)}
-.tabs{display:flex;gap:5px;overflow-x:auto;margin:18px -16px 14px;padding:0 16px 4px;scrollbar-width:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;margin:10px 0 14px;padding:0;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabbtn{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:6px 12px;font-weight:700;font-size:13.5px;color:var(--ink)}
+.tabbtn{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:8px 13px;font-weight:700;font-size:13.5px;color:var(--ink);min-height:40px}
 .tabbtn[aria-selected="true"]{background:var(--ink);color:#fff}
 .row-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #EEE7DA}
 .row-item:last-child{border-bottom:0}
@@ -265,10 +270,12 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .part-tag{position:absolute;top:5px;right:7px;font-size:9.5px;font-weight:800;background:var(--mustard);border-radius:99px;padding:1px 6px;font-style:normal}
 @keyframes login{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 /* toast */
-.toast-lite{position:absolute;left:50%;bottom:calc(var(--nav) + 14px);transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:20;
-  background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;max-width:90%;text-align:center;transition:opacity .18s,transform .25s var(--ease-out)}
+/* toast: 하단 안전 위치(독/트레이 위) — 화면 중앙 콘텐츠를 가리지 않는다 */
+.toast-lite{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));top:auto;transform:translate(-50%,10px);opacity:0;pointer-events:none;z-index:40;
+  background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:opacity .18s,transform .25s var(--ease-out)}
 .toast-lite.show{opacity:1;transform:translate(-50%,0)}
-#app.has-tray .toast-lite{bottom:calc(var(--nav) + 84px)}
+#app.has-tray .toast-lite{bottom:calc(96px + env(safe-area-inset-bottom))}
+.app.m-work .toast-lite,.app.m-boss .toast-lite{bottom:calc(104px + env(safe-area-inset-bottom))}
 .modal-content{border:2px solid var(--ink);border-radius:18px;background:var(--paper)}
 .modal-title{font-family:var(--display);font-weight:400;font-size:24px}
 .offcanvas-bottom{height:auto;max-height:82vh;border-radius:20px 20px 0 0;border-top:2px solid var(--ink)!important;background:var(--paper);max-width:540px;margin:0 auto}
@@ -338,10 +345,11 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .mgmt-badge{font-size:10px;font-weight:800;background:var(--ink);color:#fff;border-radius:99px;padding:1px 7px}
 #questBtn{font-size:17px;line-height:1}
 #questDot{position:absolute;top:3px;right:3px;min-width:15px;height:15px;border-radius:99px;background:var(--ketchup);color:#fff;font-size:10px;font-weight:800;line-height:15px;text-align:center;padding:0 4px}
-.menu-cat{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px 4px;scrollbar-width:none}
-.menu-cat::-webkit-scrollbar{display:none}
-.menu-cat button{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:5px 12px;font-weight:800;font-size:13px;color:var(--ink)}
+.menu-cat{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 12px;padding:0}
+.menu-cat button{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:8px 2px;font-weight:800;font-size:12.5px;color:var(--ink);min-height:40px;white-space:nowrap;line-height:1.1}
 .menu-cat button[aria-selected="true"]{background:var(--ink);color:#fff}
+.menu-cat .cat-emoji{margin-right:2px}
+@media (max-width:365px){.menu-cat button{font-size:11.5px;padding:8px 1px}.menu-cat .cat-emoji{display:none}}
 .set-pick{display:grid;gap:6px;margin-top:8px}
 .set-pick button{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:7px 9px;text-align:left;font-size:12.5px;color:var(--ink)}
 .set-pick button b{margin-left:auto;white-space:nowrap}
@@ -363,9 +371,9 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 #questBtn{position:relative;overflow:visible}
 #questDot{top:0;right:0}
 /* 지점 전환 셀렉터 */
-.store-switch{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none;margin-bottom:2px}
+.store-switch{display:flex;flex-wrap:Wrap;gap:6px;overflow:visible;padding:2px 0 6px;scrollbar-width:none;margin-bottom:2px}
 .store-switch::-webkit-scrollbar{display:none}
-.store-chip{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800;line-height:1.2;display:flex;align-items:center;gap:5px}
+.store-chip{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:99px;padding:7px 11px;font-size:12px;font-weight:800;line-height:1.2;display:flex;align-items:center;gap:5px;min-height:38px}
 .store-chip small{font-size:10px;font-weight:700;opacity:.7}
 .store-chip[aria-selected="true"]{background:var(--ink);color:#fff}
 .store-chip[aria-selected="true"] small{opacity:.85}
@@ -461,10 +469,14 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .tile-pic .tag.hot{background:#E9A614;color:#2A2420}
 .tile b{display:block;font-size:12.5px;line-height:1.25;overflow-wrap:anywhere}
 .tile small{display:block;font-size:10px;color:#6E6459;line-height:1.3;height:2.7em;overflow:hidden}
+.tile.sold{opacity:.6}
+.tile.sold .tile-pic{filter:grayscale(.9);background:#EFECE4}
+.tile.sold b{color:#7A6F64}
+.tile-pic .tag.soldtag{background:#2A2420;color:#FFD9C9;font-size:9.5px;left:auto;right:3px}
 .tile .price{font-size:13px;font-weight:900;color:var(--ketchup-d)}
-.tray-bar{position:fixed;left:0;right:0;bottom:var(--nav);margin:0 auto;max-width:540px;z-index:6;padding:9px 16px 9px;background:var(--paper);border-top:2px solid var(--ink);display:flex;align-items:center;gap:8px}
+.tray-bar{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:540px;z-index:6;padding:9px 16px calc(9px + env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--ink);display:flex;align-items:center;gap:8px;box-shadow:0 -6px 16px rgba(42,36,32,.12)}
 .tray-bar:empty{display:none}
-#s-guest{padding-bottom:104px}
+#s-guest{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 
 .tray-bar .t-sum{flex:1;min-width:0;font-size:11.5px;color:#5B5249;line-height:1.25}
 .tray-bar .t-sum b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -507,9 +519,9 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .chat-who{font-size:18px;flex:0 0 auto}
 .chat-bubble{font-size:13px;line-height:1.4;background:#fff;border:2px solid var(--ink);border-radius:12px 12px 12px 4px;padding:7px 10px;max-width:78%}
 .chat-row.me .chat-bubble{background:var(--mustard);border-radius:12px 12px 4px 12px}
-.chat-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.chat-chips{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding:2px 0 4px;scrollbar-width:none}
 .chat-chips::-webkit-scrollbar{display:none}
-.chat-chips button{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:800;color:var(--ink)}
+.chat-chips button{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:8px 12px;font-size:12.5px;font-weight:800;color:var(--ink);min-height:38px}
 .chat-input{display:flex;gap:6px;margin-top:8px}
 .chat-input input{flex:1;min-width:0;border:2px solid var(--ink);border-radius:12px;padding:9px 11px;font-size:15px;background:#fff}
 .chat-input button{border:2px solid var(--ink);background:var(--ketchup);color:#fff;border-radius:12px;padding:0 14px;font-weight:900;font-size:14px}
@@ -529,6 +541,115 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .claim .row2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .claim .btn{padding:8px 4px;font-size:13px}
 
+/* ================= 풀스크린 모드 · 홈 ================= */
+#main.game-mode .screen > .game-shell, #main.game-mode .screen > #liveSlot{flex:1 1 auto;min-height:0}
+#liveSlot.game-slot{flex:1 1 auto;min-height:0;display:flex}
+#liveSlot.game-slot > .game-shell{flex:1 1 auto;min-height:0}
+.screen{height:100%}
+#main.game-mode{padding:0;display:flex;flex-direction:column;overflow:hidden}
+#main.game-mode .screen{height:100%;min-height:0;display:flex;flex-direction:column}
+/* 홈: 3가지 입장 카드 */
+.hero{padding:0 0 2px}
+.hero .stack{height:112px}
+.hero h2{font-size:38px;margin:6px 0 4px}
+.hero p{font-size:13.5px;max-width:21em;line-height:1.5}
+.roles{margin-top:16px;gap:10px}
+.role{grid-template-columns:52px minmax(0,1fr) auto;gap:12px;padding:12px;min-height:86px;border-radius:16px}
+.role .badge-ic{width:52px;height:52px;border-radius:14px;font-size:26px}
+.role b{font-size:17px;line-height:1.3}
+.role small{font-size:12.5px;line-height:1.4}
+.role .stat{font-size:11.5px;line-height:1.35}
+.role .go{font-size:20px;color:#8C8073;line-height:1}
+.home-note{margin:14px 2px 0;font-size:12px;color:#6E6459;text-align:center;line-height:1.5}
+.home-note b{color:var(--ink)}
+.status-row{margin-top:12px}
+@media (max-height:720px){
+  .hero .stack{height:84px}
+  .hero h2{font-size:32px;margin:4px 0 2px}
+  .roles{margin-top:12px;gap:8px}
+  .role{min-height:76px;padding:10px 12px}
+  .role .badge-ic{width:46px;height:46px;font-size:23px}
+  .home-note{display:none}
+}
+/* ================= 게임 셸 (사장·알바) ================= */
+.game-shell{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;background:#12171D;color:#F3EEE2;overflow:hidden}
+.game-hud{flex:0 0 auto;display:grid;gap:5px;padding:6px 10px 7px;background:linear-gradient(#232B34,#171D24);border-bottom:2px solid #07090C}
+.hud-row{display:flex;align-items:center;gap:6px;min-width:0}
+.hud-store{border:1.5px solid #3A4551;background:#1B222A;color:#F3EEE2;border-radius:9px;padding:4px 8px;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto;text-align:left;min-height:34px}
+.hud-store small{font-weight:700;opacity:.65;margin-left:4px}
+.hud-pill{flex:0 0 auto;background:#262F39;border-radius:8px;padding:4px 7px;font-size:11px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.2}
+.hud-pill.cash{color:#FFD98A}
+.hud-pill.lv{background:#A9261A;color:#FFF0D8}
+.hud-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.hud-stats > div{background:#1B222A;border-radius:8px;padding:3px 3px 4px;text-align:center;min-width:0}
+.hud-stats span{display:block;font-size:9.5px;color:#93A1B0;white-space:nowrap;line-height:1.3}
+.hud-stats b{display:block;font-size:11.5px;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.3}
+.hud-stats .pos{color:#8FE3B0}.hud-stats .neg{color:#FF9C8F}
+.game-stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#0B0F14 radial-gradient(circle at 50% 40%,#1B232C 0,#0B0F14 70%)}
+.game-stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.floor-switch{position:absolute;right:8px;top:8px;z-index:4;display:flex;gap:3px;background:rgba(10,14,18,.7);border:1.5px solid rgba(255,255,255,.18);padding:3px;border-radius:11px}
+.floor-switch button{width:42px;height:34px;border-radius:8px;border:0;background:transparent;color:#C9D3DE;font-weight:900;font-size:12.5px;font-variant-numeric:tabular-nums}
+.floor-switch button[aria-pressed="true"]{background:var(--mustard);color:#241D10}
+.ticker{position:absolute;left:8px;right:8px;bottom:calc(92px);z-index:3;background:rgba(10,14,18,.74);border-radius:9px;padding:5px 9px;font-size:11px;color:#DCE6F2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.ticker:empty{display:none}
+.guide-pin{position:absolute;left:8px;top:8px;z-index:4;max-width:60%;background:rgba(255,248,230,.94);color:#2A2420;border:1.5px solid #2A2420;border-radius:10px;padding:5px 8px;font-size:10.5px;font-weight:700;line-height:1.3;text-align:left;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.zone-bar{position:absolute;left:8px;right:8px;top:8px;z-index:4;display:flex;align-items:center;gap:8px;margin:0}
+.zone-bar[hidden]{display:none}
+.game-shell .zone-bar{display:none!important}
+.zone-bar .zone-btn{flex:1;min-height:44px;font-size:14px;background:var(--mustard);color:#2A2420}
+.game-pad{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 12px 10px;background:linear-gradient(to top,rgba(8,12,18,.5),rgba(8,12,18,0));border:0;pointer-events:none}
+.game-pad > *{pointer-events:auto}
+.game-pad .player-bar{display:flex;align-items:center;gap:10px;margin:0;flex:1 1 auto;min-width:0}
+.game-pad .stick{width:72px;height:72px;background:radial-gradient(circle at 50% 38%,#394452,#1D242C);border-color:#0A0D11;box-shadow:inset 0 2px 6px rgba(255,255,255,.12),0 3px 0 #07090C}
+.game-pad .stick-ring{inset:10px;border-color:#59636F}
+.game-pad .stick-knob{width:32px;height:32px;margin:-16px 0 0 -16px;background:var(--ketchup);border-color:#0A0D11;box-shadow:0 2px 0 #07090C}
+.game-pad .pl-auto{border-color:#0A0D11;min-height:34px;font-size:11.5px;box-shadow:0 2px 0 #07090C}
+.game-pad .pl-hint{font-size:10.5px;color:#8E9BAA;line-height:1.3}
+.a-btn{flex:0 0 auto;width:78px;height:78px;border-radius:50%;border:3px solid #07090C;background:radial-gradient(circle at 50% 34%,#F2554A,#B3261B);color:#FFF6E8;font-weight:900;font-size:15px;line-height:1.1;box-shadow:0 5px 0 #07090C;display:grid;place-items:center;text-align:center;padding:0}
+.a-btn small{display:block;font-size:9.5px;font-weight:800;opacity:.85}
+.a-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #07090C}
+.a-btn[disabled]{opacity:.5}
+.game-dock{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:5px 8px calc(6px + env(safe-area-inset-bottom));background:#0D1217;border-top:1px solid #2B333D}
+.dock-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;border:1.5px solid #2F3945;background:#1A2129;border-radius:10px;color:#D7E0EA;font-size:9.5px;font-weight:800;padding:2px}
+.dock-btn span{font-size:17px;line-height:1.1}
+.dock-btn:active{background:#2A3440}
+.dock-btn .dot{position:absolute;top:3px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--mustard);box-shadow:0 0 0 2px #0D1217}
+.dock-btn.on{background:#3A2A12;border-color:var(--mustard);color:#FFE2A0}
+/* 게임 패널 시트 */
+.game-sheet{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(6,9,12,.5);animation:gsFade .18s ease-out both}
+.game-sheet[hidden]{display:none}
+@keyframes gsFade{from{opacity:0}to{opacity:1}}
+.gs-card{max-height:86%;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:20px 20px 0 0;border-top:3px solid var(--ink);box-shadow:0 -12px 34px rgba(0,0,0,.4);animation:gsUp .22s var(--ease-out) both}
+@keyframes gsUp{from{transform:translateY(24px)}to{transform:none}}
+.gs-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:2px solid var(--ink)}
+.gs-head b{font-family:var(--display);font-weight:400;font-size:19px;flex:1;min-width:0}
+.gs-close{width:38px;height:38px;border-radius:50%;border:0;background:#F1EBDD;font-size:17px;font-weight:800;line-height:1}
+.gs-body{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 14px calc(16px + env(safe-area-inset-bottom))}
+/* 알바 작업 오버레이 */
+.task-float{position:absolute;left:8px;right:8px;bottom:92px;z-index:5;max-height:58%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(255,253,247,.97);color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:10px 11px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.task-float:empty{display:none}
+.task-float.collapsed{max-height:46px;overflow:hidden}
+.task-float.collapsed > *:not(.tp-head){display:none}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 6px}
+.tp-head b{font-size:13px}
+.tp-min{width:32px;height:32px;border-radius:9px;border:1.5px solid #D8D1C2;background:#F1EBDD;font-weight:900;line-height:1}
+.work-panel .plate-wrap{height:96px;margin:2px 0 0}
+.work-panel .plate{width:190px}
+.work-panel .board{margin-bottom:6px}
+.pad-main{flex:1 1 auto;min-width:0}
+.pad-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+/* 짧은 화면(375x667)에서도 게임 화면이 넓게 */
+@media (max-height:720px){
+  .game-hud{padding:4px 8px 5px;gap:4px}
+  .hud-stats > div{padding:2px 2px 3px}
+  .game-pad{padding:4px 12px}
+  .game-pad .stick{width:62px;height:62px}
+  .game-pad .stick-knob{width:28px;height:28px;margin:-14px 0 0 -14px}
+  .a-btn{width:66px;height:66px;font-size:14px}
+  .game-dock{padding:4px 6px calc(5px + env(safe-area-inset-bottom));gap:3px}
+  .dock-btn{min-height:40px;font-size:9px}
+  .dock-btn span{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -546,7 +667,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 
 <div class="app" id="app">
   <header class="topbar">
-    <button class="icon-btn" id="backBtn" type="button" aria-label="뒤로 가기" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg></button>
+    <button class="icon-btn" id="backBtn" type="button" aria-label="홈으로 나가기" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg><span>나가기</span></button>
     <h1 id="title">오늘도 버거집</h1>
     <button class="icon-btn" id="questBtn" type="button" aria-label="출석체크와 퀘스트" aria-haspopup="dialog">🎯<span id="questDot" hidden>0</span></button>
     <button class="icon-btn" id="soundBtn" type="button" aria-label="효과음 끄기" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sound"></use></svg></button>
@@ -559,13 +680,6 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
     <section class="screen" id="s-guest" aria-label="손님 모드" hidden></section>
     <section class="screen" id="s-boss" aria-label="사장 모드" hidden></section>
   </main>
-
-  <nav class="bottomnav" aria-label="메뉴">
-    <button class="navbtn" type="button" data-go="home"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg>홈</button>
-    <button class="navbtn" type="button" data-go="work"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-fire"></use></svg>알바</button>
-    <button class="navbtn" type="button" data-go="guest"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bag"></use></svg>손님</button>
-    <button class="navbtn" type="button" data-go="boss"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shop"></use></svg>사장</button>
-  </nav>
 
   <div class="toast-lite" id="toast" role="status" aria-live="polite"></div>
 </div>
@@ -858,6 +972,8 @@ const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+/* 받침에 맞는 조사 */
+const josa = (w, a, b) => { const s = String(w || ''); const c = s.charCodeAt(s.length - 1); if (!(c >= 0xAC00 && c <= 0xD7A3)) return a; return ((c - 0xAC00) % 28) ? a : b; };
 /* 2026년 대한민국 법정 최저시급 10,320원 (고용노동부 고시 제2025-47호) */
 const MIN_WAGE = 10320;
 /* ★1·2는 최저시급, ★3~5는 별점에 따른 소폭 가산 */
@@ -961,6 +1077,62 @@ state.candidates.forEach(c => { if (!ROLE[c.role]) c.role = 'kitchen'; if (!c.st
 [...DATA.menus, ...DATA.sides].forEach(m => { if (!isFinite(state.prices[m.id])) state.prices[m.id] = m.price; });
 if (state.staff.length > 40) state.staff = state.staff.slice(0, 40);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+/* ---------- 레벨 · 경험치 (알바·사장·매장 AI) ---------- */
+const workXpNeed = lv => 60 + (lv - 1) * 45;
+const bossXpNeed = lv => 120 + (lv - 1) * 90;
+const workLvOf = () => Math.max(1, Math.round(state.workLv || 1));
+const bossLvOf = () => Math.max(1, Math.round(state.bossLv || 1));
+function addXp(kind, n) {
+  const lvK = kind === 'work' ? 'workLv' : 'bossLv', xpK = kind === 'work' ? 'workXp' : 'bossXp';
+  const need = kind === 'work' ? workXpNeed : bossXpNeed;
+  state[xpK] = (state[xpK] || 0) + n;
+  let up = 0;
+  while (state[xpK] >= need(state[lvK])) { state[xpK] -= need(state[lvK]); state[lvK]++; up++; }
+  if (up) {
+    if (typeof toast === 'function') toast(`⬆️ ${kind === 'work' ? '알바' : '사장'} Lv.${state[lvK]} — AUTO가 더 빠르고 똑똑해졌어요`);
+    if (typeof Sound !== 'undefined' && Sound.fanfare) Sound.fanfare();
+    if (kind === 'boss' && liveScene) setTimeout(() => { if (current === 'boss' && liveScene) { liveScene.stop(); liveScene = null; ensureLiveScene(); } }, 30);
+    if (typeof paintBossChrome === 'function') paintBossChrome();
+  }
+  save();
+}
+const staffXpNeed = lv => 24 + lv * 16;
+const entLv = o => Math.max(1, Math.round((o && o.lv) || 1));
+function addStaffXp(storeN, amount) {
+  const list = [...staffOfStore(storeN), ...managersOfStore(storeN)];
+  const trainMul = 1 + managersOfStore(storeN).filter(m => roleOf(m).key === 'manager2').reduce((a, m) => a + (entLv(m) - 1) * 0.1, 0);
+  const ups = [];
+  list.forEach(o => {
+    if (!isFinite(o.lv)) o.lv = 1;
+    if (!isFinite(o.xp)) o.xp = 0;
+    o.xp = (o.xp || 0) + amount * trainMul;
+    while (o.xp >= staffXpNeed(entLv(o))) { o.xp -= staffXpNeed(entLv(o)); o.lv = entLv(o) + 1; ups.push(`${o.name} Lv.${o.lv}`); }
+  });
+  if (ups.length) {
+    noteLive(`⬆️ ${storeN}호점 ${ups.slice(0, 2).join(' · ')}${ups.length > 2 ? ' 외' : ''} 성장!`);
+    save();
+  }
+}
+function avgStaffLv(n) {
+  const list = staffOfStore(n);
+  if (!list.length) return 1;
+  return Math.round(list.reduce((a, s) => a + entLv(s), 0) / list.length * 10) / 10;
+}
+function storeLevelBonus(n) {
+  const mg = managersOfStore(n).reduce((a, m) => a + (entLv(m) - 1) * 0.012, 0);
+  const st = staffOfStore(n).reduce((a, s) => a + (entLv(s) - 1) * 0.004, 0);
+  return Math.min(0.25, mg + st);
+}
+const deputyLvOf = n => {
+  const d = managersOfStore(n).find(m => roleOf(m).key === 'deputy');
+  return entLv(d);
+};
+if (!isFinite(state.workLv)) state.workLv = 1;
+if (!isFinite(state.bossLv)) state.bossLv = 1;
+if (!isFinite(state.workXp)) state.workXp = 0;
+if (!isFinite(state.bossXp)) state.bossXp = 0;
+if (typeof state.hrAuto !== 'boolean') state.hrAuto = true;
+[...(state.staff || []), ...(state.managers || [])].forEach(o => { if (!isFinite(o.lv)) o.lv = 1; if (!isFinite(o.xp)) o.xp = 0; });
 save();
 
 /* ---------- 효과음 (Web Audio API) ---------- */
@@ -1182,7 +1354,7 @@ function diffText(expect, got) {
 }
 
 /* ---------- 라우터 (뒤로 가기 지원) ---------- */
-const TITLES = { home: '오늘도 버거집', work: '알바 모드', guest: '손님 모드', boss: '사장 모드' };
+const TITLES = { home: '오늘도 버거집', work: '알바', guest: '손님', boss: '사장' };
 const RENDER = {};
 const navStack = [];
 let current = null;
@@ -1194,21 +1366,26 @@ function route() {
   if (current === 'work' && r !== 'work' && shift) endShift(true);
   /* 사장 모드를 벗어나면 매장 연출을 잠시 멈춰 두고, 돌아오면 이어서 보여 준다 */
   if (current === 'boss' && r !== 'boss') pauseLive();
+  if (r !== 'boss' && typeof bossSheetKey !== 'undefined') bossSheetKey = null;
   current = r;
   Object.keys(TITLES).forEach(k => { $('#s-' + k).hidden = k !== r; });
   if (r !== 'guest') $('#app').classList.remove('has-tray');
   $('#title').textContent = TITLES[r];
   $('#backBtn').hidden = r === 'home';
-  document.querySelectorAll('.navbtn').forEach(b => b.toggleAttribute('aria-current', false) || (b.dataset.go === r && b.setAttribute('aria-current', 'page')));
+  $('#questBtn').hidden = r !== 'home';
+  $('#topChip').hidden = r !== 'home';
+  $('#app').classList.toggle('m-work', r === 'work');
+  $('#app').classList.toggle('m-boss', r === 'boss');
+  $('#main').classList.toggle('game-mode', r === 'boss');
   $('#main').scrollTop = 0;
   requestAnimationFrame(() => { $('#main').scrollTop = 0; });
   RENDER[r]();
 }
 function topChip(text) { $('#topChip').textContent = text; }
 $('#backBtn').addEventListener('click', () => {
-  if (navStack.length > 1) history.back(); else { location.replace('#home'); }
+  Sound.ui();
+  if (navStack.length > 1) history.back(); else location.replace('#home');
 });
-document.querySelector('.bottomnav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { Sound.ui(); go(b.dataset.go); } });
 
 /* ---------- 확대 막기 ----------
    전역 touchstart/touchend(passive:false)는 스크롤 시작을 매번 JS로 넘겨
@@ -1226,32 +1403,32 @@ RENDER.home = () => {
   const lowStock = DATA.ingredients.filter(i => state.stock[i.id] < 10).length;
   $('#s-home').innerHTML = `
     <div class="hero">
-      <div class="stack" style="--w:170px;height:150px" aria-hidden="true">${layersHTML(hero, heroPlayed ? Infinity : 0)}</div>
+      <div class="stack" style="--w:150px" aria-hidden="true">${layersHTML(hero, heroPlayed ? Infinity : 0)}</div>
       <h2 class="display">오늘도 버거집</h2>
-      <p>주문받고, 사 먹고, 가게를 굴려 보세요. 가격과 평판은 세 역할이 함께 써요.</p>
+      <p>하고 싶은 일 하나를 골라 들어가세요. 들어간 동안은 그 일에만 집중하고, 나올 땐 왼쪽 위 <b>나가기</b>를 눌러요.</p>
+    </div>
+    <div class="roles">
+      <button class="role" type="button" data-go="work">
+        <span class="badge-ic" style="background:var(--mustard)" aria-hidden="true">🍳</span>
+        <span><b>알바로 일하기</b><small>${DATA.shift.seconds}초 근무, 주문서대로 버거를 만들어요</small></span>
+        <span class="stat num">Lv.${workLvOf()}<br>최고 ${state.best}개</span>
+      </button>
+      <button class="role" type="button" data-go="guest">
+        <span class="badge-ic" style="background:#BFE0B5" aria-hidden="true">🛍️</span>
+        <span><b>손님으로 사 먹기</b><small>키오스크·드라이브 스루로 주문하고 별점을 남겨요</small></span>
+        <span class="stat num">지갑<br>${won(state.wallet)}</span>
+      </button>
+      <button class="role" type="button" data-go="boss">
+        <span class="badge-ic" style="background:#F6C3BC" aria-hidden="true">🏪</span>
+        <span><b>사장으로 운영하기</b><small>층별 매장을 돌아다니며 가게를 굴려요</small></span>
+        <span class="stat num">Lv.${bossLvOf()}<br>${won(state.cash)}</span>
+      </button>
     </div>
     <button class="quest-card" type="button" data-act="quest">
       <span class="quest-ic" aria-hidden="true">🎯</span>
       <span class="grow"><b>출석체크 · 퀘스트</b><small>${readyCount() ? `받을 보상 ${readyCount()}개가 쌓였어요` : '일일 · 주간 · 월간 미션으로 지갑과 가게를 키워요'}</small></span>
       <span class="quest-go">열기</span>
     </button>
-    <div class="roles">
-      <button class="role" type="button" data-go="work">
-        <span class="badge-ic" style="background:var(--mustard)" aria-hidden="true">🍳</span>
-        <span><b>알바로 일하기</b><small>주문서대로 재료를 쌓아 ${DATA.shift.seconds}초 동안 버거를 내보내요</small></span>
-        <span class="stat num">최고<br>${state.best}개</span>
-      </button>
-      <button class="role" type="button" data-go="guest">
-        <span class="badge-ic" style="background:#BFE0B5" aria-hidden="true">🛍️</span>
-        <span><b>손님으로 사 먹기</b><small>내 돈으로 주문하고, 받은 버거에 별점을 남겨요</small></span>
-        <span class="stat num">지갑<br>${won(state.wallet)}</span>
-      </button>
-      <button class="role" type="button" data-go="boss">
-        <span class="badge-ic" style="background:#F6C3BC" aria-hidden="true">🏪</span>
-        <span><b>사장으로 운영하기</b><small>가격과 재고, 직원을 정하고 하루 장사를 돌려요</small></span>
-        <span class="stat num">현금<br>${won(state.cash)}</span>
-      </button>
-    </div>
     <div class="status-row">
       <div><b class="num">${state.day}일차</b><span>영업일</span></div>
       <div><b class="num">${Math.round(state.rep)}점</b><span>가게 평판</span></div>
@@ -1317,6 +1494,45 @@ function tipBonusPct() {
   return Math.round(Math.max(0, (state.grill - 1) * 8) + Math.max(0, state.rep - 60) * 0.5);
 }
 let shift = null;
+/* 경고 스택: 3회가 되면 보너스만 깎이고 법정 시급은 그대로 */
+function paintWarn() {
+  const el = $('#warnPill');
+  if (!el || !shift) return;
+  const w = shift.warn || 0;
+  el.textContent = `⚠️ ${w}/3`;
+  el.style.background = w >= 2 ? '#7E1E15' : (w ? '#3A2A12' : '#1B222A');
+}
+function addWarning() {
+  if (!shift) return;
+  shift.missed = (shift.missed || 0) + 1;
+  shift.goodStreak = 0;
+  shift.warn = (shift.warn || 0) + 1;
+  if (shift.warn >= 3) {
+    shift.warn = 0;
+    const cut = Math.min(shift.tips || 0, 2000);
+    shift.tips = Math.max(0, (shift.tips || 0) - cut);
+    shift.bonus = (shift.bonus || 0) - cut;
+    setTimeout(() => toast(cut > 0 ? `⚠️ 경고 3회 — 시급은 그대로, 보너스 ${won(cut)}만 깎였어요` : '⚠️ 경고 3회 — 시급은 그대로예요. 경고가 초기화됐어요'), 420);
+    Sound.fail();
+    flash('경고 3회!', 'bad');
+  } else {
+    setTimeout(() => toast(`⚠️ 경고 ${shift && shift.warn ? shift.warn : 0}/3 — 시급은 그대로, 보너스에서만 깎여요`), 420);
+  }
+  paintWarn();
+}
+function gainGood(n) {
+  if (!shift) return;
+  shift.goodStreak = (shift.goodStreak || 0) + (n || 1);
+  shift.warn = 0;
+  if (shift.goodStreak > 0 && shift.goodStreak % 5 === 0) {
+    const bonus = Math.round((1200 + shift.goodStreak * 100) * wsTipMul() / 100) * 100;
+    shift.tips = (shift.tips || 0) + bonus; shift.bonus = (shift.bonus || 0) + bonus;
+    addXp('work', 6);
+    toast(`🔥 무경고 ${shift.goodStreak}콤보 — 우수 알바 보너스 +${won(bonus)}`);
+    Sound.fanfare();
+  }
+  paintWarn();
+}
 let W = null;           // 알바 화면 DOM 캐시 (전체 재렌더 대신 부분 갱신용)
 const workEl = $('#s-work');
 
@@ -1354,7 +1570,8 @@ const SHELF_OF = { patty: '냉동', bacon: '냉동', fries: '냉동', cola: '음
 const shelfOf = id => SHELF_OF[id] || '냉장';
 RENDER.work = () => {
   topChip(`시급 ${won(WORK.wage)}`);
-  if (shift) return;      // 근무 중에는 이미 그려진 화면을 그대로 쓴다
+  if (shift) { $('#main').classList.add('game-mode'); return; }      // 근무 중에는 이미 그려진 화면을 그대로 쓴다
+  $('#main').classList.remove('game-mode');
   workEl.innerHTML = `
     <div class="ticket mb-3">
       <h2 class="display fs-2 mb-2">오늘 근무</h2>
@@ -1406,18 +1623,41 @@ const DIRT_ZONES = [
   { k: 'toilet', name: '화장실', icon: '🚻' }
 ];
 function buildMiniUI() {
+  $('#main').classList.add('game-mode');
   const p = WORK_PARTS[shift.part];
   workEl.innerHTML = `
-    <div class="hud">
-      <div id="mTimeBox"><b class="num" id="mTime">${Math.ceil(shift.left)}</b><span>남은 초</span></div>
-      <div><b class="num" id="mDone">0</b><span>${p.name} 처리</span></div>
-      <div><b class="num" id="mTips">0</b><span>팁(원)</span></div>
-    </div>
-    <canvas id="workShop" class="shop-canvas mb-2" width="360" height="300" role="img" aria-label="AI 동료들이 일하는 2층 매장"></canvas>
-    <div class="paper p-3 mb-2" id="miniCard"></div>
-    <div class="paper p-2">
-      <div class="d-flex justify-content-between align-items-center"><small><b>🤖 AI 동료 처리</b></small><small class="num" id="aiCnt">0건</small></div>
-      <div class="patience mt-1"><i id="aiBar" style="transform:scaleX(.05)"></i></div>
+    <div class="game-shell">
+      <div class="game-hud">
+        <div class="hud-row">
+          <span class="hud-pill lv">🍳 알바 Lv.${workLvOf()}</span>
+          <span class="hud-pill">${p.icon} ${p.name}</span>
+          <span class="hud-pill cash"><b id="mTime" class="num">${Math.ceil(shift.left)}</b>초</span>
+          <span class="hud-pill warn" id="warnPill">⚠️ 0/3</span>
+        </div>
+        <div class="hud-stats">
+          <div><span>처리</span><b class="num" id="mDone">0</b></div>
+          <div><span>팁</span><b class="num" id="mTips">0</b></div>
+          <div><span>AI 동료</span><b class="num" id="aiCnt">0건</b></div>
+          <div><span>실수</span><b class="num" id="mMiss">0</b></div>
+        </div>
+      </div>
+      <div class="game-stage" id="workStage">
+        <canvas
+          id="workShop" data-fit="height" data-pad="1" role="img" aria-label="AI 동료와 내 알바 캐릭터가 일하는 매장"></canvas>
+        <div class="floor-switch" id="workFloor" role="group" aria-label="층 선택"><button type="button" data-floor="1" aria-pressed="true">1F</button><button type="button" data-floor="2" aria-pressed="false">2F</button></div>
+        <div class="task-float" id="miniCard"></div>
+        <div class="game-pad" id="workPad">
+          <div class="pad-main" id="workPadMain"></div>
+          <button class="a-btn" type="button" id="workA">A<small>현장 작업</small></button>
+        </div>
+      </div>
+      <div class="game-dock">
+        <button class="dock-btn" type="button" data-act="tptoggle"><span>📋</span>작업</button>
+        <button class="dock-btn" type="button" data-act="wstat"><span>⚡</span>스탯</button>
+        <button class="dock-btn" type="button" data-act="questopen"><span>🎯</span>미션</button>
+        <button class="dock-btn" type="button" data-act="growinfo"><span>📈</span>성장</button>
+        <button class="dock-btn" type="button" data-act="endshift"><span>🚪</span>퇴근</button>
+      </div>
     </div>`;
 }
 function shelfSlots() {
@@ -1429,7 +1669,7 @@ function shelfSlots() {
   ];
 }
 function newTask(missed) {
-  if (missed && mini.task) { shift.missed++; state.rep = clamp(state.rep - 0.15 * wsMissMul(), 0, 100); }
+  if (missed && mini.task) { addWarning(); state.rep = clamp(state.rep - 0.15 * wsMissMul(), 0, 100); }
   const part = shift.part, card = $('#miniCard');
   if (!card) return;
   if (part === 'stock') {
@@ -1503,12 +1743,15 @@ function syncMini() {
   const d = $('#mDone'); if (d) d.textContent = mini.done;
   const t = $('#mTips'); if (t) t.textContent = shift.tips.toLocaleString('ko-KR');
   const a = $('#aiCnt'); if (a) a.textContent = mini.ai + '건';
+  const ms = $('#mMiss'); if (ms) ms.textContent = shift.missed || 0;
+  const tm = $('#mTime'); if (tm) tm.textContent = Math.ceil(Math.max(0, shift.left));
   const bar = $('#aiBar'); if (bar) bar.style.transform = `scaleX(${Math.min(1, mini.aiP).toFixed(3)})`;
+  paintWarn();
 }
 function startMiniShift() {
   mini = { task: null, done: 0, ai: 0, aiP: 0, next: 0, combo: 0, dirt: { table: 34, tray: 24, grease: 58, toilet: 16 } };
   buildMiniUI();
-  shift.scene = makeShopScene($('#workShop'), { served: 8, revenue: 42000 }, { idle: true, store: state.vizStore, player: { badge: '🧑‍🍳 내 알바', mode: 'work', speed: wsAgiMul() } });
+  shift.scene = makeShopScene($('#workShop'), { served: 8, revenue: 42000 }, { idle: true, store: state.vizStore, viewFloor: 1, ui: { pad: '#workPadMain', zone: '#workStage', a: '#workA', floor: '#workFloor' }, player: { badge: '🧑‍🍳 내 알바', mode: 'work', speed: wsAgiMul() * (1 + 0.04 * (workLvOf() - 1)) } });
   newTask();
   syncMini();
   shift.timer = setInterval(() => {
@@ -1534,17 +1777,18 @@ function tapMini(id) {
     shift.tips += Math.round((500 + Math.random() * 400) * (1 + tipBonusPct() / 100) * wsTipMul() / 100) * 100;
     state.rep = clamp(state.rep + 0.3, 0, 100);
     bump('work_task', 1);
+    gainGood(1); addXp('work', 3);
     Sound.cash();
   };
   if (t.kind === 'stock') {
     if (t.step === 1) {
       if (s2 === 'zone:' + t.zone) { t.step = 2; Sound.ok ? Sound.ok() : Sound.pop(); renderMiniTask(); return; }
-      Sound.wrong(); state.rep = clamp(state.rep - 0.3 * wsMissMul(), 0, 100); shift.missed++;
-      toast(`${t.ing.name}은(는) ${t.zone} 구역이에요!`); return;
+      Sound.wrong(); state.rep = clamp(state.rep - 0.3 * wsMissMul(), 0, 100); addWarning();
+      toast(`${t.ing.name}${josa(t.ing.name, '은', '는')} ${t.zone} 구역이에요!`); return;
     }
     const want = t.mode === 'put' ? 'slot:back' : 'slot:front';
     if (s2 === want) { good(); newTask(false); return; }
-    Sound.wrong(); state.rep = clamp(state.rep - 0.3 * wsMissMul(), 0, 100); shift.missed++;
+    Sound.wrong(); state.rep = clamp(state.rep - 0.3 * wsMissMul(), 0, 100); addWarning();
     toast(t.mode === 'put' ? '새 박스는 맨 뒤(선입선출)로 넣어야 해요!' : '먼저 나갈 재고는 맨 앞의 오래된 박스예요!'); return;
   }
   if (t.kind === 'clean') {
@@ -1565,14 +1809,14 @@ function tapMini(id) {
       return;
     }
     mini.combo = 0;
-    Sound.wrong(); state.rep = clamp(state.rep - 0.25 * wsMissMul(), 0, 100); shift.missed++;
+    Sound.wrong(); state.rep = clamp(state.rep - 0.25 * wsMissMul(), 0, 100); addWarning();
     toast(`지금 제일 급한 곳은 ${DIRT_ZONES.find(z => z.k === top.k).name}(${Math.round(top.v)}%)이에요`);
     newTask(false);
     return;
   }
   /* 카운터 서빙 */
   if (t.targets.includes(+s2)) { good(); newTask(false); if (mini.done % 3 === 0) toast('🤖 AI 동료도 같이 처리하고 있어요'); return; }
-  Sound.wrong(); state.rep = clamp(state.rep - 0.3 * wsMissMul(), 0, 100); shift.missed++;
+  Sound.wrong(); state.rep = clamp(state.rep - 0.3 * wsMissMul(), 0, 100); addWarning();
   toast('아직 처리할 테이블이 아니에요');
 }
 
@@ -1595,50 +1839,79 @@ function pushBoard(n) {
   while (shift.board.length < (n || 4)) shift.board.push(makeBoardOrder());
 }
 function buildShiftUI() {
+  $('#main').classList.add('game-mode');
   workEl.innerHTML = `
-    <div class="hud">
-      <div id="hudTimeBox"><b class="num" id="hudTime">${Math.ceil(shift.left)}</b><span>남은 초</span></div>
-      <div><b class="num" id="hudServed">0/0</b><span>내 버거/AI</span></div>
-      <div><b class="num" id="hudTips">0</b><span>팁(원)</span></div>
-    </div>
-    <div class="board">
-      <div class="board-top"><b>🧾 주문 전광판</b><span>내가 만들 주문을 고르세요 · 나머지는 AI 동료가</span></div>
-      <div class="board-list" id="boardList"></div>
-    </div>
-    <div class="ticket" id="activeCard"></div>
-    <div class="cook-row">
-      <div class="cook-panel off" id="grillPanel">
-        <h4>🔥 패티 굽기 <em id="grillQ"></em></h4>
-        <div class="cook-track"><i class="cook-fill" id="grillFill"></i><i class="cook-win" id="grillWin"></i></div>
-        <button class="cook-btn" type="button" data-act="grill" id="grillBtn">패티 올리기</button>
-        <div class="cook-q" id="grillHint"></div>
+    <div class="game-shell">
+      <div class="game-hud">
+        <div class="hud-row">
+          <span class="hud-pill lv">🍳 알바 Lv.${workLvOf()}</span>
+          <span class="hud-pill">🍔 버거제조</span>
+          <span class="hud-pill cash"><b id="hudTime" class="num">${Math.ceil(shift.left)}</b>초</span>
+          <span class="hud-pill warn" id="warnPill">⚠️ 0/3</span>
+        </div>
+        <div class="hud-stats">
+          <div><span>내 버거</span><b class="num" id="hudServed">0/0</b></div>
+          <div><span>팁</span><b class="num" id="hudTips">0</b></div>
+          <div><span>AI 동료</span><b class="num" id="aiCnt">0건</b></div>
+          <div><span>놓친 손님</span><b class="num" id="hudMiss">0</b></div>
+        </div>
       </div>
-      <div class="cook-panel off" id="fryPanel">
-        <h4>🍟 튀김기 <em id="fryQ"></em></h4>
-        <div class="cook-track"><i class="cook-fill" id="fryFill"></i><i class="cook-win" id="fryWin"></i></div>
-        <button class="cook-btn" type="button" data-act="fry" id="fryBtn">바스켓 넣기</button>
-        <div class="cook-q" id="fryHint"></div>
+      <div class="game-stage" id="workStage">
+        <canvas id="workShop" data-fit="height" data-pad="1" role="img" aria-label="AI 동료와 내 알바 캐릭터가 일하는 매장"></canvas>
+        <div class="floor-switch" id="workFloor" role="group" aria-label="층 선택"><button type="button" data-floor="1" aria-pressed="true">1F</button><button type="button" data-floor="2" aria-pressed="false">2F</button></div>
+        <div class="task-float work-panel" id="workPanel">
+          <div class="tp-head"><b>🧾 주문 전광판</b><button type="button" class="tp-min" data-act="tptoggle" aria-label="작업창 접기">▾</button></div>
+          <div class="board">
+            <div class="board-top"><b>내가 만들 주문</b><span>나머지는 AI 동료가</span></div>
+            <div class="board-list" id="boardList"></div>
+          </div>
+          <div class="ticket" id="activeCard"></div>
+          <div class="cook-row">
+            <div class="cook-panel off" id="grillPanel">
+              <h4>🔥 패티 굽기 <em id="grillQ"></em></h4>
+              <div class="cook-track"><i class="cook-fill" id="grillFill"></i><i class="cook-win" id="grillWin"></i></div>
+              <button class="cook-btn" type="button" data-act="grill" id="grillBtn">패티 올리기</button>
+              <div class="cook-q" id="grillHint"></div>
+            </div>
+            <div class="cook-panel off" id="fryPanel">
+              <h4>🍟 튀김기 <em id="fryQ"></em></h4>
+              <div class="cook-track"><i class="cook-fill" id="fryFill"></i><i class="cook-win" id="fryWin"></i></div>
+              <button class="cook-btn" type="button" data-act="fry" id="fryBtn">바스켓 넣기</button>
+              <div class="cook-q" id="fryHint"></div>
+            </div>
+          </div>
+          <div class="plate-wrap">
+            <div class="stack" id="plateStack" aria-label="내가 쌓은 버거"></div>
+            <div class="plate" aria-hidden="true"></div>
+            <div class="plate-sides" id="plateSides" aria-hidden="true"></div>
+            <div class="flash" id="flash" role="status" aria-live="assertive"></div>
+          </div>
+          <div class="ing-grid" id="ingGrid">
+            ${(() => { const need = new Set([...allMenus().flatMap(m => m.recipe)]); return DATA.ingredients.filter(i => need.has(i.id) || i.id === 'fries' || i.id === 'cola').map(i => `<button class="ing" type="button" data-act="ing" data-id="${i.id}"${need.has(i.id) ? '' : ' data-side="1" aria-pressed="false"'}>${swatch(i.id)}${i.name}</button>`).join(''); })()}
+          </div>
+          <div class="actions">
+            <button class="btn btn-line" type="button" data-act="trash">${ico('trash')}<span>버리기</span></button>
+            <button class="btn btn-ketchup" type="button" data-act="serve">서빙하기</button>
+          </div>
+        </div>
+        <div class="game-pad" id="workPad">
+          <div class="pad-main" id="workPadMain"></div>
+          <button class="a-btn" type="button" id="workA">A<small>현장 작업</small></button>
+        </div>
       </div>
-    </div>
-    <div class="plate-wrap">
-      <div class="stack" id="plateStack" aria-label="내가 쌓은 버거"></div>
-      <div class="plate" aria-hidden="true"></div>
-      <div class="plate-sides" id="plateSides" aria-hidden="true"></div>
-      <div class="flash" id="flash" role="status" aria-live="assertive"></div>
-    </div>
-    <div class="ing-grid" id="ingGrid">
-      ${(() => { const need = new Set([...allMenus().flatMap(m => m.recipe)]); return DATA.ingredients.filter(i => need.has(i.id) || i.id === 'fries' || i.id === 'cola').map(i => `<button class="ing" type="button" data-act="ing" data-id="${i.id}"${need.has(i.id) ? '' : ' data-side="1" aria-pressed="false"'}>${swatch(i.id)}${i.name}</button>`).join(''); })()}
-    </div>
-    <div class="actions">
-      <button class="btn btn-line" type="button" data-act="trash">${ico('trash')}<span>버리기</span></button>
-      <button class="btn btn-ketchup" type="button" data-act="serve">서빙하기</button>
-    </div>
-    <h3 class="fs-6 fw-bold mt-3 mb-1">매장 상황 <span class="muted" style="font-size:12.5px">끌어서 직접 움직이고, 구역에서 바로 작업해요</span></h3>
-    <canvas id="workShop" class="shop-canvas mb-2" width="360" height="300" role="img" aria-label="AI 동료와 내 알바 캐릭터가 일하는 2층 매장"></canvas>`;
+      <div class="game-dock">
+        <button class="dock-btn" type="button" data-act="tptoggle"><span>📋</span>작업창</button>
+        <button class="dock-btn" type="button" data-act="wstat"><span>⚡</span>스탯</button>
+        <button class="dock-btn" type="button" data-act="questopen"><span>🎯</span>미션</button>
+        <button class="dock-btn" type="button" data-act="growinfo"><span>📈</span>성장</button>
+        <button class="dock-btn" type="button" data-act="endshift"><span>🚪</span>퇴근</button>
+      </div>
+    </div>`;
   W = {
     board: $('#boardList'), active: $('#activeCard'),
-    time: $('#hudTime'), timeBox: $('#hudTimeBox'),
+    time: $('#hudTime'), timeBox: $('#hudTime'),
     servedEl: $('#hudServed'), tipsEl: $('#hudTips'),
+    aiEl: $('#aiCnt'), missEl: $('#hudMiss'),
     grillPanel: $('#grillPanel'), grillFill: $('#grillFill'), grillWin: $('#grillWin'), grillBtn: $('#grillBtn'), grillQ: $('#grillQ'), grillHint: $('#grillHint'),
     fryPanel: $('#fryPanel'), fryFill: $('#fryFill'), fryWin: $('#fryWin'), fryBtn: $('#fryBtn'), fryQ: $('#fryQ'), fryHint: $('#fryHint'),
     stack: $('#plateStack'), plateSides: $('#plateSides'), flashEl: $('#flash'),
@@ -1650,6 +1923,8 @@ function buildShiftUI() {
   paintActive();
   paintCook();
   syncHud();
+  const panel = $('#workPanel');
+  if (panel) panel.classList.remove('collapsed');
 }
 function activeOrder() { return shift.board.find(o => o.id === shift.activeId) || null; }
 function paintBoard() {
@@ -1731,6 +2006,9 @@ function syncHud() {
   const sv = `${shift.served}/${shift.ai || 0}`;
   if (W.lastServed !== sv) { W.lastServed = sv; W.servedEl.textContent = sv; }
   if (W.lastTips !== shift.tips) { W.lastTips = shift.tips; W.tipsEl.textContent = shift.tips.toLocaleString('ko-KR'); }
+  if (W.aiEl) W.aiEl.textContent = (shift.ai || 0) + '건';
+  if (W.missEl) W.missEl.textContent = shift.missed || 0;
+  paintWarn();
 }
 /* 패티 굽기·튀김기 게이지 */
 function paintCook() {
@@ -1817,7 +2095,8 @@ function startShift(part) {
   const p = WORK_PARTS[part] ? part : 'burger';
   shift = {
     part: p, left: WORK.seconds, served: 0, perfect: 0, missed: 0, tips: 0, sales: 0, ai: 0,
-    stack: [], sides: [], board: [], activeId: 0, grill: null, fry: null, lock: false
+    stack: [], sides: [], board: [], activeId: 0, grill: null, fry: null, lock: false,
+    warn: 0, goodStreak: 0, bonus: 0
   };
   if (p !== 'burger') { startMiniShift(); return; }
   shift.board = [];
@@ -1826,8 +2105,9 @@ function startShift(part) {
   buildShiftUI();
   selectOrder(shift.activeId, true);
   shift.scene = makeShopScene($('#workShop'), { served: 8, revenue: 42000 }, {
-    idle: true, store: state.vizStore,
-    player: { badge: '🧑‍🍳 내 알바', mode: 'work', speed: wsAgiMul() },
+    idle: true, store: state.vizStore, viewFloor: 1,
+    ui: { pad: '#workPadMain', zone: '#workStage', a: '#workA', floor: '#workFloor' },
+    player: { badge: '🧑‍🍳 내 알바', mode: 'work', speed: wsAgiMul() * (1 + 0.04 * (workLvOf() - 1)) },
     onZone: id => { if (id === 'grill') grillAction(); else if (id === 'fryer') fryAction(); else if (id === 'counter') serve(); }
   });
   let last = performance.now();
@@ -1854,7 +2134,7 @@ function startShift(part) {
     /* 손님이 기다리다 나가면 평판이 깎인다 */
     const gone = shift.board.find(o => o.id === shift.activeId && o.left <= 0);
     if (gone) {
-      shift.missed++; state.rep = clamp(state.rep - 0.4, 0, 100);
+      addWarning(); state.rep = clamp(state.rep - 0.4, 0, 100);
       shift.board = shift.board.filter(x => x.id !== gone.id);
       flash('손님이 나갔어요', 'bad'); Sound.fail();
       shift.activeId = 0; pushBoard(4); selectOrder(0, true); paintBoard();
@@ -1921,6 +2201,7 @@ function serve() {
   if (okStack && okSides) {
     const tip = Math.round((400 + 1400 * (o.left / o.patience)) * cookMul * (1 + tipBonusPct() / 100) * wsTipMul() / 100) * 100;
     shift.perfect++; shift.tips += tip; state.rep = clamp(state.rep + 0.4, 0, 100);
+    gainGood(1); addXp('work', 3);
     const q = cookMul >= 1.3 ? '완벽한 조리!' : cookMul >= 1 ? '맛있게 나왔어요!' : '조리가 아쉬워요';
     flash(`${q} 팁 +${tip.toLocaleString('ko-KR')}원`, 'good'); Sound.perfect();
   } else if (okStack) {
@@ -1945,6 +2226,7 @@ function endShift(early) {
   const worked = (WORK.seconds - Math.max(0, s2.left)) / WORK.seconds;
   const wage = Math.round(WORK.wage * worked * wsTipMul() / 100) * 100;
   state.wallet += wage + s2.tips; state.earned += wage + s2.tips;
+  addXp('work', 18 + Math.min(30, Math.round(s2.perfect * 1.2)));
   /* 완벽 서빙이 많았던 근무는 가게 평판에도 작은 보너스 (알바 → 사장 선순환) */
   const repBonus = Math.min(3, Math.round(s2.perfect * 0.3 * 10) / 10);
   state.rep = clamp(state.rep + repBonus, 0, 100);
@@ -1962,7 +2244,9 @@ function endShift(early) {
       <tr><td>${s2.part === 'burger' ? '기다리다 나간 손님' : '실수한 횟수'}</td><td class="neg">${s2.missed}${s2.part === 'burger' ? '명' : '번'}</td></tr>
       ${s2.part === 'burger' ? `<tr><td>네가 판매한 금액</td><td>${won(s2.sales)}</td></tr>` : ''}
       <tr><td>시급</td><td>${won(wage)}</td></tr>
+      <tr><td>우수 알바 보너스 <span class="muted" style="font-size:13px">(무경고 콤보 · 팁에 포함)</span></td><td class="pos">+${won(Math.max(0, s2.bonus || 0))}</td></tr>
       <tr><td>팁 <span class="muted" style="font-size:13px">(보너스 +${tipBonusPct()}%)</span></td><td class="pos">${won(s2.tips)}</td></tr>
+      <tr><td>경고</td><td>${s2.warn ? `${s2.warn}/3` : '없음'}</td></tr>
       <tr><td>가게 평판 보너스</td><td class="pos">+${repBonus}점</td></tr>
       <tr class="total"><td>내 지갑에 들어온 돈</td><td class="pos">${won(wage + s2.tips)}</td></tr>
     </tbody></table>
@@ -1975,6 +2259,17 @@ workEl.addEventListener('click', e => {
   const a = b.dataset.act;
   if (a === 'start') { Sound.ui(); startShift(b.dataset.k); }
   else if (a === 'wstat') { Sound.ui(); renderWorkSheet(); sheet.show(); }
+  else if (a === 'questopen') { openQuestSheet(); }
+  else if (a === 'growinfo') { $('#sheetTitle').textContent = '⚡ 성장'; $('#sheetBody').innerHTML = growthHTML(); sheet.show(); }
+  else if (a === 'tptoggle') {
+    const p = $('#workPanel') || $('#miniCard');
+    if (p) p.classList.toggle('collapsed');
+    Sound.ui();
+  }
+  else if (a === 'endshift') {
+    dialog('근무를 마칠까요?', '<p class="mb-0">지금까지 처리한 만큼 시급과 팁을 받고 매장으로 돌아가요.</p>',
+      [{ label: '마치고 나가기', cls: 'btn-ketchup', fn: () => endShift(true) }, { label: '계속 일하기' }]);
+  }
   else if (a === 'mtask') tapMini(b.dataset.id);
   else if (a === 'pick') { selectOrder(+b.dataset.id); }
   else if (a === 'grill') grillAction();
@@ -2074,12 +2369,22 @@ RENDER.guest = () => {
 function tileOf(it) {
   /* it: {kind:'set'|'burger'|'side'|'drink', id, name, price, desc, tag} */
   const icon = it.kind === 'set' ? '🍟' : it.kind === 'burger' ? '🍔' : it.kind === 'drink' ? '🥤' : (it.icon || '🍗');
-  return `<button class="tile" type="button" data-act="${it.kind === 'set' ? 'set' : it.kind === 'side' || it.kind === 'drink' ? 'side' : 'menu'}" data-id="${it.id}">
-    <span class="tile-pic">${icon}${it.tag ? `<span class="tag ${it.hot ? 'hot' : ''}">${it.tag}</span>` : ''}</span>
+  const sold = !!it.sold;
+  return `<button class="tile${sold ? ' sold' : ''}" type="button" data-act="${it.kind === 'set' ? 'set' : it.kind === 'side' || it.kind === 'drink' ? 'side' : 'menu'}" data-id="${it.id}"${sold ? ' disabled aria-disabled="true"' : ''}>
+    <span class="tile-pic">${icon}${sold ? '<span class="tag soldtag">품절</span>' : it.tag ? `<span class="tag ${it.hot ? 'hot' : ''}">${it.tag}</span>` : ''}</span>
     <b>${it.name}</b>
-    <small>${it.desc || ''}</small>
-    <span class="price num">${won(it.price)}</span>
+    <small>${sold ? '재료가 다 떨어졌어요' : (it.desc || '')}</small>
+    <span class="price num">${sold ? '품절' : won(it.price)}</span>
   </button>`;
+}
+function setSold(x) {
+  const st = setFor(x.burger);
+  return !canMake(MENU[x.burger].recipe) || (state.stock[st.side] || 0) < 1 || (state.stock[st.drink] || 0) < 1;
+}
+function itemSold(kind, id) {
+  if (kind === 'burger') return !canMake((MENU[id] || {}).recipe || []);
+  if (kind === 'set') { const s = DATA.sets.find(x => x.burger === id); return s ? setSold(s) : true; }
+  return (state.stock[id] || 0) < 1;
 }
 function drawKiosk() {
   const st = viewedStore();
@@ -2092,19 +2397,21 @@ function drawKiosk() {
   const sides = [...allSides().filter(x => !isDrink(x.id)).map(x => ({ kind: 'side', id: x.id, name: x.name, price: state.prices[x.id] || x.price, desc: x.desc || '', icon: (ING[x.id] || {}).icon || '🍗', tag: seasonIds().has(x.id) ? '✨ 시즌' : '' }))];
   const drinks = [...allSides().filter(x => isDrink(x.id)).map(x => ({ kind: 'drink', id: x.id, name: x.name, price: state.prices[x.id] || x.price, desc: x.desc || '', icon: '🥤', tag: seasonIds().has(x.id) ? '✨ 시즌' : '' }))];
   const list = cat === 'reco' ? recos : cat === 'set' ? sets : cat === 'burger' ? burgers : cat === 'side' ? sides : drinks;
+  const list2 = list.map(it => ({ ...it, sold: itemSold(it.kind, it.id) }));
+  const soldN = list2.filter(x => x.sold).length;
   guestEl.innerHTML = `
     <div class="kiosk-head">
       <div class="k-row"><b>🍔 오늘도 버거집</b><span class="k-wallet">👛 ${won(state.wallet)}</span></div>
-      <small>${st.n}호점 ${esc(st.name)} · 매장 평판 <span class="skill">${repStars(state.rep)}</span> · ${dowOf()}요일</small>
+      <small>${st.n}호점 ${esc(st.name)} · 매장 평판 <span class="skill">${repStars(state.rep)}</span> · ${dowOf()}요일${soldN ? ` · <b style="color:#FFD469">품절 ${soldN}개</b>` : ''}</small>
     </div>
     <div class="mode-tabs mb-3" role="tablist" aria-label="이용 방식">
       <button class="mode-tab on" type="button" role="tab" aria-selected="true" data-act="mode" data-m="dine"><span aria-hidden="true">🍽️</span><b>매장 식사</b><small>키오스크로 주문</small></button>
       <button class="mode-tab" type="button" role="tab" aria-selected="false" data-act="mode" data-m="dt"><span aria-hidden="true">🚗</span><b>드라이브 스루</b><small>스피커로 주문</small></button>
     </div>
     <div class="menu-cat" role="tablist" aria-label="메뉴 분류">
-      ${[['reco', '✨ 추천·시즌'], ['set', '🍟 세트'], ['burger', '🍔 버거'], ['side', '🍗 사이드'], ['drink', '🥤 음료']].map(([k2, l]) => `<button type="button" role="tab" aria-selected="${cat === k2}" data-act="cat" data-c="${k2}">${l}</button>`).join('')}
+      ${[['reco', '<span class="cat-emoji">✨</span>추천'], ['set', '<span class="cat-emoji">🍟</span>세트'], ['burger', '<span class="cat-emoji">🍔</span>버거'], ['side', '<span class="cat-emoji">🍗</span>사이드'], ['drink', '<span class="cat-emoji">🥤</span>음료']].map(([k2, l]) => `<button type="button" role="tab" aria-selected="${cat === k2}" data-act="cat" data-c="${k2}">${l}</button>`).join('')}
     </div>
-    <div class="kiosk-grid">${list.map(tileOf).join('') || '<div class="muted">메뉴를 준비 중이에요</div>'}</div>
+    <div class="kiosk-grid">${list2.map(tileOf).join('') || '<div class="muted">메뉴를 준비 중이에요</div>'}</div>
     <div class="tray-bar" id="guestCart"></div>`;
   renderCart();
 }
@@ -2132,6 +2439,7 @@ function openCart() {
 /* ---------- 주문 옵션 시트 (진짜 키오스크처럼) ---------- */
 let sheetCtx = null;
 function openKioskSheet(kind, id) {
+  if (itemSold(kind, id)) { Sound.fail(); toast('품절이에요. 점장님이 재료를 채우면 다시 주문할 수 있어요'); return; }
   const isSet = kind === 'set';
   const burgerId = id;
   const st = isSet ? setFor(burgerId) : null;
@@ -2407,6 +2715,7 @@ function drawKitchen() {
     if (!guest.canvasEl) {
       const cv = document.createElement('canvas');
       cv.className = 'shop-canvas';
+      cv.dataset.h = '300';
       cv.setAttribute('width', '360'); cv.setAttribute('height', '250');
       cv.setAttribute('role', 'img');
       cv.setAttribute('aria-label', 'AI 직원들이 일하는 2층 매장');
@@ -2716,23 +3025,75 @@ function noCash(cost, what) {
 RENDER.boss = () => {
   topChip(`${state.day}일차`);
   initLive();
-  const keepY = ($('#main') && $('#main').scrollTop) || 0;
-  bossEl.innerHTML = `
-    <div class="d-flex align-items-center justify-content-between mb-2">
-      <span class="muted" style="font-size:12.5px">가맹점 · 직원 ${state.staff.length}명 · 관리직 ${managersOf().length}명(지점당 4)</span>
-      <button class="btn btn-line btn-sm px-3" type="button" data-act="reset" style="font-size:13px">↺ 게임 초기화</button>
-    </div>
-    <div class="boss-stats">
-      <div class="paper"><span>가게 현금</span><b class="num ${state.cash < 0 ? 'neg' : ''}" id="bossCash">${won(state.cash)}</b></div>
-      <div class="paper"><span>평판</span><b class="num" id="bossRep">${Math.round(state.rep)}점</b><div class="repbar" id="bossRepBar"><i style="width:${state.rep}%"></i></div></div>
-    </div>
-    ${guideHTML()}
-    <div id="liveSlot"></div>
-    <div class="tabs" role="tablist">${TABS.map(([k, l]) => `<button class="tabbtn" type="button" role="tab" aria-selected="${k === bossTab}" data-act="tab" data-k="${k}">${l}</button>`).join('')}</div>
-    <div role="tabpanel" id="bossTabPanel">${BOSS[bossTab]()}</div>`;
+  bossEl.innerHTML = '<div id="liveSlot" class="game-slot"></div>';
   mountLive();
-  $('#main').scrollTop = keepY;
+  paintBossChrome();
+  if (bossSheetKey) renderBossSheet(bossSheetKey);
 };
+/* ---------- 사장 모드 게임 패널 ---------- */
+let bossSheetKey = null;
+const BOSS_TITLES = { open: '📊 영업 현황', hq: '🎁 본사 · 사장 지원', stores: '🏪 지점 · 개점', loan: '💵 돈 · 대출', price: '🏷️ 가격', stock: '📦 재고', staff: '👥 직원 · 관리진', review: '⭐ 리뷰', growth: '⚡ 성장', more: '⋯ 더보기' };
+function openBossSheet(k) { bossSheetKey = k; renderBossSheet(k); Sound.ui(); }
+function closeBossSheet() { bossSheetKey = null; const el = $('#bossSheet'); if (el) el.hidden = true; }
+function renderBossSheet(k) {
+  const el = $('#bossSheet'), title = $('#bossSheetTitle'), body = $('#bossSheetBody');
+  if (!el || !body) return;
+  title.textContent = BOSS_TITLES[k] || '';
+  let html = '';
+  if (k === 'more') html = `<div class="service-pick">
+      <button type="button" data-act="panel" data-k="open"><span style="font-size:24px">📊</span><span><b>영업 현황</b><small>오늘 실적·시간대·지난 장사 기록</small></span></button>
+      <button type="button" data-act="panel" data-k="growth"><span style="font-size:24px">⚡</span><span><b>성장 · 레벨</b><small>사장·알바·지점 AI 레벨과 다음 효과</small></span></button>
+      <button type="button" data-act="panel" data-k="price"><span style="font-size:24px">🏷️</span><span><b>가격</b><small>메뉴 가격 조정과 평판 영향</small></span></button>
+      <button type="button" data-act="panel" data-k="loan"><span style="font-size:24px">💵</span><span><b>돈 · 대출</b><small>대출 받기·갚기, 하루 고정비</small></span></button>
+      <button type="button" data-act="panel" data-k="review"><span style="font-size:24px">⭐</span><span><b>리뷰</b><small>손님이 남긴 별점과 한마디</small></span></button>
+      <button type="button" data-act="reset"><span style="font-size:24px">↺</span><span><b>게임 초기화</b><small>모든 기록을 처음 상태로</small></span></button>
+    </div>`;
+  else if (k === 'stores') html = `<div class="store-switch" id="storeSwitch" role="tablist" aria-label="지점 전환"></div><div id="storeMgmt" class="store-mgmt"></div>` + BOSS.stores();
+  else if (k === 'growth') html = growthHTML();
+  else html = BOSS[k] ? BOSS[k]() : '';
+  body.innerHTML = html;
+  if (k === 'stores') paintStoreSwitch();
+  el.hidden = false;
+  body.scrollTop = 0;
+}
+function growthHTML() {
+  const wl = workLvOf(), bl = bossLvOf();
+  const wnx = workXpNeed(wl) - (state.workXp || 0), bnx = bossXpNeed(bl) - (state.bossXp || 0);
+  return `
+    <div class="paper p-3 mb-3">
+      <div class="d-flex justify-content-between align-items-center"><b>🍳 알바 Lv.${wl}</b><span class="q-tag">다음까지 ${wnx} XP</span></div>
+      <div class="q-bar"><i style="width:${Math.round((state.workXp || 0) / workXpNeed(wl) * 100)}%"></i></div>
+      <small class="muted d-block" style="line-height:1.5">근무 태스크·서빙으로 경험치를 쌓아요. 레벨이 오르면 AUTO가 더 빨리 움직이고, 알바 스탯 강화 비용이 쉬워져요.</small>
+    </div>
+    <div class="paper p-3 mb-3">
+      <div class="d-flex justify-content-between align-items-center"><b>🏪 사장 Lv.${bl}</b><span class="q-tag">다음까지 ${bnx} XP</span></div>
+      <div class="q-bar"><i style="width:${Math.round((state.bossXp || 0) / bossXpNeed(bl) * 100)}%"></i></div>
+      <small class="muted d-block" style="line-height:1.5">손님 주문·일일 정산으로 경험치를 쌓아요. 레벨이 오르면 AUTO 이동·작업이 빨라지고, 부점장이 더 좋은 지원자를 골라요.</small>
+    </div>
+    <div class="paper p-3">
+      <b class="d-block mb-2">👥 지점 AI 레벨</b>
+      ${state.stores.map(st => `<div class="row-item px-0"><div class="grow"><b>${st.n}호점 ${esc(st.name)}</b><small>${managersOfStore(st.n).map(m => `${roleOf(m).icon} ${esc(m.name)} Lv.${m.lv || 1}`).join(' · ')}</small></div><span class="q-tag">알바 평균 Lv.${avgStaffLv(st.n)}</span></div>`).join('')}
+      <small class="muted d-block mt-2" style="line-height:1.5">고정 관리진 4명(점장·부점장·매니저 2)은 해고되지 않고 계속 성장해요. 일반 알바만 부점장이 뽑고 교체해요.</small>
+    </div>`;
+}
+function paintBossChrome() {
+  const dock = $('.game-dock');
+  if (dock) dock.querySelectorAll('[data-k="stock"],[data-k="staff"],[data-k="stores"]').forEach(b => {
+    let dot = b.querySelector('.dot');
+    let on = false;
+    if (b.dataset.k === 'stock') on = DATA.ingredients.some(i => (state.stock[i.id] || 0) < 40);
+    if (b.dataset.k === 'staff') on = staffOfStore((viewedStore() || {}).n).length < 2;
+    if (b.dataset.k === 'stores') on = !!nextStore() && storeReady(nextStore());
+    if (on && !dot) { dot = document.createElement('span'); dot.className = 'dot'; b.appendChild(dot); }
+    if (!on && dot) dot.remove();
+  });
+  const g = $('#bossGuide');
+  if (g) {
+    const list = guideList();
+    if (list.length) { g.hidden = false; g.textContent = `${list[0].icon} ${list[0].text.split('!')[0]}`; g.dataset.k = list[0].acts[0][1]; }
+    else g.hidden = true;
+  }
+}
 
 /* ---------- 선택형 운영 가이드 알림 ---------- */
 /* 알림은 알려 주기만 한다. 따라도 그만, 무시해도 그만 — 게임을 멈추지 않는다. */
@@ -2962,7 +3323,8 @@ const BOSS = {
     }, { cap: 0, sales: 0, rep: 0 });
     const row = s => {
       const r = roleOf(s);
-      return `<div class="row-item"><span style="font-size:24px" aria-hidden="true">${r.icon}</span><div class="grow"><b>${esc(s.name)} <span class="skill">${skillDots(starsOf(s))}</span></b><small class="d-block">${r.name} · 하루 ${won(s.wage * DATA.dayHours)}</small><small class="d-block muted">속도 ${s.speed || 60 + starsOf(s) * 8} · 품질 ${s.quality || 50 + starsOf(s) * 9} · 보너스 +${s.bonus != null ? s.bonus : (starsOf(s) - 1) * 2}%</small></div><button class="btn btn-line btn-sm" type="button" data-act="fire" data-id="${s.id}">해고</button></div>`;
+      const lv = entLv(s), need = staffXpNeed(lv), pct = Math.round((s.xp || 0) / need * 100);
+      return `<div class="row-item"><span style="font-size:24px" aria-hidden="true">${r.icon}</span><div class="grow"><b>${esc(s.name)} <span class="mgmt-badge" style="background:#8A5E33">Lv.${lv}</span> <span class="skill">${skillDots(starsOf(s))}</span></b><small class="d-block">${r.name} · 하루 ${won(s.wage * DATA.dayHours)}</small><small class="d-block muted">속도 ${s.speed || 60 + starsOf(s) * 8} · 품질 ${s.quality || 50 + starsOf(s) * 9} · 보너스 +${s.bonus != null ? s.bonus : (starsOf(s) - 1) * 2}%</small><div class="q-bar" style="margin:4px 0 0"><i style="width:${pct}%"></i></div></div><button class="btn btn-line btn-sm" type="button" data-act="fire" data-id="${s.id}">해고</button></div>`;
     };
     return `<div class="staff-sum">
         <div><span>${vs.n}호점 직원</span><b class="num">${list.length}/${staffMaxOf(vs.n)}명</b></div>
@@ -2972,8 +3334,15 @@ const BOSS = {
       </div>
       <p class="muted mb-2" style="font-size:12.5px;line-height:1.45">지금 <b>${vs.n}호점 ${esc(vs.name)}</b> 직원이에요. 맨 위 지점 전환에서 다른 지점을 고르면 그 지점 직원·관리진을 봐요.</p>
       <h3 class="fs-6 fw-bold mb-1 d-flex align-items-center gap-2">👔 관리직 ${managersOfStore(vs.n).length}명 <span class="muted" style="font-size:12.5px">점장·부점장·매니저 2 · 해고 불가</span></h3>
-      <p class="muted mb-2" style="font-size:12.5px;line-height:1.45">AUTO <b>${live && live.auto ? 'ON' : 'OFF'}</b> — 지점마다 부점장이 AUTO ON일 때만 지원자와 직원을 비교해 ★1~2를 정리하고 ★4~5 에이스를 채용해요. AUTO OFF면 절대 손대지 않아요.</p>
-      <div class="paper mb-3">${managersOfStore(vs.n).map(m => `<div class="mgmt-row"><span style="font-size:22px" aria-hidden="true">${roleOf(m).icon}</span><div class="grow"><b>${esc(m.name)} <span class="mgmt-badge">${roleOf(m).name}</span></b><small class="d-block muted">하루 ${won(m.pay * DATA.dayHours)} · 현장 순찰·지휘</small></div><span class="muted" style="font-size:12px">고정</span></div>`).join('')}</div>
+      <p class="muted mb-2" style="font-size:12.5px;line-height:1.45">점장은 재고·매장 컨디션을, 부점장은 면접·채용을, 매니저 2명은 현장 실무와 알바 교육을 맡아요. 네 명 모두 경험치를 쌓아 레벨이 오르고, 해고되지 않아요.</p>
+      <div class="paper mb-2 p-0">${managersOfStore(vs.n).map(m => {
+        const r = roleOf(m), lv = entLv(m), roleDesc = r.key === 'head' ? '재고·자동 발주·매장 컨디션 관리' : r.key === 'deputy' ? '면접·알바 채용/교체 관리' : '현장 실무 + 알바 교육';
+        return `<div class="mgmt-row"><span style="font-size:22px" aria-hidden="true">${r.icon}</span><div class="grow"><b>${esc(m.name)} <span class="mgmt-badge">${r.name} Lv.${lv}</span></b><small class="d-block muted">${roleDesc}</small><div class="q-bar" style="margin:4px 0 0"><i style="width:${Math.round((m.xp || 0) / staffXpNeed(lv) * 100)}%"></i></div></div><span class="muted" style="font-size:11.5px">고정</span></div>`;
+      }).join('')}</div>
+      <div class="paper p-3 mb-3 d-flex align-items-center gap-2">
+        <div class="grow"><b style="font-size:13.5px">🧑‍💼 부점장 자동 인사</b><small class="d-block muted" style="line-height:1.4">${state.hrAuto === false ? '꺼짐 — 사장이 직접 뽑고 잘라요' : '켜짐 — 사장이 손대지 않아도 부점장이 ★1~2를 정리하고 좋은 알바를 채용해요'}</small></div>
+        <button class="btn ${state.hrAuto === false ? 'btn-line' : 'btn-mustard'} btn-sm px-3" type="button" data-act="hrauto">${state.hrAuto === false ? '켜기' : '끄기'}</button>
+      </div>
       ${['burger', 'stock', 'serve'].map(k => {
         const t = TEAM_INFO[k], members = list.filter(s => roleOf(s).team === k), ts = tsum(k);
         const effect = k === 'burger' ? `그릴·조립으로 버거 생산 · 실수율 ${Math.round(miss * 100)}%`
@@ -3037,7 +3406,7 @@ const BOSS = {
         <p class="muted mt-2 mb-0" style="font-size:12.5px;line-height:1.5">DT점은 차량 동선으로 손님·매출이 조금 더 늘고, 홀점은 도보 유동과 회전율로 평판이 올라요. 직영점은 고정비가 크지만 수익을 온전히 가져가고, 가맹점은 본사가 운영비를 나눠 부담하는 대신 매출의 5%를 로열티로 내요.</p>
       </div>
       <h3 class="fs-6 fw-bold mb-2">우리 매장 <span class="muted" style="font-size:13px">(${n}/15)</span></h3>
-      <div class="paper mb-4">${state.stores.map((s, i) => { const t = storeToday(s); return `<div class="row-item"><span style="font-size:26px" aria-hidden="true">${storeTypeOf(s) === 'dt' ? '🚗' : '🏪'}</span><div class="grow"><b>${s.n}호점 ${esc(s.name)}${i ? '' : ' <span class="muted" style="font-size:13px">(본점)</span>'}${s.n === state.vizStore ? ' <span class="mgmt-badge">보는 중</span>' : ''}</b><small class="d-block">오늘 매출 <b class="num">${won(t.revenue)}</b> · 손님 ${t.served}명 · 직원 ${staffOfStore(s.n).length}명</small><small class="d-block">관리진 ${managersOfStore(s.n).length}명 · 하루 수용 ${storeCapacity(s)}명 · 운영비 ${won(storeDailyOf(s))}</small><small class="d-block">${storeBadges(s)} <span class="muted">${s.day}일차 오픈 · 누적 ${won(s.salesTotal || 0)}</span></small></div><button class="btn btn-line btn-sm px-2" type="button" data-act="viz" data-n="${s.n}">2D 보기</button></div>`; }).join('')}</div>
+      <div class="paper mb-4">${state.stores.map((s, i) => { const t = storeToday(s); return `<div class="row-item"><span style="font-size:26px" aria-hidden="true">${storeTypeOf(s) === 'dt' ? '🚗' : '🏪'}</span><div class="grow"><b>${s.n}호점 ${esc(s.name)}${i ? '' : ' <span class="muted" style="font-size:13px">(본점)</span>'}${s.n === state.vizStore ? ' <span class="mgmt-badge">보는 중</span>' : ''}</b><small class="d-block">오늘 매출 <b class="num">${won(t.revenue)}</b> · 손님 ${t.served}명 · 직원 ${staffOfStore(s.n).length}명</small><small class="d-block">관리진 ${managersOfStore(s.n).length}명 · 하루 수용 ${storeCapacity(s)}명 · 운영비 ${won(storeDailyOf(s))}</small><small class="d-block">${storeBadges(s)} <span class="muted">${s.day}일차 오픈 · 누적 ${won(s.salesTotal || 0)}</span></small></div><div class="d-flex flex-column gap-1"><button class="btn btn-line btn-sm px-2" type="button" data-act="viz" data-n="${s.n}">2D 보기</button><button class="btn btn-mustard btn-sm px-2" type="button" data-act="emergency" data-n="${s.n}">🚚 긴급 물자</button></div></div>`; }).join('')}</div>
       <h3 class="fs-6 fw-bold mb-2">다음 지점</h3>
       ${plan ? `<div class="paper p-3 mb-3">
         <div class="d-flex justify-content-between align-items-baseline mb-2">
@@ -3069,19 +3438,24 @@ function canMake(recipe) {
   const need = {}; recipe.forEach(x => need[x] = (need[x] || 0) + 1);
   return Object.keys(need).every(k => state.stock[k] >= need[k]);
 }
-/* ---------- 2D 매장 뷰 (2층 프랜차이즈 · 4개 팀) ---------- */
-const SHOP_W = 360, SHOP_H = 300;
-const FLOOR_Y = f => (f === 2 ? 112 : 236);
-const STAIR_X = 325;
+/* ---------- 2D 매장 뷰 · 층별 DS풍 탑다운 ---------- */
+const SHOP_W = 360, SHOP_H = 420;
+const FLOOR_Y = _f => 300;
+const STAIR_X = 330;
 const SHOP = {
-  door: { x: 24 },
-  warehouse: { x: 46, w: 60 },
-  kitchen: { x: 110, w: 88 },
-  counter: { x: 200, w: 70 },
+  viewFloor: 1,
+  door: { x: 26 },
+  warehouse: { x: 16, w: 78 },
+  kitchen: { x: 104, w: 150 },
+  counter: { x: 210, w: 100 },
+  kiosk: { x: 172 },
   tables: [
-    { f: 1, x: 288 }, { f: 2, x: 120 }, { f: 2, x: 196 }, { f: 2, x: 268 }
+    { f: 1, x: 34, y: 366 }, { f: 1, x: 84, y: 366 }, { f: 1, x: 134, y: 366 },
+    { f: 1, x: 184, y: 366 }, { f: 1, x: 234, y: 366 }, { f: 1, x: 284, y: 366 },
+    { f: 2, x: 38, y: 226 }, { f: 2, x: 108, y: 226 }, { f: 2, x: 178, y: 226 }, { f: 2, x: 248, y: 226 }, { f: 2, x: 316, y: 226 },
+    { f: 2, x: 38, y: 344 }, { f: 2, x: 108, y: 344 }, { f: 2, x: 178, y: 344 }, { f: 2, x: 248, y: 344 }, { f: 2, x: 316, y: 344 }
   ],
-  queueX: [206, 226, 246, 262]
+  queueX: [214, 232, 250, 268]
 };
 const TEAM_STYLE = {
   burger: { color: '#D93A2B', shirt: '#FFFDF7', apron: '#D93A2B', hat: 'chef' },
@@ -3096,15 +3470,34 @@ const CUSTOMER_FACES = ['🧑', '👩', '🧔', '👵', '🧒', '🧑‍💼', '
 
 function shopCtx(canvas) {
   const dpr = Math.min(3, window.devicePixelRatio || 1);
-  const cssW = canvas.clientWidth || 336;
-  const cssH = Math.round(cssW * SHOP_H / SHOP_W);
+  const box = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: 0, height: 0 };
+  let cssW = canvas.clientWidth || box.width || 336;
+  let cssH = canvas.clientHeight || box.height || Math.round(cssW * SHOP_H / SHOP_W);
+  if (canvas.dataset.h) {
+    cssH = Math.max(160, +canvas.dataset.h || 240);
+    cssW = Math.max(200, Math.round(cssW));
+  } else if (canvas.dataset.fit === 'height') {
+    /* 게임 스테이지: 남는 높이를 다 쓴다 */
+    cssH = Math.max(240, Math.round(box.height || cssH));
+    cssW = Math.max(200, Math.round(box.width || cssW));
+  } else {
+    cssH = Math.round(cssW * SHOP_H / SHOP_W);
+  }
   canvas.width = Math.round(cssW * dpr);
   canvas.height = Math.round(cssH * dpr);
+  canvas.style.width = cssW + 'px';
   canvas.style.height = cssH + 'px';
   const g = canvas.getContext('2d');
-  const k = dpr * cssW / SHOP_W;
-  g.setTransform(k, 0, 0, k, 0, 0);
+  /* 세계(360x420)를 잘리지 않게 contain으로 맞춘다. 하단 조작 패드 자리는 비워 둔다 */
+  const padReserve = canvas.dataset.pad ? Math.min(58, cssH * 0.17) : 0;
+  const availH = Math.max(120, cssH - padReserve);
+  const k = Math.min(cssW / SHOP_W, availH / SHOP_H);
+  const ox = (cssW - SHOP_W * k) / 2;
+  const oy = canvas.dataset.pad ? Math.max(0, (availH - SHOP_H * k) / 2) : (availH - SHOP_H * k) / 2;
+  g.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
   g.textBaseline = 'middle';
+  g.clearRect(-ox / k, -oy / k, cssW / k, cssH / k);
+  g.fillStyle = '#0D1116'; g.fillRect(-ox / k, -oy / k, cssW / k, cssH / k);
   return g;
 }
 function rr(g, x, y, w, h, r) {
@@ -3306,29 +3699,303 @@ function paintRoom(g, t, isDT) {
   g.fillText('2F', 340, 104);
 }
 
-function drawTable(g, x, floorY, t, dirty) {
+function drawTable(g, x, y, t, dirty, big) {
+  const s = big ? 1.25 : 1;
+  const w = 14 * s, h = 5 * s;
+  /* 그림자 */
+  g.fillStyle = 'rgba(0,0,0,.14)';
+  g.beginPath(); g.ellipse(x, y - 1, (w + 5) * 1.05, 4 * s, 0, 0, 7); g.fill();
   /* 의자 */
   g.fillStyle = '#8B5E3C';
-  rr(g, x - 15, floorY - 12, 8, 12, 2); g.fill();
-  rr(g, x + 7, floorY - 12, 8, 12, 2); g.fill();
-  /* 테이블 */
-  g.fillStyle = 'rgba(0,0,0,.12)';
-  g.beginPath(); g.ellipse(x, floorY - 1, 14, 3, 0, 0, 7); g.fill();
-  g.fillStyle = '#C99055'; rr(g, x - 14, floorY - 16, 28, 5, 2); g.fill();
-  g.fillStyle = '#A9744C'; g.fillRect(x - 2, floorY - 11, 4, 10);
-  g.strokeStyle = 'rgba(90,55,32,.6)'; g.lineWidth = .8;
-  g.beginPath(); g.moveTo(x - 11, floorY - 14); g.lineTo(x + 11, floorY - 14); g.stroke();
+  rr(g, x - w - 6 * s, y - 13 * s, 7 * s, 13 * s, 2 * s); g.fill();
+  rr(g, x + w - 1 * s, y - 13 * s, 7 * s, 13 * s, 2 * s); g.fill();
+  g.fillStyle = '#A9744C';
+  g.fillRect(x - w - 5 * s, y - 13 * s, 5 * s, 2 * s);
+  g.fillRect(x + w - 0 * s, y - 13 * s, 5 * s, 2 * s);
+  /* 테이블 상판(입체) */
+  g.fillStyle = '#A9744C'; g.fillRect(x - w, y - 12 * s, w * 2, 9 * s);
+  g.fillStyle = '#D9A461'; rr(g, x - w, y - 18 * s, w * 2, 7 * s, 2.4 * s); g.fill();
+  g.fillStyle = '#F0C88C'; g.fillRect(x - w + 1, y - 18 * s, w * 2 - 2, 2 * s);
+  g.strokeStyle = 'rgba(90,55,32,.55)'; g.lineWidth = .8; rr(g, x - w, y - 18 * s, w * 2, 7 * s, 2.4 * s); g.stroke();
   /* 트레이 */
-  g.fillStyle = '#F2EEE3'; g.beginPath(); g.ellipse(x, floorY - 17, 9, 2.4, 0, 0, 7); g.fill();
+  g.fillStyle = '#F7F3E8'; g.beginPath(); g.ellipse(x, y - 20 * s, 10 * s, 2.6 * s, 0, 0, 7); g.fill();
   if (dirty) {
-    g.fillStyle = 'rgba(120,90,60,.55)';
-    for (let i = 0; i < 5; i++) g.fillRect(x - 7 + i * 3.4, floorY - 18 - (i % 2), 1.6, 1.2);
+    g.fillStyle = 'rgba(120,90,60,.6)';
+    for (let i = 0; i < 5; i++) g.fillRect(x - 7 * s + i * 3.4 * s, y - 21 * s - (i % 2), 1.8 * s, 1.3 * s);
   } else {
-    g.fillStyle = '#E7A955'; g.beginPath(); g.arc(x - 3, floorY - 19, 2.2, 0, 7); g.fill();
-    g.fillStyle = '#6B3A22'; g.fillRect(x - 5.2, floorY - 19.5, 4.4, 1.6);
-    g.fillStyle = '#F5B82E'; g.fillRect(x + 1, floorY - 20, 3.4, 2.4);
-    g.fillStyle = '#D93A2B'; g.fillRect(x + 5.4, floorY - 20, 2.4, 3);
+    g.fillStyle = '#E7A955'; g.beginPath(); g.arc(x - 3 * s, y - 22 * s, 2.4 * s, 0, 7); g.fill();
+    g.fillStyle = '#6B3A22'; g.fillRect(x - 5.4 * s, y - 22.5 * s, 4.6 * s, 1.7 * s);
+    g.fillStyle = '#F5B82E'; g.fillRect(x + 1 * s, y - 23 * s, 3.6 * s, 2.6 * s);
+    g.fillStyle = '#D93A2B'; g.fillRect(x + 5.6 * s, y - 23 * s, 2.6 * s, 3.2 * s);
   }
+}
+
+/* ---------- 1층: 카운터 · 키오스크 · 주방 · 창고 · DT ---------- */
+function paintFloor1(g, t, isDT) {
+  /* 벽 */
+  g.fillStyle = '#F6EEDD'; g.fillRect(0, 0, SHOP_W, SHOP_H);
+  g.fillStyle = '#F1E3C9'; g.fillRect(0, 0, SHOP_W, 96);
+  g.strokeStyle = 'rgba(190,160,120,.35)'; g.lineWidth = 1;
+  for (let x = 0; x < SHOP_W; x += 20) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 96); g.stroke(); }
+  g.fillStyle = '#E2CFAC'; g.fillRect(0, 90, SHOP_W, 8);
+  /* 바닥 타일 */
+  const T = 30;
+  for (let y = 98; y < SHOP_H; y += T) {
+    for (let x = 0; x < SHOP_W; x += T) {
+      g.fillStyle = ((x / T + (y - 98) / T) % 2 < 1) ? '#F8F3E7' : '#EDE4D1';
+      g.fillRect(x, y, T, T);
+    }
+  }
+  g.strokeStyle = 'rgba(190,170,135,.35)';
+  for (let y = 98; y < SHOP_H; y += T) { g.beginPath(); g.moveTo(0, y); g.lineTo(SHOP_W, y); g.stroke(); }
+  for (let x = 0; x < SHOP_W; x += T) { g.beginPath(); g.moveTo(x, 98); g.lineTo(x, SHOP_H); g.stroke(); }
+  /* 출입문 앞 매트 */
+  g.fillStyle = '#B3261B'; rr(g, 8, 300, 40, 24, 4); g.fill();
+  g.fillStyle = '#FFF3D6'; g.font = 'bold 6px "Pretendard",sans-serif'; g.textAlign = 'center';
+  g.fillText('어서오세요', 28, 313);
+  /* 창문(밤 도시) */
+  const wx = 14, wy = 16, ww = 78, wh = 58;
+  g.save(); g.beginPath(); rr(g, wx, wy, ww, wh, 4); g.clip();
+  const night = g.createLinearGradient(0, wy, 0, wy + wh);
+  night.addColorStop(0, '#182641'); night.addColorStop(1, '#4A6E9C');
+  g.fillStyle = night; g.fillRect(wx, wy, ww, wh);
+  g.fillStyle = '#101C30';
+  for (let i = 0; i < 9; i++) { const bh = 9 + ((i * 7) % 18); g.fillRect(wx + 4 + i * 8, wy + wh - bh, 6, bh); }
+  g.fillStyle = 'rgba(245,184,46,.9)';
+  for (let i = 0; i < 16; i++) if ((i * 3) % 4) g.fillRect(wx + 5 + (i * 5) % 66, wy + wh - 8 - (i * 9) % 26, 1.5, 2);
+  g.fillStyle = 'rgba(255,255,255,.92)'; g.beginPath(); g.arc(wx + 62, wy + 13, 5, 0, 7); g.fill();
+  g.restore();
+  g.strokeStyle = '#2A2420'; g.lineWidth = 2.4; rr(g, wx, wy, ww, wh, 4); g.stroke();
+  g.beginPath(); g.moveTo(wx + ww / 2, wy); g.lineTo(wx + ww / 2, wy + wh); g.stroke();
+  /* 메뉴 보드 */
+  g.fillStyle = '#221C18'; rr(g, 108, 12, 148, 66, 5); g.fill();
+  g.strokeStyle = '#F5B82E'; g.lineWidth = 1.6; rr(g, 108, 12, 148, 66, 5); g.stroke();
+  g.font = 'bold 11px "Black Han Sans","Pretendard",sans-serif'; g.textAlign = 'center'; g.fillStyle = '#FFF2CC';
+  g.fillText('오늘도 버거집', 182, 26);
+  g.font = 'bold 6.5px "Pretendard",sans-serif'; g.fillStyle = '#FFD469';
+  g.fillText('🍔 BURGER   🍟 FRIES   🥤 DRINK', 182, 40);
+  g.fillStyle = '#E9E3D4'; g.fillRect(116, 48, 132, 1.4);
+  g.fillStyle = '#C9D3DE'; g.font = 'bold 6px "Pretendard",sans-serif';
+  g.fillText('세트 9,800원 · 라지 +800원 · 시즌 한정 준비', 182, 58);
+  g.fillStyle = '#8FE3B0'; g.fillText('24시간 영업 · 지금 OPEN', 182, 69);
+  /* 네온 */
+  g.save(); g.font = 'bold 15px "Black Han Sans","Pretendard",sans-serif'; g.textAlign = 'center';
+  g.shadowColor = '#FF5FA2'; g.shadowBlur = 9 + Math.sin(t * 2) * 3; g.fillStyle = '#FFD3E6';
+  g.fillText('BURGER', 300, 30);
+  g.shadowColor = '#6FE3FF'; g.shadowBlur = 7; g.font = 'bold 8px "Pretendard",sans-serif'; g.fillStyle = '#CFF6FF';
+  g.fillText('1F  COUNTER', 300, 46); g.restore();
+  /* 주방 후드 */
+  g.fillStyle = '#B7BDC4'; rr(g, 100, 104, 152, 14, 3); g.fill();
+  g.strokeStyle = '#2A2420'; g.lineWidth = 1.6; rr(g, 100, 104, 152, 14, 3); g.stroke();
+  g.fillStyle = '#E9EDF1'; g.fillRect(106, 108, 140, 3);
+  /* 선반 위 번 */
+  g.fillStyle = '#8A5E33'; g.fillRect(226, 126, 70, 4);
+  [0, 1, 2, 3].forEach(i => { g.fillStyle = '#E7A955'; g.beginPath(); g.arc(234 + i * 17, 121, 5.5, Math.PI, 0); g.fill(); });
+  /* 그릴 */
+  g.fillStyle = '#3A3F47'; rr(g, 108, 146, 68, 34, 4); g.fill();
+  g.fillStyle = '#22262C'; rr(g, 112, 150, 60, 20, 3); g.fill();
+  const flick = 0.55 + Math.sin(t * 14) * 0.2 + Math.sin(t * 7.3) * 0.15;
+  for (let i = 0; i < 8; i++) {
+    const fx0 = 116 + i * 7;
+    g.fillStyle = `rgba(255,${120 + i * 10},40,${0.3 + flick * 0.5})`;
+    g.beginPath(); g.moveTo(fx0, 168); g.lineTo(fx0 + 2.6, 168 - 5 - flick * 5); g.lineTo(fx0 + 5.2, 168); g.fill();
+  }
+  /* 패티 */
+  [0, 1, 2].forEach(i => { g.fillStyle = '#6B3A22'; g.beginPath(); g.ellipse(124 + i * 18, 158, 6, 3.4, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(255,190,120,.35)'; g.fillRect(120 + i * 18, 155, 8, 1.2); });
+  g.fillStyle = '#2A2420'; g.font = 'bold 6px "Pretendard",sans-serif'; g.textAlign = 'center'; g.fillText('GRILL', 142, 176);
+  /* 튀김기 */
+  g.fillStyle = '#9AA3AD'; rr(g, 184, 146, 40, 34, 3); g.fill();
+  g.fillStyle = '#5B6470'; rr(g, 188, 150, 32, 18, 2); g.fill();
+  g.fillStyle = '#F5C542'; g.beginPath(); g.ellipse(204, 160, 13, 6, 0, 0, 7); g.fill();
+  g.strokeStyle = '#C99400'; g.lineWidth = 1;
+  for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(195 + i * 4, 164); g.lineTo(197 + i * 4, 154); g.stroke(); }
+  g.fillStyle = '#2A2420'; g.font = 'bold 6px "Pretendard",sans-serif'; g.fillText('FRIES', 204, 176);
+  /* 조리대 */
+  g.fillStyle = '#D9D2C4'; rr(g, 230, 146, 68, 34, 3); g.fill();
+  g.fillStyle = '#F3EDE0'; rr(g, 230, 142, 68, 6, 2); g.fill();
+  g.strokeStyle = '#2A2420'; g.lineWidth = 1.4; rr(g, 230, 142, 68, 38, 3); g.stroke();
+  g.fillStyle = '#E7A955'; g.beginPath(); g.arc(258, 138, 6, Math.PI, 0); g.fill();
+  g.fillStyle = '#6DB04A'; g.fillRect(252, 136, 12, 2);
+  /* 스톡 선반 */
+  const Wx = 12, Wy = 150, Ww = 80;
+  g.fillStyle = '#6B4A33'; rr(g, Wx, Wy, Ww, 102, 4); g.fill();
+  g.strokeStyle = '#3A2A1C'; g.lineWidth = 1.4;
+  [174, 200, 226].forEach(y => {
+    g.beginPath(); g.moveTo(Wx + 2, y); g.lineTo(Wx + Ww - 2, y); g.stroke();
+    for (let c = 0; c < 3; c++) {
+      const bx = Wx + 6 + c * 23, by = y - 15;
+      g.fillStyle = c % 2 ? '#D9A66B' : '#C88F55'; g.fillRect(bx, by, 19, 13);
+      g.strokeStyle = '#8A5E33'; g.lineWidth = 1; g.strokeRect(bx, by, 19, 13);
+      g.beginPath(); g.moveTo(bx + 9, by); g.lineTo(bx + 9, by + 13); g.stroke();
+      g.strokeStyle = '#3A2A1C'; g.lineWidth = 1.4;
+    }
+  });
+  g.fillStyle = '#FFF2CC'; g.font = 'bold 6px "Pretendard",sans-serif'; g.textAlign = 'center'; g.fillText('📦 창고', Wx + Ww / 2, Wy - 6);
+  /* 창고 정리대 */
+  g.fillStyle = '#8A5E33'; rr(g, 16, 278, 76, 20, 3); g.fill();
+  g.fillStyle = '#C99055'; g.fillRect(16, 274, 76, 6);
+  /* 카운터 */
+  const C = SHOP.counter;
+  g.fillStyle = 'rgba(0,0,0,.12)'; rr(g, C.x + 3, 218, C.w, 46, 5); g.fill();
+  g.fillStyle = '#B9825A'; rr(g, C.x, 214, C.w, 44, 4); g.fill();
+  g.fillStyle = '#E7C89A'; rr(g, C.x, 208, C.w, 9, 3); g.fill();
+  g.strokeStyle = '#2A2420'; g.lineWidth = 2; rr(g, C.x, 208, C.w, 50, 4); g.stroke();
+  g.strokeStyle = 'rgba(90,55,32,.45)'; g.lineWidth = 1;
+  for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(C.x + i * C.w / 4, 218); g.lineTo(C.x + i * C.w / 4, 256); g.stroke(); }
+  /* POS */
+  g.fillStyle = '#2A2420'; rr(g, C.x + C.w - 26, 192, 15, 13, 2); g.fill();
+  g.fillStyle = '#8FE3B0'; g.fillRect(C.x + C.w - 23, 195, 9, 6);
+  /* 카운터 위 트레이 */
+  g.fillStyle = '#F2EEE3'; g.beginPath(); g.ellipse(C.x + 26, 207, 14, 3.4, 0, 0, 7); g.fill();
+  g.fillStyle = '#E7A955'; g.beginPath(); g.arc(C.x + 22, 201, 4, Math.PI, 0); g.fill();
+  g.fillStyle = '#D93A2B'; g.fillRect(C.x + 32, 201, 5, 4);
+  /* 메뉴 보드(카운터) */
+  g.fillStyle = '#2A2420'; rr(g, C.x + 4, 178, 44, 22, 2); g.fill();
+  g.fillStyle = '#FFF2CC'; g.font = 'bold 5px "Pretendard",sans-serif'; g.textAlign = 'left';
+  g.fillText('🍔 BURGER', C.x + 8, 186); g.fillText('🍟 FRIES', C.x + 8, 193);
+  /* 키오스크 */
+  const K = SHOP.kiosk.x;
+  g.fillStyle = 'rgba(0,0,0,.14)'; g.beginPath(); g.ellipse(K, 297, 20, 4, 0, 0, 7); g.fill();
+  g.fillStyle = '#3A3F4A'; rr(g, K - 18, 232, 36, 64, 4); g.fill();
+  g.fillStyle = '#4A5060'; rr(g, K - 15, 246, 30, 34, 2); g.fill();
+  g.fillStyle = '#2F6FD0'; g.fillRect(K - 13, 248, 26, 26);
+  g.fillStyle = '#BEE3FF'; g.font = 'bold 5px "Pretendard",sans-serif'; g.textAlign = 'center';
+  g.fillText('🍔 주문', K, 256); g.fillText('KIOSK', K, 264); g.fillText('터치', K, 271);
+  g.fillStyle = '#E9E3D4'; g.fillRect(K - 10, 280, 20, 3);
+  g.fillStyle = '#2A2420'; g.font = 'bold 6px "Pretendard",sans-serif'; g.fillText('키오스크', K, 228);
+  /* 출입문 */
+  g.fillStyle = '#CFE3D8'; rr(g, 10, 250, 34, 82, 4); g.fill();
+  g.strokeStyle = '#2A2420'; g.lineWidth = 2.4; rr(g, 10, 250, 34, 82, 4); g.stroke();
+  g.fillStyle = '#A9C9B7'; g.fillRect(14, 256, 11, 70); g.fillRect(28, 256, 11, 70);
+  g.fillStyle = '#F5B82E'; g.beginPath(); g.arc(31, 292, 2, 0, 7); g.fill();
+  g.fillStyle = '#2A2420'; g.font = 'bold 6.5px "Pretendard",sans-serif'; g.textAlign = 'center';
+  g.fillText('OPEN', 27, 244);
+  /* 계단 */
+  g.save();
+  g.fillStyle = '#C6A484'; g.beginPath(); g.moveTo(316, 320); g.lineTo(354, 320); g.lineTo(354, 116); g.lineTo(326, 116); g.closePath(); g.fill();
+  g.strokeStyle = '#8C5F3E'; g.lineWidth = 1;
+  for (let i = 0; i < 12; i++) { const y = 316 - i * 16; g.beginPath(); g.moveTo(320 + i * 0.9, y); g.lineTo(354, y); g.stroke(); }
+  g.strokeStyle = '#2A2420'; g.lineWidth = 2; g.beginPath(); g.moveTo(316, 320); g.lineTo(354, 320); g.lineTo(354, 116); g.stroke();
+  g.strokeStyle = '#F5B82E'; g.lineWidth = 2; g.beginPath(); g.moveTo(314, 312); g.lineTo(340, 112); g.stroke();
+  g.fillStyle = 'rgba(42,36,32,.7)'; g.font = 'bold 8px "Pretendard",sans-serif'; g.textAlign = 'center'; g.fillText('2F ↑', 342, 126);
+  g.restore();
+  /* 트레이 반납구 */
+  g.fillStyle = '#8A8F98'; rr(g, 292, 324, 34, 26, 3); g.fill();
+  g.fillStyle = '#B8BEC7'; rr(g, 292, 324, 34, 6, 3); g.fill();
+  g.strokeStyle = '#2A2420'; g.lineWidth = 1.6; rr(g, 292, 324, 34, 26, 3); g.stroke();
+  g.fillStyle = '#2A2420'; g.font = 'bold 9px "Pretendard",sans-serif'; g.textAlign = 'center'; g.fillText('🗑', 309, 340);
+  g.font = 'bold 5.5px "Pretendard",sans-serif'; g.fillText('트레이', 309, 306);
+  /* 1층 테이블 */
+  SHOP.tables.filter(tb => tb.f === 1).forEach(tb => drawTable(g, tb.x, tb.y, t, tb.dirty, true));
+  /* 화분 */
+  g.fillStyle = '#8A5E33'; g.fillRect(348, 352, 8, 12);
+  g.fillStyle = '#4F8E33'; g.beginPath(); g.arc(352, 344, 11, 0, 7); g.fill();
+  g.fillStyle = '#6DB04A'; g.beginPath(); g.arc(348, 341, 7, 0, 7); g.fill();
+  /* DT 차선 */
+  if (isDT) {
+    g.fillStyle = '#4A4F58'; g.fillRect(0, 396, SHOP_W, 24);
+    g.fillStyle = '#E9E3D4'; for (let x = 8; x < SHOP_W; x += 30) g.fillRect(x, 406, 16, 2);
+    g.fillStyle = '#F5B82E'; rr(g, 286, 400, 62, 13, 3); g.fill();
+    g.strokeStyle = '#2A2420'; g.lineWidth = 1.4; rr(g, 286, 400, 62, 13, 3); g.stroke();
+    g.fillStyle = '#2A2420'; g.font = 'bold 6px "Pretendard",sans-serif'; g.textAlign = 'center'; g.fillText('DRIVE-THRU 창구', 317, 407);
+  }
+  /* 벽 시계 */
+  const hh = 9, mm = 41;
+  g.fillStyle = '#FFFDF7'; g.beginPath(); g.arc(212, 34, 13, 0, 7); g.fill();
+  g.strokeStyle = '#2A2420'; g.lineWidth = 2; g.stroke();
+  g.strokeStyle = '#2A2420'; g.lineWidth = 1.4;
+  g.beginPath(); g.moveTo(212, 34); g.lineTo(212 + Math.cos((hh + mm / 60) * Math.PI / 6 - Math.PI / 2) * 6, 34 + Math.sin((hh + mm / 60) * Math.PI / 6 - Math.PI / 2) * 6); g.stroke();
+  g.beginPath(); g.moveTo(212, 34); g.lineTo(212 + Math.cos(mm * Math.PI / 30 - Math.PI / 2) * 9, 34 + Math.sin(mm * Math.PI / 30 - Math.PI / 2) * 9); g.stroke();
+}
+
+/* ---------- 2층: 넓은 홀 · 테이블 10개 · 퇴식구 · 화장실 ---------- */
+function paintFloor2(g, t) {
+  /* 벽 */
+  g.fillStyle = '#F7EFE0'; g.fillRect(0, 0, SHOP_W, SHOP_H);
+  g.fillStyle = '#EFE0C6'; g.fillRect(0, 0, SHOP_W, 96);
+  g.strokeStyle = 'rgba(198,170,132,.4)'; g.lineWidth = 1;
+  for (let x = 0; x < SHOP_W; x += 24) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 96); g.stroke(); }
+  g.fillStyle = '#E4D0AC'; g.fillRect(0, 90, SHOP_W, 8);
+  /* 우드 플랭크 바닥 */
+  g.fillStyle = '#E9D3AE'; g.fillRect(0, 98, SHOP_W, SHOP_H - 98);
+  for (let y = 98; y < SHOP_H; y += 24) {
+    g.fillStyle = ((y / 24) | 0) % 2 ? '#E7CFA7' : '#EFD9B6';
+    g.fillRect(0, y, SHOP_W, 24);
+    g.strokeStyle = 'rgba(150,110,70,.28)'; g.lineWidth = .8;
+    g.beginPath(); g.moveTo(0, y); g.lineTo(SHOP_W, y); g.stroke();
+    for (let x = ((y / 24) | 0) % 2 ? 24 : 0; x < SHOP_W; x += 48) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 24); g.stroke(); }
+  }
+  /* 러그 */
+  g.fillStyle = 'rgba(63,125,69,.18)'; rr(g, 60, 286, 220, 92, 10); g.fill();
+  g.strokeStyle = 'rgba(63,125,69,.35)'; g.lineWidth = 2; rr(g, 60, 286, 220, 92, 10); g.stroke();
+  /* 펜던트 조명 */
+  [[60, 82], [150, 80], [240, 82], [318, 80]].forEach(([lx, ly]) => {
+    g.strokeStyle = '#3A3230'; g.lineWidth = 1.2;
+    g.beginPath(); g.moveTo(lx, 8); g.lineTo(lx, ly - 8); g.stroke();
+    g.fillStyle = '#D93A2B'; rr(g, lx - 8, ly - 8, 16, 6, 2); g.fill();
+    const gl = g.createRadialGradient(lx, ly, 1, lx, ly, 30);
+    gl.addColorStop(0, 'rgba(255,222,150,.42)'); gl.addColorStop(1, 'rgba(255,222,150,0)');
+    g.fillStyle = gl; g.beginPath(); g.moveTo(lx - 8, ly); g.lineTo(lx + 8, ly); g.lineTo(lx + 22, ly + 40); g.lineTo(lx - 22, ly + 40); g.fill();
+  });
+  /* 큰 네온 */
+  g.save(); g.font = 'bold 17px "Black Han Sans","Pretendard",sans-serif'; g.textAlign = 'center';
+  g.shadowColor = '#FF5FA2'; g.shadowBlur = 12 + Math.sin(t * 2) * 4; g.fillStyle = '#FFD3E6';
+  g.fillText('BURGER  DINING', 180, 30);
+  g.shadowColor = '#6FE3FF'; g.shadowBlur = 8; g.font = 'bold 8px "Pretendard",sans-serif'; g.fillStyle = '#CFF6FF';
+  g.fillText('2F  HALL', 180, 46); g.restore();
+  g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1; g.strokeRect(84, 16, 192, 36);
+  /* 창문 */
+  [[12, 58], [298, 58]].forEach(([wx, ww]) => {
+    g.save(); g.beginPath(); rr(g, wx, 60, ww, 30, 4); g.clip();
+    const night = g.createLinearGradient(0, 60, 0, 90);
+    night.addColorStop(0, '#182641'); night.addColorStop(1, '#48688F');
+    g.fillStyle = night; g.fillRect(wx, 60, ww, 30);
+    g.fillStyle = 'rgba(245,184,46,.9)'; for (let i = 0; i < 10; i++) g.fillRect(wx + 3 + i * 6, 74 + (i * 5) % 12, 1.6, 2);
+    g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(wx + ww - 10, 70, 4, 0, 7); g.fill();
+    g.restore();
+    g.strokeStyle = '#2A2420'; g.lineWidth = 2; rr(g, wx, 60, ww, 30, 4); g.stroke();
+  });
+  /* 화장실 */
+  g.fillStyle = '#DCE7F5'; rr(g, 12, 108, 68, 56, 4); g.fill();
+  g.strokeStyle = '#2A2420'; g.lineWidth = 2; rr(g, 12, 108, 68, 56, 4); g.stroke();
+  g.fillStyle = '#A9C4E8'; g.fillRect(16, 150, 60, 10);
+  g.fillStyle = '#2A2420'; g.font = 'bold 13px "Pretendard",sans-serif'; g.textAlign = 'center'; g.fillText('🚻', 46, 128);
+  g.font = 'bold 6px "Pretendard",sans-serif'; g.fillText('화장실', 46, 146);
+  /* 소파 라운지 */
+  g.fillStyle = '#8B5E3C'; rr(g, 96, 128, 86, 26, 7); g.fill();
+  g.fillStyle = '#A9744C'; rr(g, 100, 118, 78, 18, 8); g.fill();
+  g.fillStyle = '#C99055'; rr(g, 90, 126, 16, 28, 6); g.fill(); rr(g, 172, 126, 16, 28, 6); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.2)'; g.lineWidth = 1; rr(g, 96, 118, 86, 36, 7); g.stroke();
+  g.fillStyle = '#3F7D45'; rr(g, 128, 146, 26, 6, 3); g.fill();
+  /* 아이스크림 냉동고 */
+  g.fillStyle = '#EAF4FF'; rr(g, 200, 112, 72, 40, 4); g.fill();
+  g.strokeStyle = '#2A2420'; g.lineWidth = 2; rr(g, 200, 112, 72, 40, 4); g.stroke();
+  g.fillStyle = '#BEE3FF'; g.fillRect(206, 118, 60, 20);
+  g.font = 'bold 10px "Pretendard",sans-serif'; g.textAlign = 'center'; g.fillStyle = '#2A2420'; g.fillText('🍦🥤', 236, 128);
+  g.font = 'bold 5.5px "Pretendard",sans-serif'; g.fillText('셀프 디저트', 236, 146);
+  /* 계단 */
+  g.save();
+  g.fillStyle = '#C6A484'; g.beginPath(); g.moveTo(316, 320); g.lineTo(354, 320); g.lineTo(354, 116); g.lineTo(326, 116); g.closePath(); g.fill();
+  g.strokeStyle = '#8C5F3E'; g.lineWidth = 1;
+  for (let i = 0; i < 12; i++) { const y = 316 - i * 16; g.beginPath(); g.moveTo(320 + i * 0.9, y); g.lineTo(354, y); g.stroke(); }
+  g.strokeStyle = '#2A2420'; g.lineWidth = 2; g.beginPath(); g.moveTo(316, 320); g.lineTo(354, 320); g.lineTo(354, 116); g.stroke();
+  g.strokeStyle = '#F5B82E'; g.lineWidth = 2; g.beginPath(); g.moveTo(314, 312); g.lineTo(340, 112); g.stroke();
+  g.fillStyle = 'rgba(42,36,32,.7)'; g.font = 'bold 8px "Pretendard",sans-serif'; g.textAlign = 'center'; g.fillText('1F ↓', 342, 126);
+  g.restore();
+  /* 테이블 10개 */
+  SHOP.tables.filter(tb => tb.f === 2).forEach(tb => drawTable(g, tb.x, tb.y, t, tb.dirty, true));
+  /* 퇴식구 */
+  g.fillStyle = '#8A8F98'; rr(g, 8, 360, 46, 30, 4); g.fill();
+  g.fillStyle = '#B8BEC7'; rr(g, 8, 360, 46, 7, 4); g.fill();
+  g.strokeStyle = '#2A2420'; g.lineWidth = 1.6; rr(g, 8, 360, 46, 30, 4); g.stroke();
+  g.fillStyle = '#2A2420'; g.font = 'bold 11px "Pretendard",sans-serif'; g.textAlign = 'center'; g.fillText('🧺', 31, 378);
+  g.font = 'bold 6px "Pretendard",sans-serif'; g.fillText('퇴식구', 31, 398);
+  /* 화분 */
+  g.fillStyle = '#8A5E33'; g.fillRect(6, 258, 9, 13);
+  g.fillStyle = '#4F8E33'; g.beginPath(); g.arc(10, 249, 12, 0, 7); g.fill();
+  g.fillStyle = '#6DB04A'; g.beginPath(); g.arc(15, 245, 7, 0, 7); g.fill();
+  g.fillStyle = '#8A5E33'; g.fillRect(348, 386, 9, 13);
+  g.fillStyle = '#4F8E33'; g.beginPath(); g.arc(352, 377, 12, 0, 7); g.fill();
 }
 
 /* ---------- 캐릭터 ---------- */
@@ -3442,6 +4109,26 @@ function makeShopScene(canvas, res, opts) {
   const isDT = storeTypeOf(shop) === 'dt';
   const g = shopCtx(canvas);
   const liveMode = !!(opts && opts.live);
+  const UIsel = (opts && opts.ui) || {};
+  const UI = {
+    pad: typeof UIsel.pad === 'string' ? document.querySelector(UIsel.pad) : UIsel.pad,
+    zone: typeof UIsel.zone === 'string' ? document.querySelector(UIsel.zone) : UIsel.zone,
+    a: typeof UIsel.a === 'string' ? document.querySelector(UIsel.a) : UIsel.a,
+    floor: typeof UIsel.floor === 'string' ? document.querySelector(UIsel.floor) : UIsel.floor
+  };
+  if (opts && opts.viewFloor) SHOP.viewFloor = opts.viewFloor;
+
+  function paintFloorButtons() {
+    if (!UI.floor) return;
+    UI.floor.querySelectorAll('button[data-floor]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.floor === SHOP.viewFloor)));
+  }
+  function setFloor(f) {
+    SHOP.viewFloor = f === 2 ? 2 : 1;
+    if (me) { me.floor = SHOP.viewFloor; me.y = FLOOR_Y(me.floor); me.target = null; me.wantFloor = 0; me.x = Math.min(me.x, SHOP_W - 40); }
+    paintFloorButtons();
+    Sound.ui();
+  }
+  if (UI.floor) UI.floor.querySelectorAll('button[data-floor]').forEach(b => b.addEventListener('click', () => setFloor(+b.dataset.floor)));
 
   let raf = 0, stopped = false, paused = false, last = 0, time = 0;
   const cooks = [], stocks = [], servers = [], cleaners = [], customers = [], fx = [];
@@ -3452,7 +4139,8 @@ function makeShopScene(canvas, res, opts) {
     const base = {
       icon: r.icon, role: r.key, team: r.team, x: 120, y: FLOOR_Y(1), floor: 1, walk: false, phase: Math.random() * 6,
       skin: SKINS[i % SKINS.length], hair: HAIRS[i % HAIRS.length], shirt: st.shirt, apron: st.apron,
-      hat: st.hat, cap: st.cap, seed: i * 1.7, state: 'idle', timer: Math.random() * 2, cook: 0, carry: null, smoke: 0
+      hat: st.hat, cap: st.cap, seed: i * 1.7, state: 'idle', timer: Math.random() * 2, cook: 0, carry: null, smoke: 0,
+      lv: s.lv || 1, spdMul: 1 + 0.05 * ((s.lv || 1) - 1)
     };
     if (r.team === 'burger') { base.x = 118 + (cooks.length % 4) * 20; cooks.push(base); }
     else if (r.team === 'stock') { base.x = 66 + (stocks.length % 3) * 14; stocks.push(base); }
@@ -3467,7 +4155,8 @@ function makeShopScene(canvas, res, opts) {
       icon: r.icon, role: r.key, team: 'serve', mgmt: r.name, x: 146 + i * 30, y: FLOOR_Y(1), floor: 1,
       walk: false, phase: Math.random() * 6, skin: SKINS[(i + 2) % SKINS.length], hair: HAIRS[(i + 1) % HAIRS.length],
       shirt: '#2F3A4F', apron: null, hat: 'hair', cap: null, pants: '#2A3140', seed: 3 + i * 1.3,
-      state: 'idle', timer: Math.random() * 3, cook: 0, carry: 'clipboard', smoke: 0
+      state: 'idle', timer: Math.random() * 3, cook: 0, carry: 'clipboard', smoke: 0,
+      lv: m.lv || 1, spdMul: 1 + 0.05 * ((m.lv || 1) - 1)
     });
   });
   let spawnAt = 1.2, spawned = 0, served = 0, counterStock = 0, pending = 0, restock = 0;
@@ -3500,20 +4189,22 @@ function makeShopScene(canvas, res, opts) {
   const queueSlot = i => ({ x: SHOP.queueX[Math.min(i, SHOP.queueX.length - 1)], y: FLOOR_Y(1) });
 
   function moveTo(p, tx, ty, speed, dt) {
+    const sp = speed * (p.spdMul || 1);
     const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy);
     if (d < 1.2) { p.x = tx; p.y = ty; p.walk = false; return true; }
-    p.x += dx / d * speed * dt; p.y += dy / d * speed * dt;
+    p.x += dx / d * sp * dt; p.y += dy / d * sp * dt;
     p.walk = true; p.phase += dt * 11;
     return false;
   }
   /* 층 이동: 계단 앞 → 계단 오르내리기 → 목표 */
-  function goTo(p, floor, x, speed, dt) {
+  function goTo(p, floor, x, speed, dt, ty) {
+    const Y = ty != null ? ty : FLOOR_Y(floor);
     if (p.floor !== floor) {
       if (!moveTo(p, STAIR_X, p.y, speed, dt)) return false;
-      if (!moveTo(p, STAIR_X, FLOOR_Y(floor), speed * 0.75, dt)) return false;
+      if (!moveTo(p, STAIR_X, Y, speed * 0.75, dt)) return false;
       p.floor = floor;
     }
-    return moveTo(p, x, FLOOR_Y(floor), speed, dt);
+    return moveTo(p, x, Y, speed, dt);
   }
   /* ---- 본사 물류 기사: 창고 하차 구역에 박스를 내려놓고 간다 ---- */
   let driver = null, driveT = 2.5, dockBox = 0;
@@ -3546,7 +4237,7 @@ function makeShopScene(canvas, res, opts) {
   function stepCar(dt) {
     if (!isDT) return;
     carT -= dt;
-    if (!car && carT <= 0) { car = { x: 394, y: 278, state: 'in', timer: 0 }; }
+    if (!car && carT <= 0) { car = { x: 376, y: 404, state: 'in', timer: 0 }; }
     if (!car) return;
     if (car.state === 'in') {
       car.x -= 62 * dt;
@@ -3562,15 +4253,15 @@ function makeShopScene(canvas, res, opts) {
       if (counterStock > 0 && car.timer > 1.0) {
         counterStock--;
         const amt = Math.round(avgTicket * 1.15 / 100) * 100;
-        fx.push({ kind: 'money', x: car.x + 6, y: 262, txt: '+' + won(amt), t: 0 });
-        fx.push({ kind: 'spark', x: 330, y: 248, t: 0 });
+        fx.push({ kind: 'money', x: car.x + 6, y: car.y - 18, txt: '+' + won(amt), t: 0 });
+        fx.push({ kind: 'spark', x: 330, y: car.y - 30, t: 0 });
         Sound.cash();
         if (opts && opts.onCar) opts.onCar(amt);
         car.state = 'out';
       }
     } else if (car.state === 'out') {
       car.x += 96 * dt;
-      if (car.x > 404) { car = null; carT = rand(4, 7); }
+      if (car.x > 392) { car = null; carT = rand(4, 7); }
     }
   }
   function drawCar(g2, c) {
@@ -3705,7 +4396,7 @@ function makeShopScene(canvas, res, opts) {
     if (free) {
       free.taken = true; free.no = kiosk.no;
       c.seat = free;
-      c.state = 'toseat'; c.targetFloor = free.f; c.targetX = free.x - 9;
+      c.state = 'toseat'; c.targetFloor = free.f; c.targetX = free.x - 9; c.targetY = free.y - 2;
     } else {
       c.stand = true;
       c.state = 'seatwait'; c.timer = 0;
@@ -3766,12 +4457,18 @@ function makeShopScene(canvas, res, opts) {
     const z = zoneAt(me);
     const dirtN = tables.filter(tb => tb.dirty).length;
     const key = z ? `${z.id}:${dirtN}` : '';
+    const aBtn = UI.a || null;
+    if (aBtn) {
+      aBtn.disabled = !z;
+      const sub = aBtn.querySelector('small');
+      if (sub) sub.textContent = z ? z.label : '작업대 앞으로';
+    }
     if (key === lastZoneKey) return;
     lastZoneKey = key;
     if (!z) { zoneBar.hidden = true; zoneBar.innerHTML = ''; return; }
     const label = (z.id === 'table' || z.id === 'hall') ? (dirtN ? '테이블 닦기' : '테이블 정리') : z.label;
     zoneBar.hidden = false;
-    zoneBar.innerHTML = `<button class="zone-btn" type="button">${z.icon} ${label}</button><span class="zone-tip">바로 작업</span>`;
+    zoneBar.innerHTML = `<button class="zone-btn" type="button">${z.icon} ${label}</button><span class="zone-tip">A 버튼</span>`;
     zoneBar.querySelector('button').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); zoneAction(z.id); });
   }
 
@@ -3785,12 +4482,19 @@ function makeShopScene(canvas, res, opts) {
       <button class="pl-auto" type="button" aria-pressed="true">AUTO ON</button>
       <div class="stick" role="group" aria-label="가상 조이스틱"><span class="stick-ring"></span><span class="stick-knob"></span></div>
       <span class="pl-hint"></span>`;
-    canvas.insertAdjacentElement('afterend', meBar);
+    if (UI.pad) UI.pad.appendChild(meBar); else canvas.insertAdjacentElement('afterend', meBar);
     zoneBar = document.createElement('div');
     zoneBar.className = 'zone-bar';
     zoneBar.hidden = true;
-    meBar.insertAdjacentElement('afterend', zoneBar);
+    if (UI.zone) UI.zone.appendChild(zoneBar); else meBar.insertAdjacentElement('afterend', zoneBar);
     meAutoBtn = meBar.querySelector('.pl-auto');
+    const aBtn = UI.a || null;
+    if (aBtn) aBtn.addEventListener('click', () => {
+      if (!me) return;
+      const z = zoneAt(me);
+      if (z) zoneAction(z.id);
+      else { fx.push({ kind: 'bubble', x: me.x, y: me.y - 30, txt: '작업대 앞으로 가야 해요', t: 0, color: '#F2EFE6' }); Sound.fail(); }
+    });
     const sync = () => {
       if (!meAutoBtn) return;
       meAutoBtn.textContent = me.auto ? 'AUTO ON' : 'AUTO OFF';
@@ -3906,6 +4610,23 @@ function makeShopScene(canvas, res, opts) {
     const z = zoneAt(me);
     return z ? z.label : (me.floor === 2 ? '2층 홀 관리 중 👀' : '이동 중');
   }
+  /* AUTO가 알아서 찾는 일감: 급한 순서대로 (더러운 테이블 → 박스 → 주문·조리 → 순찰) */
+  function autoSpot() {
+    const dirty = tables.filter(tb => tb.dirty).sort((a, b) => (b.f === (me ? me.floor : 1)) - (a.f === (me ? me.floor : 1)));
+    if (dirty.length) { const tb = dirty[0]; return { floor: tb.f, x: tb.x - 8, y: tb.y - 2, txt: '테이블 닦는 중 🧽' }; }
+    if (dockBox > 0) return { floor: 1, x: 58, txt: '박스 정리 중 📦' };
+    if (pending > 0 || counterStock === 0) return { floor: 1, x: 132, txt: '주방 돕는 중 🍔' };
+    if (customers.some(c => c.state === 'kiosk' || c.state === 'toqueue')) return { floor: 1, x: 232, txt: '카운터 응대 중 🧾' };
+    return pick(PATROL);
+  }
+  function zoneNeedsWork(z) {
+    if (!z) return false;
+    if (z.id === 'table' || z.id === 'hall') return tables.some(tb => tb.dirty);
+    if (z.id === 'warehouse') return dockBox > 0;
+    if (z.id === 'counter') return pending > 0;
+    if (z.id === 'grill' || z.id === 'fryer') return counterStock < 1 || pending > 0;
+    return false;
+  }
   function stepMe(dt) {
     if (!me) return;
     const sp = 62 * (me.speed || 1), k = me.keys || {}, joy = me.joy;
@@ -3922,28 +4643,47 @@ function makeShopScene(canvas, res, opts) {
     if (vy > 0.55 && me.floor === 2) me.wantFloor = 1;
     if (me.wantFloor && me.wantFloor !== me.floor) {
       if (Math.abs(me.x - STAIR_X) > 4) { me.x += Math.sign(STAIR_X - me.x) * sp * dt; me.walk = true; me.phase += dt * 11; }
-      else { me.floor = me.wantFloor; me.y = FLOOR_Y(me.floor); me.x = Math.max(16, Math.min(SHOP_W - 40, me.x - 14)); me.wantFloor = 0; fx.push({ kind: 'bubble', x: me.x, y: me.y - 30, txt: me.floor === 2 ? '2층 도착!' : '1층 도착!', t: 0, color: '#DCE7FF' }); Sound.pop(); }
+      else {
+        me.floor = me.wantFloor; me.y = FLOOR_Y(me.floor); me.x = Math.max(16, Math.min(SHOP_W - 40, me.x - 14)); me.wantFloor = 0;
+        SHOP.viewFloor = me.floor; paintFloorButtons();
+        fx.push({ kind: 'bubble', x: me.x, y: me.y - 30, txt: me.floor === 2 ? '2층 도착!' : '1층 도착!', t: 0, color: '#DCE7FF' }); Sound.pop();
+      }
     } else if (me.target) {
-      if (goTo(me, me.target.floor, me.target.x, sp, dt)) {
+      if (goTo(me, me.target.floor, me.target.x, sp, dt, me.target.y)) {
         const txt = me.nextTxt || meZone();
         fx.push({ kind: 'bubble', x: me.x, y: me.y - 30, txt, t: 0, color: '#FFF2CC' });
         if (Math.random() < 0.5) Sound.pop();
         me.target = null; me.nextTxt = '';
-        me.waitT = me.auto ? rand(1.4, 2.6) / (me.speed || 1) : 1.2;
+        me.waitT = me.auto ? rand(1.0, 2.0) / (me.speed || 1) : 1.2;
+        me.workT = me.auto ? 0.45 : 1.2;
         me.walk = false;
+        if (me.floor !== SHOP.viewFloor) { SHOP.viewFloor = me.floor; paintFloorButtons(); }
       }
     } else if (me.auto) {
       me.waitT -= dt;
       me.walk = false;
       if (me.waitT <= 0) {
-        const spot = pick(PATROL);
-        me.target = { floor: spot.floor, x: spot.x }; me.nextTxt = spot.txt;
+        const spot = autoSpot();
+        me.target = { floor: spot.floor, x: spot.x, y: spot.y };
+        me.nextTxt = spot.txt;
       }
     } else { me.walk = false; }
+    /* AUTO는 도착한 작업대에서 실제로 일을 한다 (레벨이 높을수록 빠르게) */
+    if (me.auto) {
+      const z = zoneAt(me);
+      if (z && zoneNeedsWork(z)) {
+        me.workT = (me.workT == null ? 0.5 : me.workT) - dt;
+        if (me.workT <= 0) {
+          zoneAction(z.id);
+          me.workT = Math.max(0.9, 2.4 / (me.speed || 1));
+          me.waitT = Math.max(me.waitT, 0.8);
+        }
+      } else if (z) me.workT = 0.5;
+    }
   }
   if (PLAYER) {
     me = {
-      icon: '🙋', role: 'me', team: 'owner', x: 200, y: FLOOR_Y(1), floor: 1, walk: false, phase: 0,
+      icon: '🙋', role: 'me', team: 'owner', x: 200, y: FLOOR_Y(1), floor: SHOP.viewFloor || 1, walk: false, phase: 0,
       skin: '#F1C9A5', hair: '#2B2320',
       shirt: PLAYER.mode === 'guest' ? '#8E5BD9' : (PLAYER.mode === 'work' ? '#2F6FD0' : '#B3261B'),
       apron: PLAYER.mode === 'guest' ? null : '#FFF6E0', hat: null, cap: null, pants: '#2F3A46',
@@ -4071,7 +4811,7 @@ function makeShopScene(canvas, res, opts) {
       } else if (p.state === 'deliver') {
         const c = p.target;
         if (!c || c.state !== 'seatwait') { p.state = 'idle'; p.timer = 0.4; p.carry = null; return; }
-        if (goTo(p, c.targetFloor, c.x + 9, 66, dt)) {
+        if (goTo(p, c.targetFloor, c.x + 9, 66, dt, c.y)) {
           counterStock--; doneNo++; served++;
           if (c.stand) { c.state = 'leave'; c.targetX = SHOP.door.x; }
           else { c.state = 'eat'; c.timer = 0; }
@@ -4105,7 +4845,7 @@ function makeShopScene(canvas, res, opts) {
       } else if (p.state === 'toclean') {
         const tb = p.target;
         if (!tb || !tb.dirty) { p.carry = null; p.state = 'back'; return; }
-        if (goTo(p, tb.f, tb.x - 8, 44, dt)) { p.state = 'scrub'; p.timer = 0; }
+        if (goTo(p, tb.f, tb.x - 8, 44, dt, tb.y - 2)) { p.state = 'scrub'; p.timer = 0; }
       } else if (p.state === 'scrub') {
         p.timer += dt;
         if (Math.random() < dt * 6) fx.push({ kind: 'spark', x: p.x + rand(-8, 8), y: FLOOR_Y(p.target.f) - 12, t: 0 });
@@ -4130,7 +4870,7 @@ function makeShopScene(canvas, res, opts) {
         else if (p.timer < -3) { p.state = 'wander'; p.target = 250 + Math.random() * 60; p.timer = 0; }
       } else if (p.state === 'toclean') {
         const tb = p.target;
-        if (goTo(p, tb.f, tb.x - 8, 40, dt)) { p.state = 'clean'; p.timer = 0; }
+        if (goTo(p, tb.f, tb.x - 8, 40, dt, tb.y - 2)) { p.state = 'clean'; p.timer = 0; }
       } else if (p.state === 'clean') {
         p.timer += dt;
         if (Math.random() < dt * 8) fx.push({ kind: 'spark', x: p.x + rand(-8, 8), y: FLOOR_Y(p.target.f) - 12, t: 0 });
@@ -4163,7 +4903,7 @@ function makeShopScene(canvas, res, opts) {
           if (r === 'full') { c.state = 'toqueue'; c.timer = 0; c.retry = 0.8; }
           else if (r === 'stock') {
             c.state = 'leave'; c.targetFloor = 1; c.targetX = SHOP.door.x;
-            fx.push({ kind: 'bubble', x: c.x, y: c.y - 26, txt: '재료가 떨어졌어요 😢', t: 0, color: '#FDE9E6' });
+            fx.push({ kind: 'bubble', x: c.x, y: c.y - 26, txt: '품절이네… 😢', t: 0, color: '#FDE9E6' });
             if (opts && opts.onLost) opts.onLost('stock');
           }
         }
@@ -4186,7 +4926,7 @@ function makeShopScene(canvas, res, opts) {
           if (opts && opts.onLost) opts.onLost('cap');
         }
       } else if (c.state === 'toseat') {
-        if (goTo(c, c.targetFloor, c.targetX, 58, dt)) { c.state = 'seatwait'; c.timer = 0; }
+        if (goTo(c, c.targetFloor, c.targetX, 58, dt, c.targetY)) { c.state = 'seatwait'; c.timer = 0; }
       } else if (c.state === 'seatwait') {
         c.timer += dt;
         if (c.timer > 16) { c.state = 'leave'; c.targetFloor = 1; c.targetX = SHOP.door.x; if (c.seat) { c.seat.taken = false; c.seat.dirty = true; c.seat = null; } c.tent = 0; if (opts && opts.onLost) opts.onLost('wait'); }
@@ -4223,36 +4963,37 @@ function makeShopScene(canvas, res, opts) {
 
   function draw(t) {
     g.clearRect(0, 0, SHOP_W, SHOP_H);
-    paintRoom(g, t, isDT);
-    if (car) drawCar(g, car);
-    /* 테이블 위 음식/더러움 상태 반영 */
-    if (dockBox > 0) {
+    if (SHOP.viewFloor === 2) paintFloor2(g, t); else paintFloor1(g, t, isDT);
+    if (car && SHOP.viewFloor === 1) drawCar(g, car);
+    if (dockBox > 0 && SHOP.viewFloor === 1) {
       for (let i = 0; i < dockBox; i++) {
-        g.fillStyle = '#C88F55'; g.fillRect(52 + i * 11, FLOOR_Y(1) - 9, 9, 8);
-        g.strokeStyle = '#8A5E33'; g.lineWidth = .8; g.strokeRect(52 + i * 11, FLOOR_Y(1) - 9, 9, 8);
+        g.fillStyle = '#C88F55'; g.fillRect(24 + i * 12, 266, 10, 9);
+        g.strokeStyle = '#8A5E33'; g.lineWidth = .8; g.strokeRect(24 + i * 12, 266, 10, 9);
       }
     }
-    const all = [...customers, ...cooks, ...stocks, ...servers, ...cleaners, ...mgrs, ...(driver ? [driver] : []), ...(inspector ? [inspector] : []), ...(me ? [me] : [])].sort((a, b) => (a.y - b.y) || (a.x - b.x));
+    const all = [...customers, ...cooks, ...stocks, ...servers, ...cleaners, ...mgrs, ...(driver ? [driver] : []), ...(inspector ? [inspector] : []), ...(me ? [me] : [])]
+      .filter(p => p.floor === SHOP.viewFloor)
+      .sort((a, b) => (a.y - b.y) || (a.x - b.x));
     all.forEach(p => {
       if (p === me) {
         g.save();
-        g.strokeStyle = me.auto ? 'rgba(63,125,69,.85)' : 'rgba(217,58,43,.85)';
-        g.lineWidth = 1.4;
-        g.beginPath(); g.ellipse(me.x, me.y + 1, 11, 3.6, 0, 0, 7); g.stroke();
+        g.strokeStyle = me.auto ? 'rgba(63,185,105,.95)' : 'rgba(235,90,70,.95)';
+        g.lineWidth = 1.6;
+        g.beginPath(); g.ellipse(me.x, me.y + 1, 12, 4, 0, 0, 7); g.stroke();
         g.restore();
       }
       drawPerson(g, p, t);
       if (p === me) {
         const label = me.badge;
-        g.font = 'bold 5.5px "Pretendard",sans-serif';
-        const w = g.measureText(label).width + 8;
+        g.font = 'bold 6px "Pretendard",sans-serif';
+        const w = g.measureText(label).width + 9;
         g.fillStyle = me.auto ? '#2E7D32' : '#B3261B';
-        rr(g, me.x - w / 2, me.y - 34, w, 9, 3); g.fill();
+        rr(g, me.x - w / 2, me.y - 35, w, 10, 3); g.fill();
         g.fillStyle = '#FFFDF7'; g.textAlign = 'center';
-        g.fillText(label, me.x, me.y - 27.6);
+        g.fillText(label, me.x, me.y - 28);
         g.fillStyle = me.auto ? '#8FE3B0' : '#FFCF6B';
-        g.font = 'bold 4.5px "Pretendard",sans-serif';
-        g.fillText(me.auto ? 'AUTO' : 'MANUAL', me.x, me.y - 36.5);
+        g.font = 'bold 5px "Pretendard",sans-serif';
+        g.fillText(me.auto ? 'AUTO' : 'MANUAL', me.x, me.y - 38);
       }
       if (p.helper) {
         g.save();
@@ -4265,25 +5006,25 @@ function makeShopScene(canvas, res, opts) {
         g.restore();
       }
       if (p.mgmt) {
-        g.font = 'bold 5px "Pretendard",sans-serif';
-        const mw = g.measureText(p.mgmt).width + 7;
-        g.fillStyle = '#2F3A4F'; rr(g, p.x - mw / 2, p.y - 29, mw, 8, 3); g.fill();
+        g.font = 'bold 5.5px "Pretendard",sans-serif';
+        const mw = g.measureText(p.mgmt).width + 8;
+        g.fillStyle = '#2F3A4F'; rr(g, p.x - mw / 2, p.y - 30, mw, 9, 3); g.fill();
         g.fillStyle = '#FFF2CC'; g.textAlign = 'center';
-        g.fillText(p.mgmt, p.x, p.y - 24.6);
+        g.fillText(p.mgmt, p.x, p.y - 25);
+        g.fillStyle = '#F5B82E'; g.font = 'bold 4.5px "Pretendard",sans-serif';
+        g.fillText('Lv.' + (p.lv || 1), p.x + mw / 2 + 5, p.y - 25);
       }
       if (p.tent) {
-        /* 테이블 위 번호판 */
         const by = p.y - 14;
         g.fillStyle = '#FFFDF7'; g.strokeStyle = '#2A2420'; g.lineWidth = .8;
-        g.beginPath(); g.moveTo(p.x + 7, by); g.lineTo(p.x + 17, by); g.lineTo(p.x + 12, by - 9); g.closePath();
+        g.beginPath(); g.moveTo(p.x + 7, by); g.lineTo(p.x + 18, by); g.lineTo(p.x + 12.5, by - 10); g.closePath();
         g.fill(); g.stroke();
-        g.fillStyle = '#D93A2B'; g.font = 'bold 4.5px "Pretendard",sans-serif'; g.textAlign = 'center';
-        g.fillText(String(p.tent).slice(-2), p.x + 12, by - 4);
+        g.fillStyle = '#D93A2B'; g.font = 'bold 5px "Pretendard",sans-serif'; g.textAlign = 'center';
+        g.fillText(String(p.tent).slice(-2), p.x + 12.5, by - 4);
       }
-      if (p.state === 'seatwait') paintBubble(g, p.x, p.y - 28, '🍔 기다려요', '#FFF2CC');
-      if (p.state === 'eat') paintBubble(g, p.x, p.y - 28, '냠냠', '#EAF4E6');
+      if (p.state === 'seatwait') paintBubble(g, p.x, p.y - 30, '🍔 기다려요', '#FFF2CC');
+      if (p.state === 'eat') paintBubble(g, p.x, p.y - 30, '냠냠', '#EAF4E6');
       if (p.state === 'cook' && p.cook > 0.15) {
-        /* 연기 파티클 */
         for (let i = 0; i < 3; i++) {
           const ph = (t * 0.9 + i * 0.33) % 1;
           g.globalAlpha = (1 - ph) * 0.4;
@@ -4297,12 +5038,10 @@ function makeShopScene(canvas, res, opts) {
     fx.forEach(f => {
       const a = Math.max(0, 1 - f.t / 1.5);
       if (f.kind === 'money') {
-        g.globalAlpha = a; g.fillStyle = '#2E7D32'; g.font = 'bold 8px "Pretendard",sans-serif'; g.textAlign = 'center';
+        g.globalAlpha = a; g.fillStyle = '#2E7D32'; g.font = 'bold 9px "Pretendard",sans-serif'; g.textAlign = 'center';
         g.fillText(f.txt, f.x, f.y - f.t * 16);
         g.globalAlpha = 1;
-      } else if (f.kind === 'txt') {
-        g.globalAlpha = a; paintBubble(g, f.x, f.y - f.t * 12, f.txt, f.color); g.globalAlpha = 1;
-      } else if (f.kind === 'bubble') {
+      } else if (f.kind === 'txt' || f.kind === 'bubble') {
         g.globalAlpha = a; paintBubble(g, f.x, f.y - f.t * 10, f.txt, f.color); g.globalAlpha = 1;
       } else if (f.kind === 'spark') {
         sparkle(g, f.x, f.y - f.t * 8, 3 + f.t * 2, a);
@@ -4319,66 +5058,57 @@ function makeShopScene(canvas, res, opts) {
     });
     /* 심야에는 매장 불을 낮춘다 */
     const hn = hourAt(time);
-    if (hn >= 0 && hn < 6) {
-      g.fillStyle = 'rgba(20,28,48,0.28)'; g.fillRect(4, 4, SHOP_W - 8, 244);
-    }
-    if (binLoad > 0) {
+    if (hn >= 0 && hn < 6) { g.fillStyle = 'rgba(20,28,48,0.26)'; g.fillRect(0, 0, SHOP_W, SHOP_H); }
+    if (binLoad > 0 && SHOP.viewFloor === 1) {
       g.fillStyle = '#D93A2B'; g.font = 'bold 6px "Pretendard",sans-serif'; g.textAlign = 'center';
-      g.fillText('🧺' + binLoad, 340, FLOOR_Y(1) - 26);
+      g.fillText('🧺' + binLoad, 309, 318);
     }
-    /* 하단 HUD */
-    if (kiosk.active > 0) kiosk.active -= 0.016;
-    /* 실시간 주문 전광판 */
-    g.fillStyle = '#161A21'; rr(g, 198, 148, 76, 22, 3); g.fill();
-    g.strokeStyle = '#0C0F14'; g.lineWidth = 1; g.stroke();
-    g.fillStyle = orderNo % 2 ? '#F5B82E' : '#FFCF6B';
-    g.font = 'bold 6.5px "Pretendard",monospace'; g.textAlign = 'left';
-    g.fillText('조리 #' + orderNo, 202, 155);
-    g.fillStyle = '#8FE3B0';
-    g.fillText('완료 #' + doneNo, 202, 164);
-    g.fillStyle = '#5E6672'; g.font = 'bold 4.5px "Pretendard",sans-serif';
-    g.fillText('ORDER', 252, 155); g.fillText('READY', 252, 164);
-    /* 키오스크 화면 빛 + 주문 팝업 */
-    const busy = customers.some(c => c.state === 'kiosk');
-    g.save();
-    if (busy) {
-      g.shadowColor = '#6FD0FF'; g.shadowBlur = 10;
-      g.fillStyle = '#9FE0FF'; g.fillRect(171, 198, 18, 11);
-      g.shadowBlur = 0;
-      g.fillStyle = '#123A56'; g.font = 'bold 4px "Pretendard",sans-serif'; g.textAlign = 'center';
-      g.fillText('주문 중', 180, 203); g.fillText('# ' + (kiosk.no + 1), 180, 207);
-    }
-    g.restore();
-    if (kiosk.popup) {
-      kiosk.popup.t += 0.016;
-      const pp = kiosk.popup;
-      if (pp.t > 2.6) kiosk.popup = null;
-      else {
-        const a = Math.min(1, pp.t * 6) * Math.min(1, (2.6 - pp.t) * 3);
-        g.globalAlpha = Math.max(0, a);
-        const bx = 196, by = 158 + Math.min(0, (pp.t - 0.2) * -6);
-        g.fillStyle = '#FFFDF7'; g.strokeStyle = '#2A2420'; g.lineWidth = 1.2;
-        rr(g, bx, by, 76, 34, 5); g.fill(); g.stroke();
-        g.fillStyle = '#2A2420'; g.font = 'bold 8px "Pretendard",sans-serif'; g.textAlign = 'left';
-        g.fillText('주문번호 #' + pp.no, bx + 5, by + 9);
-        g.font = 'bold 7.5px "Pretendard",sans-serif';
-        g.fillText(pp.menu, bx + 5, by + 19);
-        g.fillStyle = '#B3261B'; g.font = 'bold 9px "Pretendard",sans-serif';
-        g.fillText(won(pp.price), bx + 5, by + 28);
-        g.fillStyle = '#3F7D45'; g.font = 'bold 6px "Pretendard",sans-serif';
-        g.fillText('결제 완료 ✓', bx + 46, by + 28);
-        g.globalAlpha = 1;
+    /* 실시간 주문 전광판 (카운터 위) */
+    if (SHOP.viewFloor === 1) {
+      g.fillStyle = '#161A21'; rr(g, 214, 168, 90, 24, 4); g.fill();
+      g.strokeStyle = '#0C0F14'; g.lineWidth = 1; g.stroke();
+      g.fillStyle = orderNo % 2 ? '#F5B82E' : '#FFCF6B';
+      g.font = 'bold 7px "Pretendard",monospace'; g.textAlign = 'left';
+      g.fillText('조리 #' + orderNo, 219, 176);
+      g.fillStyle = '#8FE3B0';
+      g.fillText('완료 #' + doneNo, 219, 186);
+      g.fillStyle = '#5E6672'; g.font = 'bold 5px "Pretendard",sans-serif';
+      g.fillText('ORDER', 276, 176); g.fillText('READY', 276, 186);
+      const K = SHOP.kiosk.x, busy = customers.some(c => c.state === 'kiosk' && c.floor === 1);
+      if (busy) {
+        g.save(); g.shadowColor = '#6FD0FF'; g.shadowBlur = 12;
+        g.fillStyle = '#9FE0FF'; g.fillRect(K - 13, 248, 26, 26); g.restore();
+        g.fillStyle = '#123A56'; g.font = 'bold 5px "Pretendard",sans-serif'; g.textAlign = 'center';
+        g.fillText('주문 중', K, 258); g.fillText('# ' + (kiosk.no + 1), K, 266);
+      }
+      if (kiosk.popup) {
+        kiosk.popup.t += 0.016;
+        const pp = kiosk.popup;
+        if (pp.t > 2.6) kiosk.popup = null;
+        else {
+          const a = Math.min(1, pp.t * 6) * Math.min(1, (2.6 - pp.t) * 3);
+          g.globalAlpha = Math.max(0, a);
+          const bx = 190, by = 170;
+          g.fillStyle = '#FFFDF7'; g.strokeStyle = '#2A2420'; g.lineWidth = 1.4;
+          rr(g, bx, by, 92, 42, 6); g.fill(); g.stroke();
+          g.fillStyle = '#2A2420'; g.font = 'bold 9px "Pretendard",sans-serif'; g.textAlign = 'left';
+          g.fillText('주문번호 #' + pp.no, bx + 6, by + 11);
+          g.font = 'bold 8px "Pretendard",sans-serif';
+          g.fillText(String(pp.menu).slice(0, 12), bx + 6, by + 23);
+          g.fillStyle = '#B3261B'; g.font = 'bold 10px "Pretendard",sans-serif';
+          g.fillText(won(pp.price), bx + 6, by + 35);
+          g.fillStyle = '#3F7D45'; g.font = 'bold 6.5px "Pretendard",sans-serif';
+          g.fillText('결제 완료 ✓', bx + 54, by + 35);
+          g.globalAlpha = 1;
+        }
       }
     }
-    /* 시계 · 시간대 · 요일 */
+    /* 시계 · 시간대 */
     const hh = hourAt(time), ph = phaseOfHour(hh);
     const hhTxt = String(Math.floor(hh)).padStart(2, '0') + ':' + String(Math.floor((hh % 1) * 60)).padStart(2, '0');
-    g.fillStyle = 'rgba(42,36,32,.82)'; rr(g, 10, 12, 108, 13, 4); g.fill();
-    g.fillStyle = '#FFF2CC'; g.font = 'bold 6.5px "Pretendard",sans-serif'; g.textAlign = 'left';
-    g.fillText(`${hhTxt} ${rushT > 0 ? '돌발 러시!' : ph.name} · ${dowName()}요일`, 15, 19);
-    g.fillStyle = 'rgba(42,36,32,.6)';
-    g.font = 'bold 6.5px "Pretendard",sans-serif'; g.textAlign = 'right';
-    g.fillText(idle ? `${shop.name} · 직원 ${staffOfStore(storeN).length}명` : `${shop.name} · 손님 ${served}명 · 버거 ${served + counterStock}개`, SHOP_W - 10, SHOP_H - 11);
+    g.fillStyle = 'rgba(20,26,32,.8)'; rr(g, 8, 8, 116, 15, 5); g.fill();
+    g.fillStyle = '#FFF2CC'; g.font = 'bold 7px "Pretendard",sans-serif'; g.textAlign = 'left';
+    g.fillText(`${hhTxt} ${rushT > 0 ? '돌발 러시!' : ph.name} · ${dowName()}요일`, 13, 16);
   }
   function loop(now) {
     if (stopped) return;
@@ -4394,8 +5124,10 @@ function makeShopScene(canvas, res, opts) {
     raf = requestAnimationFrame(loop);
   }
   raf = requestAnimationFrame(loop);
+  paintFloorButtons();
   return {
     canvas,
+    setFloor,
     stop() { stopped = true; cancelAnimationFrame(raf); if (me && me.cleanup) me.cleanup(); },
     pause() { paused = true; },
     resume() { if (paused) { paused = false; last = performance.now(); } },
@@ -4461,24 +5193,52 @@ function initLive() {
 function ensureLiveWrap() {
   if (liveWrap) return liveWrap;
   liveWrap = document.createElement('div');
-  liveWrap.className = 'live-wrap';
+  liveWrap.className = 'game-shell';
   liveWrap.innerHTML = `
-    <div class="store-switch" id="storeSwitch" role="tablist" aria-label="지점 전환"></div>
-    <div class="live-strip">
-      <div class="live-now"><b id="lDay">${state.day}일차</b><span class="num" id="lClock">${clockText(DAY_START_HOUR)}</span><span class="live-dot" aria-hidden="true"></span><em id="lStore">1호점</em></div>
-      <div class="live-nums">
+    <div class="game-hud">
+      <div class="hud-row">
+        <button class="hud-store" type="button" data-act="panel" data-k="stores" id="hudStore">🏪 1호점</button>
+        <span class="hud-pill" id="lDay">${state.day}일차</span>
+        <span class="hud-pill" id="lClock">${clockText(DAY_START_HOUR)}</span>
+        <span class="hud-pill cash num" id="bossCash">${won(state.cash)}</span>
+      </div>
+      <div class="hud-stats">
+        <div><span>오늘 매출</span><b class="num" id="lSales">0원</b></div>
         <div><span>오늘 손님</span><b class="num" id="lGuest">0명</b></div>
         <div><span>판매 버거</span><b class="num" id="lBurger">0개</b></div>
-        <div><span>오늘 매출</span><b class="num" id="lSales">0원</b></div>
-        <div><span>오늘 순이익</span><b class="num" id="lProfit">+0원</b></div>
+        <div><span>오늘 순이익</span><b class="num pos" id="lProfit">+0원</b></div>
       </div>
     </div>
-    <div class="store-mgmt" id="storeMgmt"></div>
-    <div class="store-info" id="storeInfo"></div>
-    <canvas id="liveShop" class="shop-canvas" width="360" height="300" role="img" aria-label="지점 매장에서 손님이 키오스크로 주문하고 직원이 서빙해요"></canvas>
-    <div class="live-log" id="liveLog" aria-live="polite"></div>`;
+    <div class="game-stage" id="bossStage">
+      <canvas id="liveShop" data-fit="height" data-pad="1" role="img" aria-label="지점 매장에서 손님이 주문하고 직원이 서빙해요"></canvas>
+      <div class="floor-switch" id="bossFloor" role="group" aria-label="층 선택">
+        <button type="button" data-floor="1" aria-pressed="true">1F</button><button type="button" data-floor="2" aria-pressed="false">2F</button>
+      </div>
+      <button class="guide-pin" type="button" id="bossGuide" hidden></button>
+      <div class="ticker" id="liveTicker" aria-live="polite"></div>
+      <div class="game-pad" id="bossPad">
+        <div class="pad-main" id="bossPadMain"></div>
+        <button class="a-btn" type="button" id="bossA">A<small>작업</small></button>
+      </div>
+    </div>
+    <div class="game-dock" id="bossDock">
+      <button class="dock-btn" type="button" data-act="panel" data-k="stores"><span>🏪</span>지점·개점</button>
+      <button class="dock-btn" type="button" data-act="panel" data-k="hq"><span>🎁</span>지원</button>
+      <button class="dock-btn" type="button" data-act="panel" data-k="stock"><span>📦</span>재고</button>
+      <button class="dock-btn" type="button" data-act="panel" data-k="staff"><span>👥</span>직원</button>
+      <button class="dock-btn" type="button" data-act="panel" data-k="more"><span>⋯</span>더보기</button>
+    </div>
+    <div class="game-sheet" id="bossSheet" hidden>
+      <div class="gs-card"><div class="gs-head"><b id="bossSheetTitle"></b><button class="gs-close" type="button" aria-label="닫기">✕</button></div><div class="gs-body" id="bossSheetBody"></div></div>
+    </div>`;
   const q = s2 => liveWrap.querySelector(s2);
-  live.head = { day: q('#lDay'), clock: q('#lClock'), guest: q('#lGuest'), burger: q('#lBurger'), sales: q('#lSales'), profit: q('#lProfit'), log: q('#liveLog') };
+  live.head = { day: q('#lDay'), clock: q('#lClock'), guest: q('#lGuest'), burger: q('#lBurger'), sales: q('#lSales'), profit: q('#lProfit'), log: q('#liveTicker') };
+  /* 패널 시트 열고 닫기 */
+  liveWrap.addEventListener('click', e => {
+    if (e.target.closest('.gs-close') || e.target.id === 'bossSheet') closeBossSheet();
+    const g = e.target.closest('#bossGuide');
+    if (g && g.dataset.k) openBossSheet(g.dataset.k);
+  });
   return liveWrap;
 }
 /* 지점 전환 셀렉터와 그 지점의 관리진·직원·매출 현황 */
@@ -4489,18 +5249,16 @@ function paintStoreSwitch() {
     sw.innerHTML = state.stores.map(st => `<button class="store-chip" type="button" role="tab" aria-selected="${st.n === state.vizStore}" data-act="viz" data-n="${st.n}"><span class="dot" style="background:${storeTypeOf(st) === 'dt' ? '#6FC9FF' : '#9BE08C'}"></span>${st.n}호점 ${esc(st.name)}<small>${storeTypeOf(st) === 'dt' ? 'DT' : '홀'}·${storeOwnOf(st) === 'franchise' ? '가맹' : '직영'}</small></button>`).join('');
   }
   const st = viewedStore();
-  const info = liveWrap.querySelector('#storeInfo');
-  if (info) {
-    const t = storeToday(st);
-    info.innerHTML = `<div><span>오늘 매출</span><b class="num">${won(t.revenue)}</b></div><div><span>오늘 손님</span><b class="num">${t.served}명</b></div><div><span>하루 수용</span><b class="num">${storeCapacity(st)}명</b></div>`;
-  }
+  const btn = liveWrap.querySelector('#hudStore');
+  if (btn) btn.innerHTML = `🏪 ${st.n}호점 ${esc(st.name)}<small>${storeTypeOf(st) === 'dt' ? 'DT' : '홀'}·${storeOwnOf(st) === 'franchise' ? '가맹' : '직영'}</small>`;
   const mg = liveWrap.querySelector('#storeMgmt');
   if (mg) {
-    mg.innerHTML = managersOfStore(st.n).map(m => `<span>${roleOf(m).icon} ${roleOf(m).name} ${esc(m.name)}</span>`).join('')
+    mg.innerHTML = managersOfStore(st.n).map(m => `<span>${roleOf(m).icon} ${roleOf(m).name} ${esc(m.name)} <b style="font-size:9.5px;opacity:.8">Lv.${m.lv || 1}</b></span>`).join('')
       + `<span>🙋 직원 ${staffOfStore(st.n).length}명</span>`;
   }
   const nm = liveWrap.querySelector('#lStore');
   if (nm) nm.textContent = `${st.n}호점 ${st.name}`;
+  paintBossChrome();
 }
 function setVizStore(n) {
   if (!state.stores.some(st => st.n === n)) return;
@@ -4520,9 +5278,8 @@ function noteLive(text) {
 function paintLiveLog() {
   const el = live && live.head && live.head.log;
   if (!el) return;
-  el.innerHTML = live.log.length
-    ? live.log.map(l => `<div>${esc(l.text)}${l.n > 1 ? ` <b>×${l.n}</b>` : ''}</div>`).join('')
-    : '<div class="muted">손님이 들어오기를 기다리는 중이에요…</div>';
+  const top = live.log[0];
+  el.textContent = top ? `${esc(top.text)}${top.n > 1 ? ` ×${top.n}` : ''}` : '손님이 들어오기를 기다리는 중이에요…';
 }
 function paintLive() {
   if (!live || !live.head) return;
@@ -4565,15 +5322,20 @@ function liveOrder(storeN) {
   const names = [];
   let total = 0, n = 0;
   for (let g = 0; g < want; g++) {
-    const m = pickMenuByWeight();
-    if (!canMake(m.recipe)) break;
+    let m = pickMenuByWeight();
+    if (!canMake(m.recipe)) {
+      const avail = allMenus().filter(x => canMake(x.recipe));
+      /* 먹고 싶은 메뉴가 품절 — 다른 메뉴로 60% 대체 주문, 40%는 그냥 돌아간다 */
+      if (avail.length && Math.random() < 0.6) m = pick(avail);
+      else break;
+    }
     m.recipe.forEach(id => { state.stock[id] = Math.max(0, (state.stock[id] || 0) - 1); });
     total += state.prices[m.id] || m.price;
     live.sold[m.id] = (live.sold[m.id] || 0) + 1;
     if (names.indexOf(m.name) < 0) names.push(m.name);
     n++;
   }
-  if (!n) { liveLost('stock'); return { leave: true, name: '재료 소진', price: 0 }; }
+  if (!n) { liveLost('stock'); return { leave: true, name: '품절이네…', price: 0 }; }
   const sideP = clamp(0.45 + bon.sales, 0, 0.95);
   [['fries', sideP], ['cola', sideP]].forEach(([id, p]) => {
     if (Math.random() < p && (state.stock[id] || 0) > 0) { state.stock[id]--; total += state.prices[id] || (ING[id] && ING[id].price) || 2000; }
@@ -4582,14 +5344,16 @@ function liveOrder(storeN) {
   const ss = [...seasonSides(), ...seasonDrinks()];
   if (ss.length && Math.random() < 0.22) { const sm = pick(ss); total += state.prices[sm.id] || sm.price; }
   if (staffOfStore(sn).some(s2 => roleOf(s2).key === 'delivery') && Math.random() < 0.12) { live.delivery++; total += 1500; }
-  total = Math.round(total);
-  if (Math.random() < mistakeRate()) { live.mistakes++; state.rep = clamp(state.rep - 0.12, 0, 100); }
+  total = Math.round(total * (1 + storeLevelBonus(sn)));
+  if (Math.random() < mistakeRate() * Math.max(0.4, 1 - (bossLvOf() - 1) * 0.03)) { live.mistakes++; state.rep = clamp(state.rep - 0.12, 0, 100); }
   else { live.perfect++; state.rep = clamp(state.rep + 0.03, 0, 100); }
   state.cash += total;
   live.revenue += total; live.orders++; live.served++; live.burgers += n;
   const bs = byStoreOf(sn);
   bs.revenue += total; bs.served++; bs.burgers += n;
   addStoreSale(sn, total, n);
+  addXp('boss', 2 + n);
+  addStaffXp(sn, 1 + n * 0.5);
   bump('boss_revenue', total); bump('boss_burgers', n);
   saveSoon(); paintLive();
   return { name: names[0] + (n > 1 ? ` 외 ${n - 1}개` : ''), price: total };
@@ -4653,6 +5417,7 @@ function closeDay() {
   state.log.unshift({ day: finishedDay, served: servedDay, lost: lostDay, profit, revenue, costs, wage, rent, storeCost, royalty, interest, rescue, stores: storeLines });
   state.log = state.log.slice(0, 30);
   state.day++;
+  addXp('boss', 22);
   state.candidates = makeCandidates();
   state.loanDraws = 0;
   const seasonMsg = updateSeasonRotation(finishedDay);
@@ -4673,7 +5438,7 @@ function resetLiveDay() {
   if (!live) return;
   Object.assign(live, {
     target: liveTarget(), served: 0, orders: 0, burgers: 0, revenue: 0, lostCap: 0, lostStock: 0,
-    mistakes: 0, perfect: 0, delivery: 0, sold: {}, spawnCredit: 0, log: [], hrT: 0, last: performance.now(),
+    mistakes: 0, perfect: 0, delivery: 0, sold: {}, spawnCredit: 0, log: [], hrT: 0, mgT: 0, mgrBuys: 0, last: performance.now(),
     byStore: {}, bg: {}
   });
   if (live.head && live.head.log) live.head.log.innerHTML = '';
@@ -4683,7 +5448,8 @@ function resetLiveDay() {
 
 /* --- 부점장 AI 인사: AUTO ON일 때만 직원을 정리하고 뽑는다 --- */
 function deputyHR() {
-  if (!live || !live.auto || current !== 'boss') return;
+  if (!live || state.hrAuto === false || current !== 'boss') return;
+  if (document.hidden) return;
   /* 지점마다 부점장이 자기 매장 인력을 본다. 한 번에 한 지점만 처리해 알림이 쏟아지지 않게 한다 */
   for (const st of state.stores) {
     if (deputyHRStore(st)) return;
@@ -4700,7 +5466,7 @@ function deputyHRStore(st) {
     if (starsOf(ace) > starsOf(low)) {
       state.candidates = state.candidates.filter(c => c.id !== ace.id);
       state.staff = state.staff.filter(x => x.id !== low.id);
-      state.staff.push({ ...ace, store: st.n, id: 's' + Date.now() + Math.floor(Math.random() * 99) });
+      state.staff.push({ ...ace, store: st.n, id: 's' + Date.now() + Math.floor(Math.random() * 99), lv: 1, xp: 0 });
       bump('boss_hire', 1);
       toast(`👔 ${st.name} 부점장 AI: ★${starsOf(low)} ${low.name} 정리 → ★${starsOf(ace)} ${ace.name} 채용!`);
       noteLive(`👔 ${st.n}호점 부점장 AI 교체 — ${low.name} → ${ace.name}(★${starsOf(ace)})`);
@@ -4713,7 +5479,7 @@ function deputyHRStore(st) {
     const good = state.candidates.filter(c => starsOf(c) >= 3).sort((a, b) => starsOf(b) - starsOf(a) || a.wage - b.wage)[0];
     if (good) {
       state.candidates = state.candidates.filter(c => c.id !== good.id);
-      state.staff.push({ ...good, store: st.n, id: 's' + Date.now() + Math.floor(Math.random() * 99) });
+      state.staff.push({ ...good, store: st.n, id: 's' + Date.now() + Math.floor(Math.random() * 99), lv: 1, xp: 0 });
       bump('boss_hire', 1);
       toast(`👔 ${st.name} 부점장 AI: ★${starsOf(good)} ${good.name} 채용 (${list.length + 1}/${cap})`);
       noteLive(`👔 ${st.n}호점 부점장 AI 채용 — ${good.name}(★${starsOf(good)})`);
@@ -4725,9 +5491,31 @@ function deputyHRStore(st) {
   return false;
 }
 
-/* --- 매장 뷰(2D) 연결 --- */
+/* --- 점장 AI: 재고·매장 컨디션 자동 관리 + 매니저 교육 --- */
+function managerOps() {
+  if (!live || current !== 'boss') return;
+  const st = viewedStore();
+  const head = managersOfStore(st.n).find(m => roleOf(m).key === 'head');
+  if (!head) return;
+  const lv = entLv(head);
+  const peak = (() => { const h = (live && live.hour) || 0; return (h >= 10.5 && h < 14) || (h >= 17.5 && h < 21); })();
+  const thr = 26 + lv * 9 + (peak ? 18 : 0);           /* 점장 레벨이 높을수록 피크 전에 미리 채운다 */
+  const low = DATA.ingredients.filter(i => (state.stock[i.id] || 0) < thr).sort((a, b) => (state.stock[a.id] || 0) - (state.stock[b.id] || 0))[0];
+  if (low && state.cash > 60000 && (live.mgrBuys || 0) < 2 + Math.floor(lv / 2)) {
+    const n = 10 + lv * 5, cost = low.cost * n;
+    if (state.cash > cost + 20000) {
+      state.cash -= cost; state.stock[low.id] = Math.min(STOCK_MAX, (state.stock[low.id] || 0) + n);
+      live.mgrBuys = (live.mgrBuys || 0) + 1;
+      noteLive(`🧑‍🍳 ${head.name} 점장(Lv.${lv}) — ${low.name} ${n}개 ${peak ? '피크 대비 선제 발주' : '자동 발주'}`);
+      saveSoon();
+    }
+  }
+  /* 매니저 AI의 현장 교육: 알바 경험치를 조금씩 더 쌓아 준다 */
+  addStaffXp(st.n, 2);
+  if (Math.random() < 0.22) noteLive(`👀 ${head.name} 점장 — ${st.n}호점 매장 컨디션 점검`);
+}
 function liveStaffSig() {
-  return `${state.vizStore}#${state.staff.map(s => s.id + s.role + starsOf(s) + '@' + (s.store || 1)).join('|')}#${managersOf().map(m => m.id + m.store).join(',')}#${state.stores.map(st => st.n + st.type).join(',')}#${state.grill}`;
+  return `${state.vizStore}#${state.staff.map(s => s.id + s.role + starsOf(s) + 'v' + (s.lv || 1) + '@' + (s.store || 1)).join('|')}#${managersOf().map(m => m.id + (m.lv || 1)).join(',')}#${state.stores.map(st => st.n + st.type).join(',')}#${state.grill}`;
 }
 const ZONE_FX = { grill: '패티를 직접 굽고 있어요', fryer: '감자튀김을 직접 건지고 있어요', counter: '카운터에서 직접 응대 중', warehouse: '창고를 직접 정리 중', table: '테이블을 직접 닦는 중', hall: '2층 홀을 직접 정리 중', toilet: '화장실을 직접 청소 중' };
 function ensureLiveScene() {
@@ -4737,9 +5525,10 @@ function ensureLiveScene() {
   if (liveScene && liveScene.canvas === liveCanvas && liveScene.sig === sig) { liveScene.resume(); return; }
   if (liveScene) { liveScene.stop(); liveScene = null; }
   liveScene = makeShopScene(liveCanvas, { served: 0, revenue: 0 }, {
-    live: true, store: state.vizStore, startHour: DAY_START_HOUR,
+    live: true, store: state.vizStore, startHour: DAY_START_HOUR, viewFloor: SHOP.viewFloor,
+    ui: { pad: '#bossPadMain', zone: '#bossStage', a: '#bossA', floor: '#bossFloor' },
     hourFn: () => (live ? live.hour : DAY_START_HOUR),
-    player: { badge: '👑 사장님', mode: 'boss', auto: live ? live.auto : true },
+    player: { badge: '👑 사장님', mode: 'boss', auto: live ? live.auto : true, speed: 1 + 0.05 * (bossLvOf() - 1) },
     onOrder: () => liveOrder(state.vizStore),
     onLost: liveLost,
     onCar: liveCar,
@@ -4801,12 +5590,11 @@ function advanceLive(dt) {
     while (live.bg[i] >= 1 && guard++ < 10) { live.bg[i] -= 1; liveOrder(st2.n); }
   });
   live.hrT += dt;
-  if (live.auto && live.hrT > 14) { live.hrT = 0; deputyHR(); }
+  if (live.hrT > 14) { live.hrT = 0; deputyHR(); }
+  live.mgT = (live.mgT || 0) + dt;
+  if (live.mgT > 11) { live.mgT = 0; managerOps(); }
   paintLive();
-  if (live.head) {
-    const info = liveWrap && liveWrap.querySelector('#storeInfo');
-    if (info) { const st = viewedStore(); const t = storeToday(st); info.children[0].querySelector('b').textContent = won(t.revenue); info.children[1].querySelector('b').textContent = t.served + '명'; }
-  }
+  paintLive();
   if (live.hour >= 24) { live.hour -= 24; closeDay(); }
 }
 
@@ -4993,7 +5781,8 @@ bossEl.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, id = b.dataset.id;
   if (a === 'viz') { setVizStore(+b.dataset.n); return; }
-  if (a === 'tab') { bossTab = b.dataset.k; Sound.ui(); RENDER.boss(); requestAnimationFrame(() => { const panelEl = document.getElementById('bossTabPanel'); if (panelEl) panelEl.scrollIntoView({ block: 'start' }); }); return; }
+  if (a === 'panel') { openBossSheet(b.dataset.k); return; }
+  if (a === 'tab') { bossTab = b.dataset.k; Sound.ui(); openBossSheet(b.dataset.k); return; }
   if (a === 'buy') {
     const room = STOCK_MAX - state.stock[id];
     const n = Math.min(+b.dataset.n, room);
@@ -5009,7 +5798,7 @@ bossEl.addEventListener('click', e => {
     const c = state.candidates.find(x => x.id === id);
     if (!c) return;
     state.candidates = state.candidates.filter(x => x.id !== id);
-    state.staff.push({ ...c, store: vs.n, id: 's' + Date.now() + Math.floor(Math.random() * 99) }); Sound.pop();
+    state.staff.push({ ...c, store: vs.n, id: 's' + Date.now() + Math.floor(Math.random() * 99), lv: 1, xp: 0 }); Sound.pop();
     bump('boss_hire', 1);
     toast(`${c.name} 님(${roleOf(c).name}, ${skillDots(starsOf(c))})을 뽑았어요`);
   }
@@ -5030,6 +5819,20 @@ bossEl.addEventListener('click', e => {
     Sound.ui();
     toast(state.autoOrder ? '🤖 자동 발주를 켰어요' : '자동 발주를 껐어요');
     if (state.autoOrder) autoRestock();
+  }
+  else if (a === 'hrauto') {
+    state.hrAuto = state.hrAuto === false;
+    Sound.ui();
+    toast(state.hrAuto ? '🧑‍💼 부점장 자동 인사를 켰어요' : '부점장 자동 인사를 껐어요 — 직접 뽑고 잘라요');
+  }
+  if (a === 'emergency') {
+    const cost = 30000;
+    if (state.cash < cost) { Sound.fail(); return toast(`긴급 물자는 ${won(cost)}이 필요해요`); }
+    state.cash -= cost;
+    DATA.ingredients.forEach(i => { state.stock[i.id] = Math.min(STOCK_MAX, (state.stock[i.id] || 0) + 15); });
+    bump('boss_hq', 1);
+    noteLive(`🚚 사장 긴급 물자 — ${b.dataset.n}호점에 재료 +15씩 지원`);
+    Sound.cash(); toast('🚚 긴급 물자를 보냈어요 — 모든 재료 +15');
   }
   else if (a === 'guidehide') {
     state.guides[id] = state.day;

@@ -268,6 +268,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .toast-lite{position:absolute;left:50%;bottom:calc(var(--nav) + 14px);transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:20;
   background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;max-width:90%;text-align:center;transition:opacity .18s,transform .25s var(--ease-out)}
 .toast-lite.show{opacity:1;transform:translate(-50%,0)}
+#app.has-tray .toast-lite{bottom:calc(var(--nav) + 84px)}
 .modal-content{border:2px solid var(--ink);border-radius:18px;background:var(--paper)}
 .modal-title{font-family:var(--display);font-weight:400;font-size:24px}
 .offcanvas-bottom{height:auto;max-height:82vh;border-radius:20px 20px 0 0;border-top:2px solid var(--ink)!important;background:var(--paper);max-width:540px;margin:0 auto}
@@ -1195,6 +1196,7 @@ function route() {
   if (current === 'boss' && r !== 'boss') pauseLive();
   current = r;
   Object.keys(TITLES).forEach(k => { $('#s-' + k).hidden = k !== r; });
+  if (r !== 'guest') $('#app').classList.remove('has-tray');
   $('#title').textContent = TITLES[r];
   $('#backBtn').hidden = r === 'home';
   document.querySelectorAll('.navbtn').forEach(b => b.toggleAttribute('aria-current', false) || (b.dataset.go === r && b.setAttribute('aria-current', 'page')));
@@ -2061,6 +2063,7 @@ function addToCart(it) {
 let guestMenuSig = '';
 RENDER.guest = () => {
   topChip(`지갑 ${won(state.wallet)}`);
+  if (guest.phase !== 'menu' || guest.mode !== 'dine') $('#app').classList.remove('has-tray');
   if (guest.phase === 'kitchen') return drawKitchen();
   if (guest.phase === 'tray') return drawTray();
   if (guest.phase === 'result') return drawResult();
@@ -2106,7 +2109,9 @@ function drawKiosk() {
   renderCart();
 }
 function renderCart() {
-  const el = $('#guestCart'); if (!el) return;
+  const el = $('#guestCart');
+  if (el) $('#app').classList.toggle('has-tray', guest.cart.length > 0);
+  if (!el) return;
   const n = guest.cart.length, total = cartTotal();
   el.innerHTML = `
     <div class="t-sum">담은 메뉴 <b>${n}개</b>${n ? won(total) : '메뉴를 골라 주세요'}</div>

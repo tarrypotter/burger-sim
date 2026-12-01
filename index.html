@@ -170,6 +170,13 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .actions .btn{padding:13px 0;font-size:17px;display:flex;align-items:center;justify-content:center;gap:6px}
 .actions .btn .ico{width:20px;height:20px}
 #s-work{padding-bottom:20px}
+.l-chicken_patty{height:1.9em;width:calc(var(--w)*1.03);background:#C98A3E;border-radius:1em;box-shadow:inset 0 .3em 0 #E0A85C,inset 0 -.3em 0 #A66B25}
+.l-shrimp_patty{height:1.9em;width:calc(var(--w)*1.03);background:#E9A48D;border-radius:1em;box-shadow:inset 0 .3em 0 #F6C3B2,inset 0 -.3em 0 #C57A63}
+.l-bulgogi{height:1.9em;width:calc(var(--w)*1.03);background:#8A5232;border-radius:1em;box-shadow:inset 0 .3em 0 #A9744C,inset 0 -.3em 0 #5F3620}
+.l-mushroom{height:1em;width:calc(var(--w)*.95);background:#B08A6A;border-radius:.5em;box-shadow:inset 0 -.2em 0 #8A6A4F}
+.l-spicy{height:.7em;width:calc(var(--w)*.96);background:#D9542B;border-radius:.4em .4em 1em 1em}
+.l-coleslaw{height:1.1em;width:calc(var(--w)*1.02);background:#F3E7B8;border-radius:.8em;box-shadow:inset 0 -.2em 0 #DCCB8C}
+.swatch .l-chicken_patty,.swatch .l-shrimp_patty,.swatch .l-bulgogi{font-size:4px}
 /* guest */
 .wallet{display:flex;align-items:center;gap:12px;padding:14px 16px}
 .wallet b{font-size:24px}
@@ -1618,7 +1625,7 @@ function buildShiftUI() {
       <div class="flash" id="flash" role="status" aria-live="assertive"></div>
     </div>
     <div class="ing-grid" id="ingGrid">
-      ${DATA.ingredients.filter(i => i.layer || i.id === 'fries' || i.id === 'cola').map(i => `<button class="ing" type="button" data-act="ing" data-id="${i.id}"${i.layer ? '' : ' data-side="1" aria-pressed="false"'}>${swatch(i.id)}${i.name}</button>`).join('')}
+      ${(() => { const need = new Set([...allMenus().flatMap(m => m.recipe)]); return DATA.ingredients.filter(i => need.has(i.id) || i.id === 'fries' || i.id === 'cola').map(i => `<button class="ing" type="button" data-act="ing" data-id="${i.id}"${need.has(i.id) ? '' : ' data-side="1" aria-pressed="false"'}>${swatch(i.id)}${i.name}</button>`).join(''); })()}
     </div>
     <div class="actions">
       <button class="btn btn-line" type="button" data-act="trash">${ico('trash')}<span>버리기</span></button>

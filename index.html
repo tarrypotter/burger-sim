@@ -854,7 +854,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
     { "id": "nugget", "name": "치킨너겟", "cost": 400, "stock": 160, "layer": false, "icon": "🍗" },
     { "id": "hashbrown", "name": "해시브라운", "cost": 350, "stock": 150, "layer": false, "icon": "🥔" },
     { "id": "onion_ring", "name": "어니언링", "cost": 300, "stock": 150, "layer": false, "icon": "🧅" },
-    { "id": "coleslaw", "name": "코울슬로", "cost": 250, "stock": 150, "layer": false, "icon": "🥗" },
+    { "id": "coleslaw", "name": "코울슬로", "cost": 250, "stock": 150, "layer": true, "icon": "🥗" },
     { "id": "zero_cola", "name": "제로콜라", "cost": 280, "stock": 240, "layer": false, "icon": "🥤" },
     { "id": "cider", "name": "사이다", "cost": 280, "stock": 240, "layer": false, "icon": "🥤" },
     { "id": "americano", "name": "아이스아메리카노", "cost": 350, "stock": 220, "layer": false, "icon": "☕" },
@@ -2677,7 +2677,10 @@ function tapIngredient(id) {
   if (!shift || shift.lock) return;
   const ing = ING[id];
   if (!ing) return;
-  if (!ing.layer) {
+  /* 주문서가 이 재료를 다음 순서로 요구하면 사이드가 아니라 버거 층으로 쌓는다 */
+  const oNow = activeOrder();
+  const needAsLayer = !!(oNow && oNow.expect[shift.stack.length] === id);
+  if (!ing.layer && !needAsLayer) {
     const i = shift.sides.indexOf(id);
     if (i >= 0) shift.sides.splice(i, 1); else shift.sides.push(id);
     Sound.pop(); syncSides();

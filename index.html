@@ -3473,20 +3473,31 @@ function shopCtx(canvas) {
   const box = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: 0, height: 0 };
   let cssW = canvas.clientWidth || box.width || 336;
   let cssH = canvas.clientHeight || box.height || Math.round(cssW * SHOP_H / SHOP_W);
-  if (canvas.dataset.h) {
-    cssH = Math.max(160, +canvas.dataset.h || 240);
-    cssW = Math.max(200, Math.round(cssW));
-  } else if (canvas.dataset.fit === 'height') {
+  if (canvas.dataset.fit === 'height') {
     /* 게임 스테이지: 남는 높이를 다 쓴다 */
     cssH = Math.max(240, Math.round(box.height || cssH));
     cssW = Math.max(200, Math.round(box.width || cssW));
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+  } else if (canvas.dataset.h) {
+    cssH = Math.max(160, +canvas.dataset.h || 240);
+    cssW = Math.max(200, Math.round(cssW));
+    canvas.style.width = cssW + 'px';
+    canvas.style.height = cssH + 'px';
   } else {
     cssH = Math.round(cssW * SHOP_H / SHOP_W);
+    canvas.style.width = cssW + 'px';
+    canvas.style.height = cssH + 'px';
   }
   canvas.width = Math.round(cssW * dpr);
   canvas.height = Math.round(cssH * dpr);
-  canvas.style.width = cssW + 'px';
-  canvas.style.height = cssH + 'px';
+  if (canvas.dataset.fit === 'height' && !canvas._ro && window.ResizeObserver) {
+    canvas._ro = new ResizeObserver(() => {
+      if (!canvas.isConnected) { canvas._ro.disconnect(); canvas._ro = null; return; }
+      shopCtx(canvas);
+    });
+    canvas._ro.observe(canvas.parentElement);
+  }
   const g = canvas.getContext('2d');
   /* 세계(360x420)를 잘리지 않게 contain으로 맞춘다. 하단 조작 패드 자리는 비워 둔다 */
   const padReserve = canvas.dataset.pad ? Math.min(58, cssH * 0.17) : 0;

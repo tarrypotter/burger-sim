@@ -5469,10 +5469,12 @@ function deputyHR() {
 function deputyHRStore(st) {
   const cap = staffMaxOf(st.n);
   const list = staffOfStore(st.n);
+  const eye = deputyLvOf(st.n);
+  const lowCut = eye >= 4 ? 3 : 2;          /* 부점장 레벨이 높으면 더 넓게 보고 교체한다 */
   const lows = list.slice().sort((a, b) => starsOf(a) - starsOf(b));
   const low = lows[0];
   const aces = state.candidates.filter(c => starsOf(c) >= 4).sort((a, b) => starsOf(b) - starsOf(a) || a.wage - b.wage);
-  if (low && starsOf(low) <= 2 && aces.length && state.cash > wages()) {
+  if (low && starsOf(low) <= lowCut && aces.length && state.cash > wages()) {
     const ace = aces[0];
     if (starsOf(ace) > starsOf(low)) {
       state.candidates = state.candidates.filter(c => c.id !== ace.id);

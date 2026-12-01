@@ -1099,7 +1099,7 @@ function addXp(kind, n) {
   }
   save();
 }
-const staffXpNeed = lv => 24 + lv * 16;
+const staffXpNeed = lv => 70 + lv * 45;
 const entLv = o => Math.max(1, Math.round((o && o.lv) || 1));
 function addStaffXp(storeN, amount) {
   const list = [...staffOfStore(storeN), ...managersOfStore(storeN)];
@@ -5367,7 +5367,7 @@ function liveOrder(storeN) {
   bs.revenue += total; bs.served++; bs.burgers += n;
   addStoreSale(sn, total, n);
   addXp('boss', 2 + n);
-  addStaffXp(sn, 1 + n * 0.5);
+  addStaffXp(sn, 0.8 + n * 0.25);
   bump('boss_revenue', total); bump('boss_burgers', n);
   saveSoon(); paintLive();
   return { name: names[0] + (n > 1 ? ` 외 ${n - 1}개` : ''), price: total };
@@ -5527,7 +5527,7 @@ function managerOps() {
     }
   }
   /* 매니저 AI의 현장 교육: 알바 경험치를 조금씩 더 쌓아 준다 */
-  addStaffXp(st.n, 2);
+  addStaffXp(st.n, 1.2);
   if (Math.random() < 0.22) noteLive(`👀 ${head.name} 점장 — ${st.n}호점 매장 컨디션 점검`);
 }
 function liveStaffSig() {

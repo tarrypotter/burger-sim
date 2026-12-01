@@ -2110,7 +2110,7 @@ function drawKiosk() {
 }
 function renderCart() {
   const el = $('#guestCart');
-  if (el) $('#app').classList.toggle('has-tray', guest.cart.length > 0);
+  if (el) $('#app').classList.add('has-tray');
   if (!el) return;
   const n = guest.cart.length, total = cartTotal();
   el.innerHTML = `

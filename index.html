@@ -445,6 +445,20 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .fifo-box b{display:block;font-size:11px;white-space:nowrap}
 .fifo-box.front{border-color:var(--ketchup)}
 .fifo-box.empty{border-style:dashed;background:#F7F3E8}
+/* 재고 보관 구역 가이드 */
+.sg-head{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.sg-head .sg-ic{font-size:22px;line-height:1;flex:0 0 auto}
+.sg-head b{display:block;font-size:13.5px;line-height:1.25;font-family:var(--display);font-weight:400}
+.sg-head small{display:block;font-size:10.5px;line-height:1.3;color:#6E6459}
+.zone-guide{border:1.5px solid #E8DBC0;border-radius:10px;background:#FFFBEF;padding:4px 6px;margin-bottom:6px}
+.zone-guide .zg-h{display:flex;align-items:center;gap:4px;font-size:9.5px;font-weight:900;color:#8A6A1F;line-height:1.2;margin-bottom:2px}
+.zone-guide .zg-h em{font-style:normal;font-weight:700;color:#9C8C74}
+.zg-row{display:flex;align-items:flex-start;gap:5px;font-size:10.5px;line-height:1.3;color:#4A3F35;margin-top:2px}
+.zg-row b{flex:0 0 44px;font-size:9.5px;font-weight:900;line-height:1.45;white-space:nowrap;border-radius:5px;padding:0 1px;text-align:center}
+.zg-row b.cold{color:#1D5C8A;background:#E4F0FA}
+.zg-row b.chill{color:#1E6B52;background:#E3F3EC}
+.zg-row b.room{color:#8A5A0F;background:#FBEFD4}
+.zg-row span{min-width:0;word-break:keep-all}
 /* 청소 오염도 */
 .dirt-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
 .dirt-cell{border:2px solid var(--ink);border-radius:10px;padding:6px;background:#fff;text-align:left;color:var(--ink);min-width:0}
@@ -1895,6 +1909,16 @@ const STOCK_ZONE = {
   '상온': ['bun_bottom', 'bun_top', 'cola', 'zero_cola', 'cider']
 };
 const zoneOfIng = id => (STOCK_ZONE['냉동'].includes(id) ? '냉동' : STOCK_ZONE['냉장'].includes(id) ? '냉장' : '상온');
+/* 보관 구역 한눈 가이드: STOCK_ZONE 분류를 그대로 묶어서 보여 준다 (품목이 빠지지 않게) */
+const STOCK_GUIDE = [
+  { z: '상온', icon: '📦', cls: 'room', ex: '빵(윗·아랫)·콜라·사이다·제로콜라' },
+  { z: '냉장', icon: '🧊', cls: 'chill', ex: '치즈·채소(양상추·토마토·양파·피클·머쉬룸)·소스·코울슬로·음료(쉐이크·주스·아메리카노)' },
+  { z: '냉동', icon: '❄️', cls: 'cold', ex: '패티·베이컨·튀김(감자·너겟·치즈스틱·해시브라운·어니언링)' }
+];
+const stockGuideHTML = () => `<div class="zone-guide" role="note" aria-label="보관 구역 기준">
+    <div class="zg-h">🧾 보관 기준 <em>박스 품목을 보고 구역을 고르세요</em></div>
+    ${STOCK_GUIDE.map(g => `<div class="zg-row"><b class="${g.cls}">${g.icon} ${g.z}</b><span>${g.ex}</span></div>`).join('')}
+  </div>`;
 /* 청소: 구역별 오염도 */
 const DIRT_ZONES = [
   { k: 'table', name: '테이블', icon: '🍽️' },
@@ -1986,9 +2010,10 @@ function renderMiniTask() {
   if (!t || !card) return;
   if (t.kind === 'stock') {
     if (t.step === 1) {
-      card.innerHTML = `<div class="d-flex align-items-center gap-2 mb-2"><span style="font-size:30px" aria-hidden="true">📦</span><div><b>${t.ing.icon || ''} ${t.ing.name} 박스 도착</b><small class="d-block muted">본사 물류가 내려 줬어요. 어느 구역에 넣을까요?</small></div></div>
+      card.innerHTML = `<div class="sg-head"><span class="sg-ic" aria-hidden="true">📦</span><div style="min-width:0"><b>${t.ing.icon || ''} ${t.ing.name} 박스 도착</b><small class="d-block muted">본사 물류가 내려 줬어요. 어느 구역에 넣을까요?</small></div></div>
+        ${stockGuideHTML()}
         <div class="opt-grid" style="grid-template-columns:repeat(3,1fr)">
-          ${['상온', '냉장', '냉동'].map(z => `<button class="btn btn-line" style="padding:12px 2px;font-size:12.5px" type="button" data-act="mtask" data-id="zone:${z}">${z === '냉동' ? '❄️' : z === '냉장' ? '🧊' : '📦'}<br>${z}</button>`).join('')}
+          ${['상온', '냉장', '냉동'].map(z => `<button class="btn btn-line" style="padding:10px 2px;font-size:12px" type="button" data-act="mtask" data-id="zone:${z}">${z === '냉동' ? '❄️' : z === '냉장' ? '🧊' : '📦'}<br>${z}</button>`).join('')}
         </div>`;
     } else {
       card.innerHTML = `<b class="d-block mb-1">${t.mode === 'put' ? '🧊 선입선출로 넣기' : '⏳ 먼저 쓸 재고 고르기'}</b>

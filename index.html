@@ -1863,7 +1863,7 @@ function startShift(part) {
     stepCook(dt);
     paintCook();
     boardT += dt;
-    if (boardT > 0.6) { boardT = 0; paintBoard(); }
+    if (boardT > 1.2) { boardT = 0; paintBoard(); }
     if (shift.left <= 0) { endShift(false); return; }
     tick();
   }, 100);

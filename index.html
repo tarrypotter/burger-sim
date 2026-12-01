@@ -482,14 +482,14 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .opt-line{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:8px 10px;font-size:13px;font-weight:700;margin-bottom:6px}
 .opt-line input{width:19px;height:19px;accent-color:var(--ketchup);flex:0 0 auto}
 .opt-line span{margin-left:auto;font-weight:800;color:#6E6459;white-space:nowrap}
-.sheet-foot{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;margin:14px -16px calc(-16px - env(safe-area-inset-bottom));padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--ink)}
+.sheet-foot{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;margin:14px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--ink)}
 .sheet-foot .f-sum{flex:1;min-width:0;font-size:11.5px;color:#6E6459;line-height:1.25}
 .sheet-foot .f-sum b{display:block;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums}
 .sheet-foot .btn{padding:10px 16px;font-size:15px;white-space:nowrap}
 /* 키오스크 옵션 시트가 길어도 하단 버튼이 잘리지 않게 */
 .offcanvas-bottom{height:min(88dvh,800px)!important;max-height:min(88dvh,800px)!important;display:flex;flex-direction:column;overflow:hidden}
 .offcanvas-header{flex:0 0 auto}
-.offcanvas-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.offcanvas-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:0}
 /* 모달도 화면 밖으로 넘치지 않게 */
 .modal-dialog{max-height:calc(100dvh - 16px)!important;margin:8px auto}
 .modal-content{max-height:calc(100dvh - 16px)!important;display:flex;flex-direction:column}

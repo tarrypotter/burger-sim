@@ -628,6 +628,9 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 /* 알바 작업 오버레이 */
 .task-float{position:absolute;left:8px;right:8px;bottom:92px;z-index:5;max-height:58%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(255,253,247,.97);color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:10px 11px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .task-float:empty{display:none}
+.task-float{overflow-x:hidden}
+.task-float .loan-picks .btn{padding:9px 4px;font-size:12.5px;white-space:normal;line-height:1.25;min-width:0}
+.task-float .opt-grid .btn{white-space:normal;line-height:1.2}
 .task-float.collapsed{max-height:46px;overflow:hidden}
 .task-float.collapsed > *:not(.tp-head){display:none}
 .tp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 6px}

@@ -275,7 +275,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
   background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:opacity .18s,transform .25s var(--ease-out)}
 .toast-lite.show{opacity:1;transform:translate(-50%,0)}
 #app.has-tray .toast-lite{bottom:calc(96px + env(safe-area-inset-bottom))}
-.app.m-work .toast-lite,.app.m-boss .toast-lite{bottom:calc(104px + env(safe-area-inset-bottom))}
+.app.m-work .toast-lite,.app.m-boss .toast-lite{bottom:calc(118px + env(safe-area-inset-bottom));max-width:min(320px,calc(100% - 88px));font-size:13px;line-height:1.35;padding:8px 13px}
 .modal-content{border:2px solid var(--ink);border-radius:18px;background:var(--paper)}
 .modal-title{font-family:var(--display);font-weight:400;font-size:24px}
 .offcanvas-bottom{height:auto;max-height:82vh;border-radius:20px 20px 0 0;border-top:2px solid var(--ink)!important;background:var(--paper);max-width:540px;margin:0 auto}

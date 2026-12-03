@@ -8,14 +8,55 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#E6EFEA",
   "theme_color": "#D93A2B",
-  "categories": ["games", "entertainment"],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "icons": [
-    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "사장으로 운영",
+      "short_name": "사장",
+      "url": "./#boss",
+      "description": "2D 매장에서 가게 굴리기"
+    },
+    {
+      "name": "알바로 일하기",
+      "short_name": "알바",
+      "url": "./#work",
+      "description": "주문서대로 버거 만들기"
+    },
+    {
+      "name": "손님으로 사 먹기",
+      "short_name": "손님",
+      "url": "./#guest",
+      "description": "메뉴 주문하고 별점 남기기"
+    }
   ]
 }

@@ -3,7 +3,7 @@
    - HTML·매니페스트는 네트워크 우선(최신 유지), 실패하면 캐시
    - 그 외(CDN 라이브러리·폰트·아이콘)는 캐시 우선
    버전 키를 올리면 이전 캐시는 activate 단계에서 지워진다. */
-const VERSION = 'burger-sim-v13';
+const VERSION = 'burger-sim-v14';
 const SHELL = [
   './',
   './index.html',
@@ -12,7 +12,11 @@ const SHELL = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
-  './icons/favicon-32.png'
+  './icons/favicon-32.png',
+  /* 오프라인 첫 실행에도 글꼴·레이아웃이 그대로 (CDN 스타일시트) */
+  'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css',
+  'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css',
+  'https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap'
 ];
 
 self.addEventListener('install', event => {

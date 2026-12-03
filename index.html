@@ -618,9 +618,15 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .hud-pill.lv{background:#A9261A;color:#FFF0D8}
 .hud-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .hud-stats > div{background:#1B222A;border-radius:8px;padding:3px 3px 4px;text-align:center;min-width:0}
-.hud-stats span{display:block;font-size:9.5px;color:#93A1B0;white-space:nowrap;line-height:1.3}
-.hud-stats b{display:block;font-size:11.5px;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.3}
-.hud-stats .pos{color:#8FE3B0}.hud-stats .neg{color:#FF9C8F}
+.hud-stats b{display:block;font-size:13px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.25;color:#F4F0E6}
+.hud-stats span{display:block;font-size:9.5px;color:#A2B0C0;white-space:nowrap;line-height:1.25;margin-top:1px}
+.hud-stats .pos{color:#9BEAB6}.hud-stats .neg{color:#FFA79B}
+/* 평판은 손님 수요·지점 개설을 좌우하는 상시 지표라 상단에 둔다 */
+.hud-rep{display:flex;align-items:center;gap:6px;background:#1B222A;border-radius:8px;padding:3px 8px 4px}
+.hud-rep .rp-lab{font-size:9.5px;font-weight:800;color:#A2B0C0;flex:0 0 auto}
+.hud-rep b{font-size:11.5px;font-weight:800;color:#FFD98A;font-variant-numeric:tabular-nums;flex:0 0 auto;min-width:34px;text-align:right}
+.rp-bar{flex:1 1 auto;height:5px;border-radius:99px;background:#0E141A;overflow:hidden;min-width:0}
+.rp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F5B82E,#D93A2B);transition:width .3s}
 .game-stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#0B0F14 radial-gradient(circle at 50% 40%,#1B232C 0,#0B0F14 70%)}
 .game-stage canvas{display:block;width:100%;height:100%;touch-action:none}
 .floor-switch{position:absolute;right:8px;top:8px;z-index:4;display:flex;gap:3px;background:rgba(10,14,18,.7);border:1.5px solid rgba(255,255,255,.18);padding:3px;border-radius:11px}
@@ -769,6 +775,11 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
   .game-dock{padding:4px 6px calc(5px + env(safe-area-inset-bottom));gap:3px}
   .dock-btn{min-height:40px;font-size:9px}
   .dock-btn span{font-size:15px}
+  /* 짧은 화면에서는 퇴근 조작부가 매장을 덜 가리게 */
+  .floor-switch{top:6px;right:6px;padding:2px;border-radius:9px}
+  .floor-switch button{width:36px;height:29px;font-size:11.5px;border-radius:7px}
+  .ticker{bottom:calc(78px);font-size:10.5px;padding:4px 8px}
+  .hud-rep{padding:2px 7px 3px}
 }
 </style>
 </head>
@@ -1939,10 +1950,10 @@ function buildMiniUI() {
           <span class="hud-pill warn" id="warnPill">⚠️ 0/3</span>
         </div>
         <div class="hud-stats">
-          <div><span>처리</span><b class="num" id="mDone">0</b></div>
-          <div><span>팁</span><b class="num" id="mTips">0</b></div>
-          <div><span>AI 동료</span><b class="num" id="aiCnt">0건</b></div>
-          <div><span>실수</span><b class="num" id="mMiss">0</b></div>
+          <div><b class="num" id="mDone">0</b><span>처리</span></div>
+          <div><b class="num" id="mTips">0</b><span>팁</span></div>
+          <div><b class="num" id="aiCnt">0건</b><span>AI 동료</span></div>
+          <div><b class="num" id="mMiss">0</b><span>실수</span></div>
         </div>
       </div>
       <div class="game-stage" id="workStage">
@@ -2194,10 +2205,10 @@ function buildShiftUI() {
           <span class="hud-pill warn" id="warnPill">⚠️ 0/3</span>
         </div>
         <div class="hud-stats">
-          <div><span>내 버거</span><b class="num" id="hudServed">0/0</b></div>
-          <div><span>팁</span><b class="num" id="hudTips">0</b></div>
-          <div><span>AI 동료</span><b class="num" id="aiCnt">0건</b></div>
-          <div><span>놓친 손님</span><b class="num" id="hudMiss">0</b></div>
+          <div><b class="num" id="hudServed">0/0</b><span>내 버거</span></div>
+          <div><b class="num" id="hudTips">0</b><span>팁</span></div>
+          <div><b class="num" id="aiCnt">0건</b><span>AI 동료</span></div>
+          <div><b class="num" id="hudMiss">0</b><span>놓친 손님</span></div>
         </div>
       </div>
       <div class="game-stage" id="workStage">
@@ -3576,7 +3587,7 @@ RENDER.boss = () => {
 };
 /* ---------- 사장 모드 게임 패널 ---------- */
 let bossSheetKey = null;
-const BOSS_TITLES = { open: '📊 영업 현황', hq: '🎁 본사 · 사장 지원', stores: '🏪 지점 · 개점', loan: '💵 돈 · 대출', price: '🏷️ 가격', stock: '📦 재고', staff: '👥 직원 · 관리진', review: '⭐ 리뷰', growth: '⚡ 성장', more: '⋯ 더보기' };
+const BOSS_TITLES = { open: '📊 영업 현황', hq: '🎁 본사 · 사장 지원', stores: '🏪 지점 · 개점', loan: '💵 돈 · 대출', price: '🏷️ 가격', stock: '📦 재고', staff: '👥 직원 · 관리진', review: '⭐ 리뷰', growth: '⚡ 성장', more: '⋯ 더보기', help: '❓ 이렇게 해요' };
 function openBossSheet(k) { bossSheetKey = k; renderBossSheet(k); Sound.ui(); }
 function closeBossSheet() { bossSheetKey = null; const el = $('#bossSheet'); if (el) el.hidden = true; }
 function renderBossSheet(k) {
@@ -3590,8 +3601,10 @@ function renderBossSheet(k) {
       <button type="button" data-act="panel" data-k="price"><span style="font-size:24px">🏷️</span><span><b>가격</b><small>메뉴 가격 조정과 평판 영향</small></span></button>
       <button type="button" data-act="panel" data-k="loan"><span style="font-size:24px">💵</span><span><b>돈 · 대출</b><small>대출 받기·갚기, 하루 고정비</small></span></button>
       <button type="button" data-act="panel" data-k="review"><span style="font-size:24px">⭐</span><span><b>리뷰</b><small>손님이 남긴 별점과 한마디</small></span></button>
+      <button type="button" data-act="panel" data-k="help"><span style="font-size:24px">❓</span><span><b>이렇게 해요</b><small>2D 조작·층 이동·주문 흐름을 한 번에</small></span></button>
       <button type="button" data-act="reset"><span style="font-size:24px">↺</span><span><b>게임 초기화</b><small>모든 기록을 처음 상태로</small></span></button>
     </div>`;
+  else if (k === 'help') html = helpHTML();
   else if (k === 'stores') html = `<div class="store-switch" id="storeSwitch" role="tablist" aria-label="지점 전환"></div><div id="storeMgmt" class="store-mgmt"></div>` + BOSS.stores();
   else if (k === 'growth') html = growthHTML();
   else html = BOSS[k] ? BOSS[k]() : '';
@@ -3599,6 +3612,22 @@ function renderBossSheet(k) {
   if (k === 'stores') paintStoreSwitch();
   el.hidden = false;
   body.scrollTop = 0;
+}
+/* 사장 모드 첫 화면에서 바로 열 수 있는 도움말 — 긴 튜토리얼 대신 한 화면 */
+function helpHTML() {
+  const row = (icon, title, text) => `<div class="row-item px-0" style="align-items:flex-start"><span style="font-size:22px;flex:0 0 auto" aria-hidden="true">${icon}</span><div class="grow"><b style="font-size:14px">${title}</b><small class="d-block" style="font-size:12.5px;line-height:1.5;color:#6E6459">${text}</small></div></div>`;
+  return `
+    <div class="paper p-3 mb-3">
+      ${row('🕹️', '조이스틱 + A 버튼', '조이스틱을 끌면 내 캐릭터가 움직여요. A 버튼은 지금 서 있는 구역의 일을 바로 해요 — 패티 굽기, 감자튀김, 카운터 응대, 테이블 닦기.')}
+      ${row('🤖', 'AUTO', 'AUTO를 켜 두면 가장 급한 일을 찾아 계단으로 층을 오가며 알아서 일해요. 조이스틱을 건드리면 바로 수동으로 돌아와요.')}
+      ${row('🏢', '1F / 2F', '1층은 창고·주방·키오스크·카운터, 2층은 넓은 홀 테이블·라운지·퇴식구예요. 오른쪽 위 1F/2F 버튼이나 계단으로 바꿔요.')}
+    </div>
+    <div class="paper p-3 mb-3">
+      ${row('📺', '주문이 흘러가는 순서', '손님이 키오스크에서 주문하면 카운터 위 전광판에 ‘조리 #’가 뜨고, 다 만들면 ‘완료 #’로 넘어가요. 번호판을 세운 테이블을 찾아 서빙하면 매출이 잡혀요.')}
+      ${row('📦👥', '점이 붙은 버튼', '아래 탭에 점이 붙으면 채울 것이 있다는 뜻이에요 — 재고 부족(📦), 직원 부족(👥), 새 지점 조건 달성(🏪). 왼쪽 위 안내 핀을 누르면 바로 그 화면이 열려요.')}
+      ${row('⭐', '평판', '화면 위 평판 막대가 손님 수와 새 지점 조건을 좌우해요. 손님을 오래 기다리게 하거나 자리를 못 치우면 줄고, 주문을 잘 해내면 올라가요.')}
+    </div>
+    <p class="muted mb-0" style="font-size:12.5px;line-height:1.5">영업은 멈추지 않고 24시간 돌아가요. 가만히 둬도 점장·부점장·매니저·알바 AI가 매장을 굴려요. 사장님은 급한 곳만 도와주면 돼요.</p>`;
 }
 function growthHTML() {
   const wl = workLvOf(), bl = bossLvOf();
@@ -5647,7 +5676,8 @@ function makeShopScene(canvas, res, opts) {
         else {
           const a = Math.min(1, pp.t * 6) * Math.min(1, (2.6 - pp.t) * 3);
           g.globalAlpha = Math.max(0, a);
-          const bx = 190, by = 170;
+          /* 전광판(조리 #/완료 #) 위에 두어 주문번호가 가려지지 않게 */
+          const bx = 196, by = 118;
           g.fillStyle = '#FFFDF7'; g.strokeStyle = '#2A2420'; g.lineWidth = 1.4;
           rr(g, bx, by, 92, 42, 6); g.fill(); g.stroke();
           g.fillStyle = '#2A2420'; g.font = 'bold 9px "Pretendard",sans-serif'; g.textAlign = 'left';
@@ -5765,10 +5795,15 @@ function ensureLiveWrap() {
         <span class="hud-pill cash num" id="bossCash">${won(state.cash)}</span>
       </div>
       <div class="hud-stats">
-        <div><span>오늘 매출</span><b class="num" id="lSales">0원</b></div>
-        <div><span>오늘 손님</span><b class="num" id="lGuest">0명</b></div>
-        <div><span>판매 버거</span><b class="num" id="lBurger">0개</b></div>
-        <div><span>오늘 순이익</span><b class="num pos" id="lProfit">+0원</b></div>
+        <div><b class="num" id="lSales">0원</b><span>오늘 매출</span></div>
+        <div><b class="num" id="lGuest">0명</b><span>오늘 손님</span></div>
+        <div><b class="num" id="lBurger">0개</b><span>판매 버거</span></div>
+        <div><b class="num pos" id="lProfit">+0원</b><span>오늘 순이익</span></div>
+      </div>
+      <div class="hud-rep">
+        <span class="rp-lab">⭐ 평판</span>
+        <b class="num" id="bossRep">${Math.round(state.rep)}점</b>
+        <span class="rp-bar" id="bossRepBar"><i style="width:${Math.max(0, Math.min(100, state.rep))}%"></i></span>
       </div>
     </div>
     <div class="game-stage" id="bossStage">
@@ -6488,7 +6523,8 @@ route();
 if (firstRun) setTimeout(() => { try { openRegionSheet(true); } catch (err) {} }, 500);
 
 /* ---------- PWA ---------- */
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+/* SW는 https(깃허브 페이지스)와 로컬 미리보기(localhost·127.0.0.1)에서만 등록한다 */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
   });

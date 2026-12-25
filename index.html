@@ -657,6 +657,70 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .dock-btn:active{background:#2A3440}
 .dock-btn .dot{position:absolute;top:3px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--mustard);box-shadow:0 0 0 2px #0D1217}
 .dock-btn.on{background:#3A2A12;border-color:var(--mustard);color:#FFE2A0}
+/* 오늘의 목표 줄 · 배속 · 돌발 상황 · 하루 결과 */
+.hud-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border:0;background:none;padding:0;margin:0;color:#DCE6F2;text-align:left;width:100%}
+.hud-goals span{position:relative;overflow:hidden;background:#1B222A;border-radius:8px;padding:4px 7px 5px;font-size:10px;font-weight:700;line-height:1.3;min-width:0}
+.hud-goals em{display:block;font-style:normal;color:#A2B0C0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-goals b{display:block;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:#F4F0E6}
+.hud-goals i{position:absolute;left:0;bottom:0;height:2.5px;background:var(--mustard);transition:width .4s}
+.hud-goals .ok{background:#1E3A2A}.hud-goals .ok b{color:#9BEAB6}.hud-goals .ok i{background:#5FCB86}
+.hud-goals .bad b{color:#FFA79B}
+.speed-btn{position:absolute;right:8px;top:54px;z-index:4;min-width:58px;height:34px;border-radius:11px;border:1.5px solid rgba(255,255,255,.18);background:rgba(10,14,18,.7);color:#E6EDF5;font-size:12px;font-weight:900}
+.speed-btn.fast{background:var(--mustard);color:#241D10;border-color:#0A0D11}
+.a-btn.hot{animation:aHot .8s ease-in-out infinite alternate}
+@keyframes aHot{to{box-shadow:0 5px 0 #07090C,0 0 0 7px rgba(245,184,46,.45)}}
+.ev-card{position:absolute;left:10px;right:10px;bottom:100px;z-index:8;max-width:460px;margin:0 auto;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink),0 14px 34px rgba(0,0,0,.35);padding:11px 12px 12px;overflow:hidden;animation:gsUp .26s var(--ease-out) both}
+.ev-card[hidden]{display:none}
+.ev-card .ev-time{position:absolute;left:0;top:0;height:4px;width:100%;background:var(--ketchup);transform-origin:left}
+.ev-card h3{margin:3px 0 2px;font-size:15.5px;font-weight:800;line-height:1.3}
+.ev-card p{margin:0 0 9px;font-size:13px;line-height:1.45;color:#5E554B}
+.ev-opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ev-opts button{border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:8px 8px;min-height:48px;font-size:13.5px;font-weight:800;line-height:1.25;box-shadow:0 2px 0 var(--ink)}
+.ev-opts button small{display:block;font-size:11px;font-weight:700;color:#7A7064;margin-top:2px}
+.ev-opts button:first-child{background:#FFF0C4}
+.ev-opts button:active{transform:translateY(2px);box-shadow:none}
+.ev-card.done{border-color:#2E7D32}.ev-card.done.bad{border-color:var(--ketchup)}
+.ev-card.done h3{margin:0;font-size:14.5px}
+.day-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);z-index:9;width:min(300px,86%);background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:20px;box-shadow:0 5px 0 var(--ink),0 18px 44px rgba(0,0,0,.4);padding:15px 16px 16px;text-align:center;animation:dayIn .4s var(--spring) both}
+.day-card[hidden]{display:none}
+@keyframes dayIn{from{opacity:0;transform:translate(-50%,-40%) scale(.9)}}
+.day-card .dc-day{display:block;font-family:var(--display);font-weight:400;font-size:21px}
+.day-card .dc-stars{display:flex;justify-content:center;gap:5px;margin:5px 0 8px;font-size:34px;line-height:1;color:#E3DBCB}
+.day-card .dc-stars i{font-style:normal}
+.day-card .dc-stars .on{color:var(--mustard);-webkit-text-stroke:1.5px var(--ink);animation:starPop .45s var(--spring) both}
+.day-card .dc-stars .on:nth-child(2){animation-delay:.18s}.day-card .dc-stars .on:nth-child(3){animation-delay:.36s}
+@keyframes starPop{from{transform:scale(0) rotate(-40deg)}}
+.day-card dl{display:grid;grid-template-columns:auto auto;gap:4px 10px;margin:0;font-size:13.5px}
+.day-card dt{text-align:left;font-weight:600;color:#6E6459}.day-card dd{margin:0;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.day-card .dc-rank{display:block;margin-top:10px;padding:7px 8px;border-radius:11px;background:#FFF0C4;font-size:13px;font-weight:800}
+.fac-row{display:flex;align-items:center;gap:10px;padding:11px 12px}
+.fac-row + .fac-row{border-top:1.5px dashed #E4DBC8}
+.fac-row .fi{font-size:26px;flex:0 0 auto;width:32px;text-align:center}
+.fac-row .grow{min-width:0}
+.fac-row b{font-size:14.5px}
+.fac-row small{display:block;font-size:12px;line-height:1.4;color:#6E6459}
+.fac-pips{display:flex;gap:3px;margin-top:4px}
+.fac-pips i{width:16px;height:6px;border-radius:3px;background:#E6DECD}
+.fac-pips i.on{background:var(--pickle)}
+.fac-row .btn{flex:0 0 auto;font-size:12.5px;padding:8px 9px;white-space:nowrap}
+.goal-line{display:flex;align-items:center;gap:10px;padding:11px 12px}
+.goal-line + .goal-line{border-top:1.5px dashed #E4DBC8}
+.goal-line .gs{font-size:24px;color:#DCD3C1;line-height:1}
+.goal-line.ok .gs{color:var(--mustard)}
+.rank-list{list-style:none;margin:0;padding:4px 12px}
+.rank-list li{display:flex;align-items:center;gap:9px;padding:8px 0;font-size:13.5px;font-weight:700;color:#8C8376}
+.rank-list li.on{color:var(--ink)}
+.rank-list li span:last-child{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
+.home-rank{font-weight:800!important;font-size:14px!important}
+.home-rank span{color:#7A7064;font-weight:700;margin-left:4px}
+@media (max-height:720px){
+  .hud-goals em{display:none}
+  .hud-goals span{padding:3px 6px 5px}
+  .speed-btn{top:43px;right:6px;height:28px;min-width:52px;font-size:11px}
+  .ev-card{bottom:76px;padding:9px 10px 10px}
+}
+@media (min-width:900px){.ev-card{bottom:104px}}
+@media (prefers-reduced-motion:reduce){.a-btn.hot,.day-card,.day-card .dc-stars .on,.ev-card{animation:none}}
 /* 게임 패널 시트 */
 .game-sheet{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(6,9,12,.5);animation:gsFade .18s ease-out both}
 .game-sheet[hidden]{display:none}
@@ -1176,7 +1240,7 @@ function freshState() {
     guides: {}, autoOrder: true, loan: 0, loanDraws: 0, hq: defaultHQ(),
     region: 'chungcheong',
     stores: [Object.assign(newStore(1, REGION('chungcheong').stores[0], 'dt', 'direct', 1), { region: 'chungcheong' })],
-    vizStore: 1
+    vizStore: 1, fac: {}, stars: 0, tipsTotal: 0
   };
 }
 /* 지점 한 곳의 기록. 오늘 매출·누적 매출은 지점 2D 화면과 지점 탭에서 그대로 보인다 */
@@ -1232,6 +1296,10 @@ if (!state.stockBumped) {
   state.stockBumped = true;
 }
 if (state.staff.length > 40) state.staff = state.staff.slice(0, 40);
+/* 매장 설비·별·오늘의 목표: 예전 저장에는 없으니 0부터 시작한다 */
+if (!state.fac || typeof state.fac !== 'object') state.fac = {};
+if (!isFinite(state.stars) || state.stars < 0) state.stars = 0;
+if (!isFinite(state.tipsTotal)) state.tipsTotal = 0;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 /* ---------- 레벨 · 경험치 (알바·사장·매장 AI) ---------- */
 const workXpNeed = lv => 60 + (lv - 1) * 45;
@@ -1561,7 +1629,7 @@ RENDER.home = () => {
     <div class="hero">
       <div class="stack" style="--w:150px" aria-hidden="true">${layersHTML(hero, heroPlayed ? Infinity : 0)}</div>
       <h2 class="display">오늘도 버거집</h2>
-      <p>하고 싶은 일 하나를 골라 들어가세요. 들어간 동안은 그 일에만 집중하고, 나올 땐 왼쪽 위 <b>나가기</b>를 눌러요.</p>
+      <p class="home-rank">${rankNow().icon} ${rankNow().name} <span>별 ${state.stars}개</span></p>
     </div>
     <button class="region-card" type="button" data-act="region">
       <span class="rc-ic" aria-hidden="true">${regionOf().icon}</span>
@@ -1582,7 +1650,7 @@ RENDER.home = () => {
       </button>
       <button class="role" type="button" data-go="boss">
         <span class="badge-ic" style="background:#F6C3BC" aria-hidden="true">🏪</span>
-        <span><b>사장으로 운영하기</b><small>층별 매장을 돌아다니며 가게를 굴려요</small></span>
+        <span><b>사장으로 운영하기</b><small>직접 서빙하고, 설비를 들이고, 지점을 늘려요</small></span>
         <span class="stat num">Lv.${bossLvOf()}<br>${won(state.cash)}</span>
       </button>
     </div>
@@ -2793,7 +2861,7 @@ function endShift(early) {
       <tr><td>AI 동료가 낸 버거</td><td>${s2.ai || 0}개</td></tr>`
         : `<tr><td>${partName} 처리</td><td>${s2.served}건</td></tr>`}
       <tr><td>${s2.part === 'burger' ? '기다리다 나간 손님' : '실수한 횟수'}</td><td class="neg">${s2.missed}${s2.part === 'burger' ? '명' : '번'}</td></tr>
-      ${s2.part === 'burger' ? `<tr><td>네가 판매한 금액</td><td>${won(s2.sales)}</td></tr>` : ''}
+      ${s2.part === 'burger' ? `<tr><td>내가 판매한 금액</td><td>${won(s2.sales)}</td></tr>` : ''}
       <tr><td>시급</td><td>${won(wage)}</td></tr>
       <tr><td>우수 알바 보너스 <span class="muted" style="font-size:13px">(무경고 콤보 · 팁에 포함)</span></td><td class="pos">+${won(Math.max(0, s2.bonus || 0))}</td></tr>
       <tr><td>팁 <span class="muted" style="font-size:13px">(보너스 +${tipBonusPct()}%)</span></td><td class="pos">${won(s2.tips)}</td></tr>
@@ -3494,7 +3562,7 @@ const storeReady = p => !!p && state.cash >= p.cost && Math.round(state.rep) >= 
 const storeCapacity = s => {
   const bon = bonusesOf(s.n);
   const base = 30 + bon.cap;
-  return Math.round(base * (storeTypeOf(s) === 'dt' ? 1.02 : 1.06) * (1 + (state.grill - 1) * 0.3));
+  return Math.round(base * (storeTypeOf(s) === 'dt' ? 1.02 : 1.06) * (1 + (state.grill - 1) * 0.3) * (1 + facLv('serve') * 0.08 + facLv('kiosk') * 0.06));
 };
 const capacity = () => state.stores.reduce((a, s) => a + storeCapacity(s), 0);
 const priceRatio = () => DATA.menus.reduce((a, m) => a + state.prices[m.id] / m.price, 0) / DATA.menus.length;
@@ -3587,7 +3655,7 @@ RENDER.boss = () => {
 };
 /* ---------- 사장 모드 게임 패널 ---------- */
 let bossSheetKey = null;
-const BOSS_TITLES = { open: '📊 영업 현황', hq: '🎁 본사 · 사장 지원', stores: '🏪 지점 · 개점', loan: '💵 돈 · 대출', price: '🏷️ 가격', stock: '📦 재고', staff: '👥 직원 · 관리진', review: '⭐ 리뷰', growth: '⚡ 성장', more: '⋯ 더보기', help: '❓ 이렇게 해요' };
+const BOSS_TITLES = { goal: '⭐ 오늘의 목표', fac: '🛠️ 매장 설비', open: '📊 영업 현황', hq: '🎁 본사 · 사장 지원', stores: '🏪 지점 · 개점', loan: '💵 돈 · 대출', price: '🏷️ 가격', stock: '📦 재고', staff: '👥 직원 · 관리진', review: '⭐ 리뷰', growth: '⚡ 성장', more: '⋯ 더보기', help: '❓ 이렇게 해요' };
 function openBossSheet(k) { bossSheetKey = k; renderBossSheet(k); Sound.ui(); }
 function closeBossSheet() { bossSheetKey = null; const el = $('#bossSheet'); if (el) el.hidden = true; }
 function renderBossSheet(k) {
@@ -3597,16 +3665,20 @@ function renderBossSheet(k) {
   let html = '';
   if (k === 'more') html = `<div class="service-pick">
       <button type="button" data-act="panel" data-k="open"><span style="font-size:24px">📊</span><span><b>영업 현황</b><small>오늘 실적·시간대·지난 장사 기록</small></span></button>
+      <button type="button" data-act="panel" data-k="goal"><span style="font-size:24px">⭐</span><span><b>오늘의 목표 · 가게 등급</b><small>별 ${state.stars}개 · ${rankNow().name}</small></span></button>
+      <button type="button" data-act="panel" data-k="hq"><span style="font-size:24px">🎁</span><span><b>본사 지원</b><small>${hqLeft('supply') + hqLeft('labor') + hqLeft('marketing') ? `오늘 받을 지원 ${hqLeft('supply') + hqLeft('labor') + hqLeft('marketing')}개` : '오늘 지원은 다 받았어요'}</small></span></button>
       <button type="button" data-act="panel" data-k="growth"><span style="font-size:24px">⚡</span><span><b>성장 · 레벨</b><small>사장·알바·지점 AI 레벨과 다음 효과</small></span></button>
       <button type="button" data-act="panel" data-k="price"><span style="font-size:24px">🏷️</span><span><b>가격</b><small>메뉴 가격 조정과 평판 영향</small></span></button>
       <button type="button" data-act="panel" data-k="loan"><span style="font-size:24px">💵</span><span><b>돈 · 대출</b><small>대출 받기·갚기, 하루 고정비</small></span></button>
-      <button type="button" data-act="panel" data-k="review"><span style="font-size:24px">⭐</span><span><b>리뷰</b><small>손님이 남긴 별점과 한마디</small></span></button>
+      <button type="button" data-act="panel" data-k="review"><span style="font-size:24px">💬</span><span><b>리뷰</b><small>손님이 남긴 별점과 한마디</small></span></button>
       <button type="button" data-act="panel" data-k="help"><span style="font-size:24px">❓</span><span><b>이렇게 해요</b><small>2D 조작·층 이동·주문 흐름을 한 번에</small></span></button>
       <button type="button" data-act="reset"><span style="font-size:24px">↺</span><span><b>게임 초기화</b><small>모든 기록을 처음 상태로</small></span></button>
     </div>`;
   else if (k === 'help') html = helpHTML();
   else if (k === 'stores') html = `<div class="store-switch" id="storeSwitch" role="tablist" aria-label="지점 전환"></div><div id="storeMgmt" class="store-mgmt"></div>` + BOSS.stores();
   else if (k === 'growth') html = growthHTML();
+  else if (k === 'goal') html = goalHTML();
+  else if (k === 'fac') html = facHTML();
   else html = BOSS[k] ? BOSS[k]() : '';
   body.innerHTML = html;
   if (k === 'stores') paintStoreSwitch();
@@ -3618,13 +3690,16 @@ function helpHTML() {
   const row = (icon, title, text) => `<div class="row-item px-0" style="align-items:flex-start"><span style="font-size:22px;flex:0 0 auto" aria-hidden="true">${icon}</span><div class="grow"><b style="font-size:14px">${title}</b><small class="d-block" style="font-size:12.5px;line-height:1.5;color:#6E6459">${text}</small></div></div>`;
   return `
     <div class="paper p-3 mb-3">
-      ${row('🕹️', '조이스틱 + A 버튼', '조이스틱을 끌면 내 캐릭터가 움직여요. A 버튼은 지금 서 있는 구역의 일을 바로 해요 — 패티 굽기, 감자튀김, 카운터 응대, 테이블 닦기.')}
+      ${row('🕹️', '조이스틱 + A 버튼', '조이스틱을 끌면 내 캐릭터가 움직여요. A 버튼은 지금 서 있는 구역의 일을 바로 해요. 화면을 톡 누르면 그 자리로 걸어가 바로 일해요.')}
+      ${row('🍽️', '직접 서빙하면 팁', '카운터에서 A를 누르면 쟁반을 들어요. 화살표가 뜬 손님에게 가져다주면 팁을 받고, 이어서 서빙할수록 팁이 커져요.')}
       ${row('🤖', 'AUTO', 'AUTO를 켜 두면 가장 급한 일을 찾아 계단으로 층을 오가며 알아서 일해요. 조이스틱을 건드리면 바로 수동으로 돌아와요.')}
       ${row('🏢', '1F / 2F', '1층은 창고·주방·키오스크·카운터, 2층은 넓은 홀 테이블·라운지·퇴식구예요. 오른쪽 위 1F/2F 버튼이나 계단으로 바꿔요.')}
     </div>
     <div class="paper p-3 mb-3">
       ${row('📺', '주문이 흘러가는 순서', '손님이 키오스크에서 주문하면 카운터 위 전광판에 ‘조리 #’가 뜨고, 다 만들면 ‘완료 #’로 넘어가요. 번호판을 세운 테이블을 찾아 서빙하면 매출이 잡혀요.')}
       ${row('📦👥', '점이 붙은 버튼', '아래 탭에 점이 붙으면 채울 것이 있다는 뜻이에요 — 재고 부족(📦), 직원 부족(👥), 새 지점 조건 달성(🏪). 왼쪽 위 안내 핀을 누르면 바로 그 화면이 열려요.')}
+      ${row('🌟', '오늘의 목표와 별', '매일 목표 세 개가 나와요. 자정에 해낸 만큼 별을 받고, 별이 모이면 가게 등급이 올라 매출이 늘어요.')}
+      ${row('🛠️', '매장 설비', '번 돈으로 서빙 카트, 키오스크, 식기세척기 같은 설비를 들여요. 손님을 덜 놓쳐서 평판이 올라가요.')}
       ${row('⭐', '평판', '화면 위 평판 막대가 손님 수와 새 지점 조건을 좌우해요. 손님을 오래 기다리게 하거나 자리를 못 치우면 줄고, 주문을 잘 해내면 올라가요.')}
     </div>
     <p class="muted mb-0" style="font-size:12.5px;line-height:1.5">영업은 멈추지 않고 24시간 돌아가요. 가만히 둬도 점장·부점장·매니저·알바 AI가 매장을 굴려요. 사장님은 급한 곳만 도와주면 돼요.</p>`;
@@ -3651,11 +3726,12 @@ function growthHTML() {
 }
 function paintBossChrome() {
   const dock = $('.game-dock');
-  if (dock) dock.querySelectorAll('[data-k="stock"],[data-k="staff"],[data-k="stores"]').forEach(b => {
+  if (dock) dock.querySelectorAll('[data-k="stock"],[data-k="staff"],[data-k="stores"],[data-k="fac"]').forEach(b => {
     let dot = b.querySelector('.dot');
     let on = false;
     if (b.dataset.k === 'stock') on = DATA.ingredients.some(i => (state.stock[i.id] || 0) < 150);
     if (b.dataset.k === 'staff') on = staffOfStore((viewedStore() || {}).n).length < 2;
+    if (b.dataset.k === 'fac') on = FACS.some(f => facLv(f.k) < FAC_MAX && state.cash >= facCost(f.k) * 1.6);
     if (b.dataset.k === 'stores') on = !!nextStore() && storeReady(nextStore());
     if (on && !dot) { dot = document.createElement('span'); dot.className = 'dot'; b.appendChild(dot); }
     if (!on && dot) dot.remove();
@@ -3751,7 +3827,7 @@ function resetGame() {
   if (shift && shift.timer) clearInterval(shift.timer);
   if (guest && guest.scene) { guest.scene.stop(); guest.scene = null; guest.canvasEl = null; }
   shift = null; W = null;
-  resetLive();
+  resetLive(); evNow = null;
   clearInterval(kitchenT);
   try { localStorage.removeItem(KEY); } catch (e) {}
   state = freshState();
@@ -3763,7 +3839,7 @@ function resetGame() {
   save();
   paintQuestBadge();
   Sound.pop();
-  toast('가게를 처음 상태로 되돌렸이요');
+  toast('가게를 처음 상태로 되돌렸어요');
   if (current === 'boss') RENDER.boss(); else go('boss');
   /* 새 게임: 권역과 1호점을 다시 고를 수 있게 열어 준다 (그냥 닫아도 추천값으로 시작) */
   setTimeout(() => openRegionSheet(true), 420);
@@ -4285,7 +4361,7 @@ function paintRoom(g, t, isDT) {
   g.fillText('2F', 340, 104);
 }
 
-function drawTable(g, x, y, t, dirty, big) {
+function drawTable(g, x, y, t, dirty, big, busy) {
   const s = big ? 1.25 : 1;
   const w = 14 * s, h = 5 * s;
   /* 그림자 */
@@ -4303,11 +4379,18 @@ function drawTable(g, x, y, t, dirty, big) {
   g.fillStyle = '#D9A461'; rr(g, x - w, y - 18 * s, w * 2, 7 * s, 2.4 * s); g.fill();
   g.fillStyle = '#F0C88C'; g.fillRect(x - w + 1, y - 18 * s, w * 2 - 2, 2 * s);
   g.strokeStyle = 'rgba(90,55,32,.55)'; g.lineWidth = .8; rr(g, x - w, y - 18 * s, w * 2, 7 * s, 2.4 * s); g.stroke();
+  if (facLv('seat')) {   /* 푹신한 의자를 들이면 등받이 색이 바뀐다 */
+    g.fillStyle = facLv('seat') >= 4 ? '#3F7D45' : '#C8493A';
+    rr(g, x - w - 6 * s, y - 13 * s, 5 * s, 8 * s, 2 * s); g.fill(); rr(g, x + w + 1 * s, y - 13 * s, 5 * s, 8 * s, 2 * s); g.fill();
+  }
+  if (!dirty && !busy) return;   /* 빈 자리는 깨끗하게 비워 둔다 */
   /* 트레이 */
   g.fillStyle = '#F7F3E8'; g.beginPath(); g.ellipse(x, y - 20 * s, 10 * s, 2.6 * s, 0, 0, 7); g.fill();
   if (dirty) {
-    g.fillStyle = 'rgba(120,90,60,.6)';
-    for (let i = 0; i < 5; i++) g.fillRect(x - 7 * s + i * 3.4 * s, y - 21 * s - (i % 2), 1.8 * s, 1.3 * s);
+    g.fillStyle = 'rgba(120,90,60,.75)';
+    for (let i = 0; i < 5; i++) g.fillRect(x - 7 * s + i * 3.4 * s, y - 21 * s - (i % 2), 2 * s, 1.5 * s);
+    g.fillStyle = '#E9E3D4'; g.beginPath(); g.arc(x + 4 * s, y - 22 * s, 2.2 * s, 0, 7); g.fill();
+    g.fillStyle = '#D93A2B'; g.fillRect(x - 4 * s, y - 23.4 * s, 3 * s, 2.4 * s);
   } else {
     g.fillStyle = '#E7A955'; g.beginPath(); g.arc(x - 3 * s, y - 22 * s, 2.4 * s, 0, 7); g.fill();
     g.fillStyle = '#6B3A22'; g.fillRect(x - 5.4 * s, y - 22.5 * s, 4.6 * s, 1.7 * s);
@@ -4317,6 +4400,55 @@ function drawTable(g, x, y, t, dirty, big) {
 }
 
 /* ---------- 1층: 카운터 · 키오스크 · 주방 · 창고 · DT ---------- */
+/* 창밖 하늘: 게임 속 시각을 따라 새벽·낮·노을·밤으로 바뀐다 */
+function skyOf(h) {
+  if (h == null) h = 21;
+  if (h < 5 || h >= 20) return { top: '#182641', low: '#4A6E9C', city: '#101C30', orb: 'rgba(255,255,255,.92)', y: 13, dark: true };
+  if (h < 7.5) return { top: '#5B6FA8', low: '#F6B48E', city: '#3B3F63', orb: '#FFE0A8', y: 30, dark: true };
+  if (h < 17) return { top: '#6DB7EE', low: '#D6EEFB', city: '#7C93AC', orb: '#FFE27A', y: 13 + Math.abs(h - 12.5) * 1.6, dark: false };
+  return { top: '#56528F', low: '#F28A5B', city: '#33294A', orb: '#FFC36B', y: 28, dark: true };
+}
+/* 들여놓은 설비는 매장에 그대로 보인다 */
+function paintFacility1(g, t) {
+  const sign = facLv('sign'), kiosk = facLv('kiosk'), clean = facLv('clean'), serve = facLv('serve');
+  if (sign) {
+    const col = ['#FF7A6B', '#FFD469', '#8FE3B0', '#7FC8FF'], n = 9 + sign * 3;
+    g.strokeStyle = 'rgba(60,45,35,.55)'; g.lineWidth = .8; g.beginPath();
+    for (let i = 0; i <= 60; i++) { const x = i * SHOP_W / 60, y = 84 + Math.sin(i / 60 * Math.PI * 6) * 3; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.stroke();
+    for (let i = 0; i < n; i++) {
+      const x = (i + .5) * SHOP_W / n, y = 87 + Math.sin(x / SHOP_W * Math.PI * 6) * 3;
+      g.globalAlpha = .55 + .45 * Math.sin(t * 3 + i * 1.9); g.fillStyle = col[i % 4];
+      g.beginPath(); g.arc(x, y, 2.3, 0, 7); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+  if (kiosk) {
+    const x = 128;
+    g.fillStyle = '#3A3F4A'; rr(g, x - 13, 240, 26, 54, 4); g.fill();
+    g.fillStyle = kiosk >= 3 ? '#2E9E6B' : '#2F6FD0'; g.fillRect(x - 10, 247, 20, 24);
+    g.fillStyle = '#EAF6FF'; g.font = 'bold 5px "Pretendard",sans-serif'; g.textAlign = 'center';
+    g.fillText('빠른 주문', x, 258); g.fillText(kiosk >= 3 ? '얼굴 결제' : '카드', x, 266);
+  }
+  if (serve >= 3) {
+    const x = 190 + Math.sin(t * .55) * 118, d = Math.cos(t * .55) > 0 ? 1 : -1;
+    g.fillStyle = 'rgba(0,0,0,.16)'; g.beginPath(); g.ellipse(x, 331, 9, 2.6, 0, 0, 7); g.fill();
+    g.fillStyle = '#F4F6F8'; rr(g, x - 7, 306, 14, 24, 4); g.fill();
+    g.strokeStyle = '#2A2420'; g.lineWidth = 1; rr(g, x - 7, 306, 14, 24, 4); g.stroke();
+    g.fillStyle = '#22303C'; rr(g, x - 5, 309, 10, 6, 2); g.fill();
+    g.fillStyle = '#8FE3FF'; g.fillRect(x - 3 + d, 311, 1.6, 2); g.fillRect(x + 1.6 + d, 311, 1.6, 2);
+    g.fillStyle = '#E7A955'; g.beginPath(); g.arc(x - 2, 320, 2.2, Math.PI, 0); g.fill(); g.fillStyle = '#D93A2B'; g.fillRect(x + 2, 317.6, 2.4, 3);
+  }
+  if (clean) robotVac(g, 60 + ((t * 16) % 250), 388, t);
+}
+function paintFacility2(g, t) {
+  if (facLv('clean') >= 3) robotVac(g, 300 - ((t * 14) % 250), 300, t);
+}
+function robotVac(g, x, y, t) {
+  g.fillStyle = 'rgba(0,0,0,.18)'; g.beginPath(); g.ellipse(x, y + 2, 8, 2.6, 0, 0, 7); g.fill();
+  g.fillStyle = '#39424D'; g.beginPath(); g.ellipse(x, y - 1, 7.4, 3.6, 0, 0, 7); g.fill();
+  g.fillStyle = Math.sin(t * 5) > 0 ? '#8FE3B0' : '#4E9E72'; g.fillRect(x - 1, y - 2.6, 2, 1.4);
+}
 function paintFloor1(g, t, isDT) {
   /* 벽 */
   g.fillStyle = '#F6EEDD'; g.fillRect(0, 0, SHOP_W, SHOP_H);
@@ -4343,13 +4475,14 @@ function paintFloor1(g, t, isDT) {
   const wx = 14, wy = 16, ww = 78, wh = 58;
   g.save(); g.beginPath(); rr(g, wx, wy, ww, wh, 4); g.clip();
   const night = g.createLinearGradient(0, wy, 0, wy + wh);
-  night.addColorStop(0, '#182641'); night.addColorStop(1, '#4A6E9C');
+  const sky = skyOf(SHOP.hour);
+  night.addColorStop(0, sky.top); night.addColorStop(1, sky.low);
   g.fillStyle = night; g.fillRect(wx, wy, ww, wh);
-  g.fillStyle = '#101C30';
+  g.fillStyle = sky.city;
   for (let i = 0; i < 9; i++) { const bh = 9 + ((i * 7) % 18); g.fillRect(wx + 4 + i * 8, wy + wh - bh, 6, bh); }
-  g.fillStyle = 'rgba(245,184,46,.9)';
+  g.fillStyle = sky.dark ? 'rgba(245,184,46,.9)' : 'rgba(255,255,255,.35)';
   for (let i = 0; i < 16; i++) if ((i * 3) % 4) g.fillRect(wx + 5 + (i * 5) % 66, wy + wh - 8 - (i * 9) % 26, 1.5, 2);
-  g.fillStyle = 'rgba(255,255,255,.92)'; g.beginPath(); g.arc(wx + 62, wy + 13, 5, 0, 7); g.fill();
+  g.fillStyle = sky.orb; g.beginPath(); g.arc(wx + 62, wy + sky.y, sky.dark ? 5 : 6.5, 0, 7); g.fill();
   g.restore();
   g.strokeStyle = '#2A2420'; g.lineWidth = 2.4; rr(g, wx, wy, ww, wh, 4); g.stroke();
   g.beginPath(); g.moveTo(wx + ww / 2, wy); g.lineTo(wx + ww / 2, wy + wh); g.stroke();
@@ -4472,7 +4605,8 @@ function paintFloor1(g, t, isDT) {
   g.fillStyle = '#2A2420'; g.font = 'bold 9px "Pretendard",sans-serif'; g.textAlign = 'center'; g.fillText('🗑', 309, 340);
   g.font = 'bold 5.5px "Pretendard",sans-serif'; g.fillText('트레이', 309, 306);
   /* 1층 테이블 */
-  SHOP.tables.filter(tb => tb.f === 1).forEach(tb => drawTable(g, tb.x, tb.y, t, tb.dirty, true));
+  (SHOP.view || SHOP.tables).filter(tb => tb.f === 1).forEach(tb => drawTable(g, tb.x, tb.y, t, tb.dirty, true, tb.busy));
+  paintFacility1(g, t);
   /* 화분 */
   g.fillStyle = '#8A5E33'; g.fillRect(348, 352, 8, 12);
   g.fillStyle = '#4F8E33'; g.beginPath(); g.arc(352, 344, 11, 0, 7); g.fill();
@@ -4486,12 +4620,12 @@ function paintFloor1(g, t, isDT) {
     g.fillStyle = '#2A2420'; g.font = 'bold 6px "Pretendard",sans-serif'; g.textAlign = 'center'; g.fillText('DRIVE-THRU 창구', 317, 407);
   }
   /* 벽 시계 */
-  const hh = 9, mm = 41;
-  g.fillStyle = '#FFFDF7'; g.beginPath(); g.arc(212, 34, 13, 0, 7); g.fill();
+  const hNow = SHOP.hour == null ? 9.7 : SHOP.hour, hh = Math.floor(hNow) % 12, mm = Math.floor((hNow % 1) * 60);
+  g.fillStyle = '#FFFDF7'; g.beginPath(); g.arc(300, 66, 11, 0, 7); g.fill();
   g.strokeStyle = '#2A2420'; g.lineWidth = 2; g.stroke();
   g.strokeStyle = '#2A2420'; g.lineWidth = 1.4;
-  g.beginPath(); g.moveTo(212, 34); g.lineTo(212 + Math.cos((hh + mm / 60) * Math.PI / 6 - Math.PI / 2) * 6, 34 + Math.sin((hh + mm / 60) * Math.PI / 6 - Math.PI / 2) * 6); g.stroke();
-  g.beginPath(); g.moveTo(212, 34); g.lineTo(212 + Math.cos(mm * Math.PI / 30 - Math.PI / 2) * 9, 34 + Math.sin(mm * Math.PI / 30 - Math.PI / 2) * 9); g.stroke();
+  g.beginPath(); g.moveTo(300, 66); g.lineTo(300 + Math.cos((hh + mm / 60) * Math.PI / 6 - Math.PI / 2) * 5, 66 + Math.sin((hh + mm / 60) * Math.PI / 6 - Math.PI / 2) * 5); g.stroke();
+  g.beginPath(); g.moveTo(300, 66); g.lineTo(300 + Math.cos(mm * Math.PI / 30 - Math.PI / 2) * 7.5, 66 + Math.sin(mm * Math.PI / 30 - Math.PI / 2) * 7.5); g.stroke();
 }
 
 /* ---------- 2층: 넓은 홀 · 테이블 10개 · 퇴식구 · 화장실 ---------- */
@@ -4534,10 +4668,11 @@ function paintFloor2(g, t) {
   [[12, 58], [298, 58]].forEach(([wx, ww]) => {
     g.save(); g.beginPath(); rr(g, wx, 60, ww, 30, 4); g.clip();
     const night = g.createLinearGradient(0, 60, 0, 90);
-    night.addColorStop(0, '#182641'); night.addColorStop(1, '#48688F');
+    const sky = skyOf(SHOP.hour);
+    night.addColorStop(0, sky.top); night.addColorStop(1, sky.low);
     g.fillStyle = night; g.fillRect(wx, 60, ww, 30);
-    g.fillStyle = 'rgba(245,184,46,.9)'; for (let i = 0; i < 10; i++) g.fillRect(wx + 3 + i * 6, 74 + (i * 5) % 12, 1.6, 2);
-    g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(wx + ww - 10, 70, 4, 0, 7); g.fill();
+    g.fillStyle = sky.dark ? 'rgba(245,184,46,.9)' : 'rgba(255,255,255,.4)'; for (let i = 0; i < 10; i++) g.fillRect(wx + 3 + i * 6, 74 + (i * 5) % 12, 1.6, 2);
+    g.fillStyle = sky.orb; g.beginPath(); g.arc(wx + ww - 10, 70, 4, 0, 7); g.fill();
     g.restore();
     g.strokeStyle = '#2A2420'; g.lineWidth = 2; rr(g, wx, 60, ww, 30, 4); g.stroke();
   });
@@ -4569,7 +4704,8 @@ function paintFloor2(g, t) {
   g.fillStyle = 'rgba(42,36,32,.7)'; g.font = 'bold 8px "Pretendard",sans-serif'; g.textAlign = 'center'; g.fillText('1F ↓', 342, 126);
   g.restore();
   /* 테이블 10개 */
-  SHOP.tables.filter(tb => tb.f === 2).forEach(tb => drawTable(g, tb.x, tb.y, t, tb.dirty, true));
+  (SHOP.view || SHOP.tables).filter(tb => tb.f === 2).forEach(tb => drawTable(g, tb.x, tb.y, t, tb.dirty, true, tb.busy));
+  paintFacility2(g, t);
   /* 퇴식구 */
   g.fillStyle = '#8A8F98'; rr(g, 8, 360, 46, 30, 4); g.fill();
   g.fillStyle = '#B8BEC7'; rr(g, 8, 360, 46, 7, 4); g.fill();
@@ -4703,6 +4839,7 @@ function makeShopScene(canvas, res, opts) {
     floor: typeof UIsel.floor === 'string' ? document.querySelector(UIsel.floor) : UIsel.floor
   };
   if (opts && opts.viewFloor) SHOP.viewFloor = opts.viewFloor;
+  const fServe = facLv('serve'), fKiosk = facLv('kiosk'), fClean = facLv('clean'), fSeat = facLv('seat'), fPrep = facLv('prep');
 
   function paintFloorButtons() {
     if (!UI.floor) return;
@@ -4719,14 +4856,16 @@ function makeShopScene(canvas, res, opts) {
   let raf = 0, stopped = false, paused = false, last = 0, time = 0;
   const cooks = [], stocks = [], servers = [], cleaners = [], customers = [], fx = [];
   const tables = SHOP.tables.map(p => ({ ...p, taken: false, dirty: false, seat: null }));
+  const mgrs = [];
+  function seatStaff() {
   staffOfStore(storeN).forEach((s, i) => {
     const r = roleOf(s);
     const st = TEAM_STYLE[r.team] || TEAM_STYLE.burger;
     const base = {
-      icon: r.icon, role: r.key, team: r.team, x: 120, y: FLOOR_Y(1), floor: 1, walk: false, phase: Math.random() * 6,
+      sid: s.id, icon: r.icon, role: r.key, team: r.team, x: 120, y: FLOOR_Y(1), floor: 1, walk: false, phase: Math.random() * 6,
       skin: SKINS[i % SKINS.length], hair: HAIRS[i % HAIRS.length], shirt: st.shirt, apron: st.apron,
       hat: st.hat, cap: st.cap, seed: i * 1.7, state: 'idle', timer: Math.random() * 2, cook: 0, carry: null, smoke: 0,
-      lv: s.lv || 1, spdMul: 1 + 0.05 * ((s.lv || 1) - 1)
+      lv: s.lv || 1, spdMul: (1 + 0.05 * ((s.lv || 1) - 1)) * (r.team === 'burger' ? 1 + fPrep * 0.08 : r.team === 'stock' ? 1 : r.key === 'clean' ? 1 + fClean * 0.14 : 1 + fServe * 0.14)
     };
     if (r.team === 'burger') { base.x = 118 + (cooks.length % 4) * 20; cooks.push(base); }
     else if (r.team === 'stock') { base.x = 66 + (stocks.length % 3) * 14; stocks.push(base); }
@@ -4734,7 +4873,6 @@ function makeShopScene(canvas, res, opts) {
     else { base.x = 206 + (servers.length % 4) * 16; servers.push(base); }
   });
   /* 점포 관리진(점장·부점장·매니저)은 매장을 순찰하며 현장을 지휘한다 */
-  const mgrs = [];
   managersOfStore(storeN).forEach((m, i) => {
     const r = roleOf(m);
     mgrs.push({
@@ -4745,6 +4883,8 @@ function makeShopScene(canvas, res, opts) {
       lv: m.lv || 1, spdMul: 1 + 0.05 * ((m.lv || 1) - 1)
     });
   });
+  }
+  seatStaff();
   let spawnAt = 1.2, spawned = 0, served = 0, counterStock = 0, pending = 0, restock = 0;
   const RUN_MS = (opts && opts.runMs) || 3400, START_H = (opts && opts.startHour != null) ? opts.startHour : 10, SPAN_H = (opts && opts.hours) || 16;
   const dowName = () => ['월', '화', '수', '목', '금', '토', '일'][(state.day - 1) % 7];
@@ -4777,7 +4917,7 @@ function makeShopScene(canvas, res, opts) {
   function moveTo(p, tx, ty, speed, dt) {
     const sp = speed * (p.spdMul || 1);
     const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy);
-    if (d < 1.2) { p.x = tx; p.y = ty; p.walk = false; return true; }
+    if (d <= Math.max(1.2, sp * dt)) { p.x = tx; p.y = ty; p.walk = false; return true; }
     p.x += dx / d * sp * dt; p.y += dy / d * sp * dt;
     p.walk = true; p.phase += dt * 11;
     return false;
@@ -4978,7 +5118,7 @@ function makeShopScene(canvas, res, opts) {
     kiosk.popup = { no: kiosk.no, menu: st0.name, price: st0.price, t: 0 };
     fx.push({ kind: 'ticket', x: 180, y: FLOOR_Y(1) - 30, t: 0, target: 132 });
     if (st0.price) fx.push({ kind: 'money', x: 200, y: FLOOR_Y(1) - 42, txt: '+' + won(st0.price), t: 0 });
-    pending++; Sound.order();
+    Sound.order();
     c.tent = kiosk.no;
     if (c.take) fx.push({ kind: 'bubble', x: c.x, y: c.y - 30, txt: '🛍️ 포장이요', t: 0, color: '#EAF4E6' });
     if (free) {
@@ -4986,7 +5126,7 @@ function makeShopScene(canvas, res, opts) {
       c.seat = free;
       c.state = 'toseat'; c.targetFloor = free.f; c.targetX = free.x - 9; c.targetY = free.y - 2;
     } else {
-      c.stand = true;
+      c.stand = true; c.targetFloor = 1;
       c.state = 'seatwait'; c.timer = 0;
     }
     return 'ok';
@@ -5015,6 +5155,43 @@ function makeShopScene(canvas, res, opts) {
     { id: 'toilet', icon: '🚻', label: '화장실 청소', floor: 2, x0: 0, x1: 92 }
   ];
   const zoneAt = p => (p ? ZONES.find(z => z.floor === p.floor && p.x >= z.x0 && p.x < z.x1) : null);
+  /* ---- 사장님 직접 서빙: 카운터에서 쟁반을 들고 기다리는 손님에게 가져다준다 ---- */
+  let combo = 0, comboT = 0;
+  const trayMax = () => 1 + (fServe >= 2 ? 1 : 0) + (fServe >= 4 ? 1 : 0);
+  function pickTray() {
+    if (!me || (me.tray && me.tray.length) || counterStock < 1) return false;
+    const busy = new Set(servers.filter(p => p.state === 'deliver').map(p => p.target));
+    const list = customers.filter(c => c.state === 'seatwait' && !busy.has(c)).sort((x, y) => y.timer - x.timer)
+      .slice(0, Math.min(trayMax(), counterStock));
+    if (!list.length) return false;
+    list.forEach(c => { c.mine = true; c.timer = Math.max(0, c.timer - 4); });
+    me.tray = list; counterStock -= list.length; me.carry = 'tray';
+    Sound.tap(4);
+    fx.push({ kind: 'bubble', x: me.x, y: me.y - 30, txt: list.length > 1 ? `쟁반 ${list.length}개 출발!` : '쟁반 출발!', t: 0, color: '#FFF2CC' });
+    return true;
+  }
+  function stepTray(dt) {
+    if (comboT > 0) { comboT -= dt; if (comboT <= 0) combo = 0; }
+    if (!me || !me.tray) return;
+    me.tray = me.tray.filter(c => {
+      if (c.state !== 'seatwait') { c.mine = false; counterStock++; return false; }
+      if (c.floor !== me.floor || Math.abs(c.x - me.x) > 17) return true;
+      const wait = c.timer, manual = !me.auto;
+      c.mine = false; c.tent = 0; if (c.seat) c.seat.no = 0;
+      if (c.stand) { c.state = 'leave'; c.targetX = SHOP.door.x; } else { c.state = 'eat'; c.timer = 0; }
+      doneNo++; served++;
+      combo = manual ? combo + 1 : 0; comboT = 11;
+      const tip = manual ? Math.round((900 + 1600 * clamp(1 - wait / 19, 0, 1)) * Math.min(3, 1 + (combo - 1) * 0.2) / 100) * 100 : 0;
+      fx.push({ kind: 'spark', x: c.x, y: c.y - 16, t: 0 });
+      fx.push({ kind: 'heart', x: c.x, y: c.y - 20, t: 0 });
+      if (tip) fx.push({ kind: 'money', x: c.x, y: c.y - 34, txt: `팁 +${won(tip)}${combo > 1 ? ` · ${combo}연속` : ''}`, t: 0 });
+      if (combo > 1 && combo % 5 === 0) Sound.fanfare(); else Sound.perfect();
+      if (opts && opts.onMyServe) opts.onMyServe(tip, combo);
+      return false;
+    });
+    if (!me.tray.length) { me.tray = null; me.carry = null; }
+  }
+  const trayTarget = () => (me && me.tray && me.tray.length ? me.tray.slice().sort((a, b) => ((a.floor !== me.floor) - (b.floor !== me.floor)) || Math.abs(a.x - me.x) - Math.abs(b.x - me.x))[0] : null);
   /* 구역에서 직접 하는 일: 구운 패티·튀김을 카운터로, 박스 정리, 테이블·화장실 청소 */
   function zoneAction(id) {
     if (!me) return;
@@ -5023,6 +5200,8 @@ function makeShopScene(canvas, res, opts) {
       counterStock++; Sound.tap(2);
       fx.push({ kind: 'spark', x: me.x, y: me.y - 14, t: 0 });
       bub(id === 'grill' ? '패티 하나 구웠어요' : '감자튀김 건졌어요');
+    } else if (id === 'counter' && liveMode && pickTray()) {
+      /* 쟁반을 들었다 */
     } else if (id === 'counter') {
       if (pending > 0) { pending--; counterStock++; Sound.pop(); bub('주문 접수 완료 🙋', '#EAF4E6'); }
       else bub('지금은 받을 주문이 없어요', '#F2EFE6');
@@ -5049,7 +5228,10 @@ function makeShopScene(canvas, res, opts) {
     if (aBtn) {
       aBtn.disabled = !z;
       const sub = aBtn.querySelector('small');
-      if (sub) sub.textContent = z ? z.label : '작업대 앞으로';
+      const wait = liveMode && z && z.id === 'counter' && !me.tray && counterStock > 0 && customers.some(c => c.state === 'seatwait');
+      const txt = me.tray ? '손님에게 가기' : wait ? '쟁반 들기' : z ? z.label : '작업대 앞으로';
+      if (sub && sub.textContent !== txt) sub.textContent = txt;
+      aBtn.classList.toggle('hot', !!wait);
     }
     if (key === lastZoneKey) return;
     lastZoneKey = key;
@@ -5173,7 +5355,10 @@ function makeShopScene(canvas, res, opts) {
         me.auto = false; me.keys = {};
         if (me.syncAuto) me.syncAuto();
         if (opts && opts.onAuto) opts.onAuto(false);
-        me.target = { floor: py < 172 ? 2 : 1, x: Math.max(18, Math.min(SHOP_W - 26, px)) };
+        const stair = px > 312 && py < 330;
+        const near = liveMode ? customers.filter(c => c.mine && c.floor === SHOP.viewFloor).sort((a, b) => Math.hypot(a.x - px, a.y - py) - Math.hypot(b.x - px, b.y - py))[0] : null;
+        if (stair) { me.wantFloor = me.floor === 1 ? 2 : 1; me.target = null; }
+        else me.target = { floor: SHOP.viewFloor, x: near && Math.hypot(near.x - px, near.y - 10 - py) < 40 ? near.x : Math.max(18, Math.min(SHOP_W - 26, px)), work: true };
         me.nextTxt = '';
         Sound.ui();
       }
@@ -5200,8 +5385,11 @@ function makeShopScene(canvas, res, opts) {
   }
   /* AUTO가 알아서 찾는 일감: 급한 순서대로 (더러운 테이블 → 박스 → 주문·조리 → 순찰) */
   function autoSpot() {
+    const tt = trayTarget();
+    if (tt) return { floor: tt.floor, x: clamp(tt.x, 18, SHOP_W - 26), y: undefined, txt: '서빙 중 🍽️' };
     const dirty = tables.filter(tb => tb.dirty).sort((a, b) => (b.f === (me ? me.floor : 1)) - (a.f === (me ? me.floor : 1)));
     if (dirty.length) { const tb = dirty[0]; return { floor: tb.f, x: tb.x - 8, y: tb.y - 2, txt: '테이블 닦는 중 🧽' }; }
+    if (liveMode && counterStock > 0 && customers.some(c => c.state === 'seatwait' && c.timer > 7)) return { floor: 1, x: 236, txt: '쟁반 챙기는 중 🍽️' };
     if (dockBox > 0) return { floor: 1, x: 58, txt: '박스 정리 중 📦' };
     if (pending > 0 || counterStock === 0) return { floor: 1, x: 132, txt: '주방 돕는 중 🍔' };
     if (customers.some(c => c.state === 'kiosk' || c.state === 'toqueue')) return { floor: 1, x: 232, txt: '카운터 응대 중 🧾' };
@@ -5211,13 +5399,13 @@ function makeShopScene(canvas, res, opts) {
     if (!z) return false;
     if (z.id === 'table' || z.id === 'hall') return tables.some(tb => tb.dirty);
     if (z.id === 'warehouse') return dockBox > 0;
-    if (z.id === 'counter') return pending > 0;
+    if (z.id === 'counter') return !me.tray && (pending > 0 || (liveMode && counterStock > 0 && customers.some(c => c.state === 'seatwait')));
     if (z.id === 'grill' || z.id === 'fryer') return counterStock < 1 || pending > 0;
     return false;
   }
   function stepMe(dt) {
     if (!me) return;
-    const sp = 62 * (me.speed || 1), k = me.keys || {}, joy = me.joy;
+    const sp = (me.auto ? 62 : 96) * (me.speed || 1), k = me.keys || {}, joy = me.joy;
     const jx = joy ? joy.x : 0, jy = joy ? joy.y : 0;
     const input = !!(k.left || k.right || k.up || k.down || Math.abs(jx) > 0.22 || Math.abs(jy) > 0.55);
     if (input) { me.target = null; if (me.auto) { me.auto = false; if (me.syncAuto) me.syncAuto(); if (opts && opts.onAuto) opts.onAuto(false); } }
@@ -5239,7 +5427,9 @@ function makeShopScene(canvas, res, opts) {
     } else if (me.target) {
       if (goTo(me, me.target.floor, me.target.x, sp, dt, me.target.y)) {
         const txt = me.nextTxt || meZone();
-        fx.push({ kind: 'bubble', x: me.x, y: me.y - 30, txt, t: 0, color: '#FFF2CC' });
+        const tapped = me.target.work && !me.tray;
+        if (tapped) { const z = zoneAt(me); if (z) zoneAction(z.id); }
+        else if (!me.tray) fx.push({ kind: 'bubble', x: me.x, y: me.y - 30, txt, t: 0, color: '#FFF2CC' });
         if (Math.random() < 0.5) Sound.pop();
         me.target = null; me.nextTxt = '';
         me.waitT = me.auto ? rand(1.0, 2.0) / (me.speed || 1) : 1.2;
@@ -5306,7 +5496,7 @@ function makeShopScene(canvas, res, opts) {
   }
 
   function step(dt, t) {
-    if (me) { stepMe(dt); stepZone(); }
+    if (me) { stepMe(dt); stepTray(dt); stepZone(); }
     time = t;
     if (!liveMode && spawned < total && t >= spawnAt) {
       spawn(); spawned++;
@@ -5335,7 +5525,7 @@ function makeShopScene(canvas, res, opts) {
       } else if (p.state === 'togrill') {
         if (moveTo(p, p.target, FLOOR_Y(1), 66, dt)) { p.state = 'cook'; p.cook = 0.001; p.target = p.x; Sound.tap(2); }
       } else if (p.state === 'cook') {
-        p.cook = Math.min(1, p.cook + dt / 0.8);
+        p.cook = Math.min(1, p.cook + dt / 0.8 * (1 + fPrep * 0.12));
         p.smoke += dt;
         if (p.cook >= 1) {
           p.state = 'tocounter'; p.cook = 0; p.carry = 'burger'; pending++; p.target = 210 + (i % 3) * 14;
@@ -5387,7 +5577,7 @@ function makeShopScene(canvas, res, opts) {
       if (p.state === 'idle') {
         p.timer -= dt;
         const who = customers.filter(c => c.state === 'seatwait').sort((x, y) => y.timer - x.timer)[0];
-        if (binLoad >= 3 && p.timer <= 0) { p.state = 'tobin'; p.timer = 0; }
+        if (binLoad >= 3 + fClean * 2 && p.timer <= 0) { p.state = 'tobin'; p.timer = 0; }
         else if (who && counterStock > 0 && p.timer <= 0) { p.state = 'deliver'; p.target = who; p.carry = 'tray'; }
         else if (p.timer <= 0 && (hourAt(time) >= 1 && hourAt(time) < 5) && Math.random() < 0.35) { p.state = 'towash'; p.timer = 0; }
         else if (p.timer <= 0) {
@@ -5437,7 +5627,7 @@ function makeShopScene(canvas, res, opts) {
       } else if (p.state === 'scrub') {
         p.timer += dt;
         if (Math.random() < dt * 6) fx.push({ kind: 'spark', x: p.x + rand(-8, 8), y: FLOOR_Y(p.target.f) - 12, t: 0 });
-        if (p.timer > 0.9) {
+        if (p.timer > 0.9 / (1 + fClean * 0.25)) {
           p.target.dirty = false; p.target.claimed = false; p.carry = null;
           fx.push({ kind: 'txt', x: p.x, y: FLOOR_Y(p.target.f) - 28, txt: '테이블 정리!', t: 0, color: '#DCE7FF' });
           Sound.pop(); p.state = 'back';
@@ -5462,7 +5652,7 @@ function makeShopScene(canvas, res, opts) {
       } else if (p.state === 'clean') {
         p.timer += dt;
         if (Math.random() < dt * 8) fx.push({ kind: 'spark', x: p.x + rand(-8, 8), y: FLOOR_Y(p.target.f) - 12, t: 0 });
-        if (p.timer > 1.3) { p.target.dirty = false; p.target.claimed = false; p.carry = null; p.state = 'idle'; p.timer = 0.8; Sound.pop(); }
+        if (p.timer > 1.3 / (1 + fClean * 0.25)) { p.target.dirty = false; p.target.claimed = false; p.carry = null; p.state = 'idle'; p.timer = 0.8; Sound.pop(); }
       } else if (p.state === 'wander') {
         if (goTo(p, 1, p.target, 34, dt)) { p.state = 'idle'; p.timer = 1.5; }
       }
@@ -5485,7 +5675,7 @@ function makeShopScene(canvas, res, opts) {
         if (moveTo(c, 180, FLOOR_Y(1), 52, dt)) { c.state = 'kiosk'; c.timer = 0; kiosk.user = c; }
       } else if (c.state === 'kiosk') {
         c.timer += dt;
-        if (c.timer > 1.35) {
+        if (c.timer > 1.35 / (1 + fKiosk * 0.22)) {
           kiosk.user = null;
           const r = takeOrder(c);
           if (r === 'full') { c.state = 'toqueue'; c.timer = 0; c.retry = 0.8; }
@@ -5508,7 +5698,7 @@ function makeShopScene(canvas, res, opts) {
             if (opts && opts.onLost) opts.onLost('stock');
           }
         }
-        if (c.state === 'toqueue' && c.timer > 20) {
+        if (c.state === 'toqueue' && c.timer > 20 + fSeat * 3) {
           c.state = 'leave'; c.targetFloor = 1; c.targetX = SHOP.door.x;
           fx.push({ kind: 'bubble', x: c.x, y: c.y - 26, txt: '자리가 없어요 😢', t: 0, color: '#FDE9E6' });
           if (opts && opts.onLost) opts.onLost('cap');
@@ -5517,7 +5707,7 @@ function makeShopScene(canvas, res, opts) {
         if (goTo(c, c.targetFloor, c.targetX, 58, dt, c.targetY)) { c.state = 'seatwait'; c.timer = 0; }
       } else if (c.state === 'seatwait') {
         c.timer += dt;
-        if (c.timer > 16) { c.state = 'leave'; c.targetFloor = 1; c.targetX = SHOP.door.x; if (c.seat) { c.seat.taken = false; c.seat.dirty = true; c.seat = null; } c.tent = 0; if (opts && opts.onLost) opts.onLost('wait'); }
+        if (c.timer > 19 + fSeat * 4) { c.state = 'leave'; c.targetFloor = 1; c.targetX = SHOP.door.x; if (c.seat) { c.seat.taken = false; c.seat.dirty = true; c.seat = null; } c.tent = 0; if (opts && opts.onLost) opts.onLost('wait'); }
       } else if (c.state === 'eat') {
         c.timer += dt;
         if (Math.random() < dt * 1.4) fx.push({ kind: 'heart', x: c.x + rand(-4, 4), y: c.y - 18, t: 0 });
@@ -5551,6 +5741,10 @@ function makeShopScene(canvas, res, opts) {
 
   function draw(t) {
     g.clearRect(0, 0, SHOP_W, SHOP_H);
+    SHOP.hour = hourAt(time);
+    tables.forEach(tb => { tb.busy = false; });
+    customers.forEach(c => { if (c.seat && c.state === 'eat') c.seat.busy = true; });
+    SHOP.view = tables;
     if (SHOP.viewFloor === 2) paintFloor2(g, t); else paintFloor1(g, t, isDT);
     if (car && SHOP.viewFloor === 1) drawCar(g, car);
     if (dockBox > 0 && SHOP.viewFloor === 1) {
@@ -5610,7 +5804,15 @@ function makeShopScene(canvas, res, opts) {
         g.fillStyle = '#D93A2B'; g.font = 'bold 5px "Pretendard",sans-serif'; g.textAlign = 'center';
         g.fillText(String(p.tent).slice(-2), p.x + 12.5, by - 4);
       }
-      if (p.state === 'seatwait') paintBubble(g, p.x, p.y - 30, '🍔 기다려요', '#FFF2CC');
+      if (p.state === 'seatwait' && p.mine) {
+        const by = p.y - 34 - Math.abs(Math.sin(t * 5)) * 5;
+        g.fillStyle = '#F5B82E'; g.strokeStyle = '#2A2420'; g.lineWidth = 1.2;
+        g.beginPath(); g.moveTo(p.x - 7, by - 9); g.lineTo(p.x + 7, by - 9); g.lineTo(p.x, by + 2); g.closePath(); g.fill(); g.stroke();
+      } else if (p.state === 'seatwait') {
+        /* 오래 기다릴수록 말풍선이 붉어진다 */
+        const k = clamp(p.timer / (19 + fSeat * 4), 0, 1);
+        paintBubble(g, p.x, p.y - 30, k > .66 ? '언제 나와요?' : '기다려요', k > .66 ? '#FFC9BF' : k > .4 ? '#FFE3A8' : '#FFF2CC');
+      }
       if (p.state === 'eat') paintBubble(g, p.x, p.y - 30, '냠냠', '#EAF4E6');
       if (p.state === 'cook' && p.cook > 0.15) {
         for (let i = 0; i < 3; i++) {
@@ -5644,6 +5846,12 @@ function makeShopScene(canvas, res, opts) {
         g.globalAlpha = 1;
       }
     });
+    /* 들고 있는 쟁반의 주인이 다른 층에 있으면 계단을 가리킨다 */
+    const tt = trayTarget();
+    if (tt && tt.floor !== SHOP.viewFloor) {
+      const by = 104 - Math.abs(Math.sin(t * 5)) * 5;
+      paintBubble(g, 334, by, tt.floor === 2 ? '2층 손님 ↑' : '1층 손님 ↓', '#FFD469');
+    }
     /* 심야에는 매장 불을 낮춘다 */
     const hn = hourAt(time);
     if (hn >= 0 && hn < 6) { g.fillStyle = 'rgba(20,28,48,0.26)'; g.fillRect(0, 0, SHOP_W, SHOP_H); }
@@ -5705,8 +5913,8 @@ function makeShopScene(canvas, res, opts) {
       try {
         const dt = Math.min(0.05, (now - (last || now)) / 1000);
         last = now;
-        time += dt;
-        step(dt, time);
+        const n = liveMode ? liveSpeed() : 1;
+        for (let i = 0; i < n; i++) { time += dt; step(dt, time); }
         draw(time);
       } catch (err) { console.error(err); }
     } else { last = now; }
@@ -5723,7 +5931,20 @@ function makeShopScene(canvas, res, opts) {
     stop() { stopped = true; cancelAnimationFrame(raf); if (me && me.cleanup) me.cleanup(); },
     pause() { paused = true; },
     resume() { if (paused) { paused = false; last = performance.now(); } },
-    add() { if (!stopped && customers.length < 36) spawn(); }
+    add() { if (!stopped && customers.length < 36) spawn(); },
+    syncStaff() {
+      servers.forEach(p => { if (p.state === 'deliver') counterStock++; });
+      tables.forEach(tb => { tb.claimed = false; });
+      const old = new Map([...cooks, ...stocks, ...servers, ...cleaners].filter(p => !p.helper).map(p => [p.sid, p]));
+      [cooks, stocks, servers, cleaners].forEach(a => { a.length = 0; });
+      mgrs.length = 0; seatStaff();
+      [...cooks, ...stocks, ...servers, ...cleaners].forEach(p => { const o = old.get(p.sid); if (o) { p.x = o.x; p.y = FLOOR_Y(o.floor || 1); p.floor = o.floor || 1; if (p.team !== 'stock') p.state = p.team === 'burger' ? 'idle' : p.role === 'clean' ? 'wander' : 'back'; p.target = p.role === 'clean' ? 286 : 0; } });
+      helpers.forEach(h => { (h.team === 'burger' ? cooks : h.role === 'clean' ? cleaners : servers).push(h); });
+    },
+    /* 돌발 상황에서 쓰는 매장 상태 */
+    dirtyCount: () => tables.filter(tb => tb.dirty).length,
+    cleanAll() { tables.forEach(tb => { tb.dirty = false; tb.claimed = false; }); fx.push({ kind: 'txt', x: 180, y: 250, txt: '전 직원 대청소!', t: 0, color: '#DCE7FF' }); },
+    say(txt) { fx.push({ kind: 'bubble', x: 180, y: 236, txt, t: 0, color: '#FFF2CC' }); }
   };
 }
 
@@ -5762,7 +5983,7 @@ function makeLiveState() {
     hour: DAY_START_HOUR, target: 0, served: 0, orders: 0, burgers: 0, revenue: 0,
     lostCap: 0, lostStock: 0, mistakes: 0, perfect: 0, delivery: 0, sold: {},
     spawnCredit: 0, auto: state.autoHr !== false, log: [], last: 0, hrT: 0,
-    byStore: {}, bg: {}
+    byStore: {}, bg: {}, myServe: 0, tips: 0, bestCombo: 0, evDone: [], fx: {}
   };
 }
 function byStoreOf(n) {
@@ -5772,12 +5993,25 @@ function byStoreOf(n) {
 }
 function liveTarget() {
   const boost = state.hq.boost ? 1 + HQ.marketingPct / 100 : 1;
-  const demand = Math.max(1, Math.round(demandBase() * boost * storeMix().demand));
+  const demand = Math.max(1, Math.round(demandBase() * boost * storeMix().demand * (1 + facLv('sign') * 0.07) * dayFx('demand')));
   return Math.max(4, Math.min(demand, capacity()));
 }
-function saveSoon() { const now = Date.now(); if (now - liveSaveT < 1500) return; liveSaveT = now; save(); }
+/* 오늘 장사(시각·매출·목표 진행)도 저장해서, 앱을 닫았다 열어도 하루가 이어진다 */
+const LIVE_KEEP = ['hour', 'target', 'served', 'orders', 'burgers', 'revenue', 'lostCap', 'lostStock', 'mistakes', 'perfect', 'delivery', 'myServe', 'tips', 'bestCombo', 'sold', 'byStore', 'evDone', 'fx'];
+function keepLive() {
+  if (!live) return;
+  const o = { day: state.day };
+  LIVE_KEEP.forEach(k => { if (live[k] !== undefined) o[k] = live[k]; });
+  state.today = o;
+}
+function restoreLive() {
+  const o = state.today;
+  if (!live || !o || o.day !== state.day || !isFinite(o.hour) || o.hour < 0 || o.hour >= 24) return;
+  LIVE_KEEP.forEach(k => { if (o[k] !== undefined && o[k] !== null) live[k] = o[k]; });
+}
+function saveSoon() { const now = Date.now(); if (now - liveSaveT < 1500) return; liveSaveT = now; keepLive(); save(); }
 function initLive() {
-  if (!live) { live = makeLiveState(); live.target = liveTarget(); live.last = performance.now(); }
+  if (!live) { live = makeLiveState(); restoreLive(); live.target = liveTarget(); live.last = performance.now(); }
   if (!liveTimer) liveTimer = setInterval(tickLive, 200);
 }
 
@@ -5805,13 +6039,17 @@ function ensureLiveWrap() {
         <b class="num" id="bossRep">${Math.round(state.rep)}점</b>
         <span class="rp-bar" id="bossRepBar"><i style="width:${Math.max(0, Math.min(100, state.rep))}%"></i></span>
       </div>
+      <button class="hud-goals" type="button" data-act="panel" data-k="goal" id="hudGoals" aria-label="오늘의 목표"></button>
     </div>
     <div class="game-stage" id="bossStage">
       <canvas id="liveShop" data-fit="height" data-pad="1" role="img" aria-label="지점 매장에서 손님이 주문하고 직원이 서빙해요"></canvas>
       <div class="floor-switch" id="bossFloor" role="group" aria-label="층 선택">
         <button type="button" data-floor="1" aria-pressed="true">1F</button><button type="button" data-floor="2" aria-pressed="false">2F</button>
       </div>
+      <button class="speed-btn" type="button" id="bossSpeed" aria-label="진행 속도">1배속</button>
       <button class="guide-pin" type="button" id="bossGuide" hidden></button>
+      <div class="ev-card" id="bossEvent" role="alertdialog" aria-label="매장 소식" hidden></div>
+      <button class="day-card" type="button" id="bossDayCard" hidden></button>
       <div class="ticker" id="liveTicker" aria-live="polite"></div>
       <div class="game-pad" id="bossPad">
         <div class="pad-main" id="bossPadMain"></div>
@@ -5820,7 +6058,7 @@ function ensureLiveWrap() {
     </div>
     <div class="game-dock" id="bossDock">
       <button class="dock-btn" type="button" data-act="panel" data-k="stores"><span>🏪</span>지점·개점</button>
-      <button class="dock-btn" type="button" data-act="panel" data-k="hq"><span>🎁</span>지원</button>
+      <button class="dock-btn" type="button" data-act="panel" data-k="fac"><span>🛠️</span>설비</button>
       <button class="dock-btn" type="button" data-act="panel" data-k="stock"><span>📦</span>재고</button>
       <button class="dock-btn" type="button" data-act="panel" data-k="staff"><span>👥</span>직원</button>
       <button class="dock-btn" type="button" data-act="panel" data-k="more"><span>⋯</span>더보기</button>
@@ -5835,7 +6073,12 @@ function ensureLiveWrap() {
     if (e.target.closest('.gs-close') || e.target.id === 'bossSheet') closeBossSheet();
     const g = e.target.closest('#bossGuide');
     if (g && g.dataset.k) openBossSheet(g.dataset.k);
+    if (e.target.closest('#bossSpeed')) cycleSpeed();
+    const ev = e.target.closest('[data-ev]');
+    if (ev) answerEvent(+ev.dataset.ev);
+    if (e.target.closest('#bossDayCard')) hideDayCard();
   });
+  setTimeout(() => { paintSpeed(); paintGoals(); paintEvent(); }, 0);
   return liveWrap;
 }
 /* 지점 전환 셀렉터와 그 지점의 관리진·직원·매출 현황 */
@@ -5894,11 +6137,12 @@ function paintLive() {
   h.profit.textContent = (profit >= 0 ? '+' : '') + won(profit);
   h.profit.className = 'num ' + (profit >= 0 ? 'pos' : 'neg');
   const cashEl = document.getElementById('bossCash');
-  if (cashEl) { cashEl.textContent = won(state.cash); cashEl.className = 'num' + (state.cash < 0 ? ' neg' : ''); }
+  if (cashEl) { cashEl.textContent = won(state.cash); cashEl.className = 'hud-pill cash num' + (state.cash < 0 ? ' neg' : ''); }
   const repEl = document.getElementById('bossRep');
   if (repEl) repEl.textContent = `${Math.round(state.rep)}점`;
   const repBar = document.querySelector('#bossRepBar i');
   if (repBar) repBar.style.width = state.rep + '%';
+  paintGoals();
 }
 
 /* --- 주문 처리(결제 순간 현금·판매 수·평판이 바로 오른다) --- */
@@ -5941,7 +6185,7 @@ function liveOrder(storeN) {
   const ss = [...seasonSides(), ...seasonDrinks()];
   if (ss.length && Math.random() < 0.22) { const sm = pick(ss); total += state.prices[sm.id] || sm.price; }
   if (staffOfStore(sn).some(s2 => roleOf(s2).key === 'delivery') && Math.random() < 0.12) { live.delivery++; total += 1500; }
-  total = Math.round(total * (1 + storeLevelBonus(sn)));
+  total = Math.round(total * (1 + storeLevelBonus(sn)) * (1 + facLv('prep') * 0.04 + rankNow().bonus) * dayFx('price'));
   if (Math.random() < mistakeRate() * Math.max(0.4, 1 - (bossLvOf() - 1) * 0.03)) { live.mistakes++; state.rep = clamp(state.rep - 0.12, 0, 100); }
   else { live.perfect++; state.rep = clamp(state.rep + 0.03, 0, 100); }
   state.cash += total;
@@ -5991,6 +6235,7 @@ function closeDay() {
     rescue = Math.min(-state.cash, HQ.rescue);
     state.cash += rescue; state.hq.rescueDay = state.day; state.hq.total += rescue;
   }
+  const goalResult = settleGoals();
   state.hq.boost = false;
   /* 시즌 메뉴 판매량 기록 */
   state.seasonSales = state.seasonSales || {};
@@ -6002,7 +6247,7 @@ function closeDay() {
   const autoSpent = autoRestock();
   /* 직원·지점 평판 보너스와 놓친 손님 감점 */
   const repDelta = clamp(bonuses().rep + storeMix().rep - d.lostCap * 0.08 - Math.max(0, priceRatio() - 1.25) * 10, -12, 8);
-  state.rep = clamp(state.rep + repDelta, 0, 100);
+  gainRep(repDelta);
   const finishedDay = state.day;
   /* 지점별 오늘 성과를 지점 기록에 남긴다 */
   const storeLines = state.stores.map(st => {
@@ -6022,22 +6267,24 @@ function closeDay() {
   resetLiveDay();
   syncQuests();
   save();
-  const msg = [`📅 ${state.day}일차! 어제 순이익 ${profit >= 0 ? '+' : ''}${won(profit)}`];
+  const msg = [];
   if (rescue) msg.push(`본사 긴급 지원 ${won(rescue)}`);
   if (seasonMsg) msg.push(seasonMsg);
-  toast(msg.join(' · '));
+  if (msg.length) toast(msg.join(' · '));
   if (rescue) Sound.loan(); else Sound.cash();
   noteLive(`🌅 ${state.day}일차 시작 — 어제 손님 ${servedDay}명 · 놓침 ${lostDay}명 · 순이익 ${won(profit)}`);
   if (autoSpent) noteLive(`🤖 자동 발주 ${won(autoSpent)}`);
   if (current === 'boss') { const y = $('#main').scrollTop; RENDER.boss(); $('#main').scrollTop = y; }
+  showDayCard({ day: finishedDay, profit, revenue, served: servedDay, lost: lostDay, ...goalResult });
 }
 function resetLiveDay() {
   if (!live) return;
   Object.assign(live, {
     target: liveTarget(), served: 0, orders: 0, burgers: 0, revenue: 0, lostCap: 0, lostStock: 0,
     mistakes: 0, perfect: 0, delivery: 0, sold: {}, spawnCredit: 0, log: [], hrT: 0, mgT: 0, mgrBuys: 0, last: performance.now(),
-    byStore: {}, bg: {}
+    byStore: {}, bg: {}, myServe: 0, tips: 0, bestCombo: 0, evDone: [], fx: {}
   });
+  live.target = liveTarget();
   if (live.head && live.head.log) live.head.log.innerHTML = '';
   noteLive(`🌅 ${state.day}일차 영업 시작`);
   paintLive();
@@ -6114,7 +6361,7 @@ function managerOps() {
   if (Math.random() < 0.22) noteLive(`👀 ${head.name} 점장 — ${st.n}호점 매장 컨디션 점검`);
 }
 function liveStaffSig() {
-  return `${state.vizStore}#${state.staff.map(s => s.id + s.role + starsOf(s) + 'v' + (s.lv || 1) + '@' + (s.store || 1)).join('|')}#${managersOf().map(m => m.id + (m.lv || 1)).join(',')}#${state.stores.map(st => st.n + st.type).join(',')}#${state.grill}`;
+  return `${state.vizStore}#${state.staff.map(s => s.id + s.role + starsOf(s) + 'v' + (s.lv || 1) + '@' + (s.store || 1)).join('|')}#${managersOf().map(m => m.id + (m.lv || 1)).join(',')}#${FACS.map(f => facLv(f.k)).join('')}#${state.stores.map(st => st.n + st.type).join(',')}#${state.grill}`;
 }
 const ZONE_FX = { grill: '패티를 직접 굽고 있어요', fryer: '감자튀김을 직접 건지고 있어요', counter: '카운터에서 직접 응대 중', warehouse: '창고를 직접 정리 중', table: '테이블을 직접 닦는 중', hall: '2층 홀을 직접 정리 중', toilet: '화장실을 직접 청소 중' };
 function ensureLiveScene() {
@@ -6122,6 +6369,9 @@ function ensureLiveScene() {
   if (!liveCanvas) return;
   const sig = liveStaffSig();
   if (liveScene && liveScene.canvas === liveCanvas && liveScene.sig === sig) { liveScene.resume(); return; }
+  /* 직원만 바뀌었으면 손님과 테이블은 두고 직원만 다시 세운다 */
+  const base = sceneBaseSig();
+  if (liveScene && liveScene.canvas === liveCanvas && liveScene.base === base) { liveScene.syncStaff(); liveScene.sig = sig; liveScene.resume(); return; }
   if (liveScene) { liveScene.stop(); liveScene = null; }
   liveScene = makeShopScene(liveCanvas, { served: 0, revenue: 0 }, {
     live: true, store: state.vizStore, startHour: DAY_START_HOUR, viewFloor: SHOP.viewFloor,
@@ -6132,6 +6382,14 @@ function ensureLiveScene() {
     onLost: liveLost,
     onCar: liveCar,
     onInspect: liveInspect,
+    onMyServe: (tip, combo) => {
+      live.myServe = (live.myServe || 0) + 1;
+      live.bestCombo = Math.max(live.bestCombo || 0, combo);
+      if (tip) { live.tips = (live.tips || 0) + tip; state.tipsTotal += tip; state.cash += tip; live.revenue += tip; }
+      gainRep(0.07);
+      addXp('boss', 3);
+      saveSoon(); paintLive();
+    },
     onZone: id => {
       state.rep = clamp(state.rep + 0.04, 0, 100);
       noteLive(`👑 사장님 ${ZONE_FX[id] || '현장 지원 중'}`);
@@ -6143,8 +6401,9 @@ function ensureLiveScene() {
     },
     onAuto: v => { if (live) { live.auto = v; state.autoHr = v; save(); } }
   });
-  liveScene.sig = sig;
+  liveScene.sig = sig; liveScene.base = base;
 }
+const sceneBaseSig = () => `${state.vizStore}#${FACS.map(f => facLv(f.k)).join('')}#${state.stores.map(st => st.n + st.type).join('|')}`;
 function mountLive() {
   initLive();
   const slot = document.getElementById('liveSlot');
@@ -6166,7 +6425,9 @@ function tickLive() {
   const now = performance.now();
   const dt = Math.min(0.6, (now - (live.last || now)) / 1000);
   live.last = now;
-  advanceLive(dt);
+  const n = liveSpeed();
+  for (let i = 0; i < n; i++) advanceLive(dt);
+  stepEvents(dt * n);
 }
 function advanceLive(dt) {
   live.hour += dt * 24 / DAY_SECONDS;
@@ -6193,7 +6454,6 @@ function advanceLive(dt) {
   live.mgT = (live.mgT || 0) + dt;
   if (live.mgT > 11) { live.mgT = 0; managerOps(); }
   paintLive();
-  paintLive();
   if (live.hour >= 24) { live.hour -= 24; closeDay(); }
 }
 
@@ -6213,6 +6473,224 @@ function updateSeasonRotation(finishedDay) {
   state.seasonSales = {};
   if (msg) Sound.fanfare();
   return msg;
+}
+
+/* ---------- 매장 설비 · 별 · 오늘의 목표 · 돌발 상황 ---------- */
+const FAC_MAX = 5;
+const FACS = [
+  { k: 'serve', icon: '🍽️', name: '서빙 카트', base: 500000, eff: lv => `서빙이 ${lv * 14}% 빨라져요${lv >= 3 ? ' · 서빙 로봇' : ''} · 내 쟁반 ${1 + (lv >= 2 ? 1 : 0) + (lv >= 4 ? 1 : 0)}개` },
+  { k: 'seat', icon: '🪑', name: '푹신한 의자', base: 400000, eff: lv => `손님이 ${lv * 4}초 더 기다려 줘요` },
+  { k: 'clean', icon: '🧼', name: '식기세척기 · 로봇청소기', base: 450000, eff: lv => `테이블을 ${lv * 25}% 빨리 치워요` },
+  { k: 'kiosk', icon: '🖥️', name: '빠른 키오스크', base: 600000, eff: lv => `주문이 ${lv * 22}% 빨라져요` },
+  { k: 'prep', icon: '🔪', name: '조리대', base: 700000, eff: lv => `조리가 ${lv * 12}% 빨라지고 매출 +${lv * 4}%` },
+  { k: 'sign', icon: '💡', name: '간판과 전구', base: 800000, eff: lv => `하루 손님 +${lv * 7}%` }
+];
+const FAC_STEP = [1, 2.4, 5, 10, 20];
+function facLv(k) { return clamp(Math.round((state && state.fac && state.fac[k]) || 0), 0, FAC_MAX); }
+function facCost(k) { return Math.round(FACS.find(f => f.k === k).base * FAC_STEP[Math.min(facLv(k), FAC_MAX - 1)] / 10000) * 10000; }
+function facHTML() {
+  const next = DATA.grillCost[state.grill];
+  return `<div class="paper mb-3">${FACS.map(f => {
+    const lv = facLv(f.k), full = lv >= FAC_MAX, c = full ? 0 : facCost(f.k);
+    return `<div class="fac-row"><span class="fi" aria-hidden="true">${f.icon}</span>
+      <div class="grow"><b>${f.name}</b><small>${f.eff(full ? lv : lv + 1)}</small><div class="fac-pips" aria-label="${lv}단계">${Array.from({ length: FAC_MAX }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div></div>
+      ${full ? '<small class="fw-bold">최고 단계</small>' : `<button class="btn ${state.cash >= c ? 'btn-mustard' : 'btn-line'}" type="button" data-act="facup" data-k="${f.k}">${wonShort(c)}</button>`}</div>`;
+  }).join('')}
+    <div class="fac-row"><span class="fi" aria-hidden="true">🔥</span>
+      <div class="grow"><b>그릴</b><small>하루에 받을 수 있는 손님 +30%</small><div class="fac-pips" aria-label="${state.grill}단계">${DATA.grillCost.map((_, i) => `<i class="${i < state.grill ? 'on' : ''}"></i>`).join('')}</div></div>
+      ${next ? `<button class="btn ${state.cash >= next ? 'btn-mustard' : 'btn-line'}" type="button" data-act="grill">${wonShort(next)}</button>` : '<small class="fw-bold">최고 단계</small>'}</div>
+  </div>
+  <p class="muted mb-0" style="font-size:12.5px">설비는 모든 지점에 함께 들어가요. 가게 현금 ${won(state.cash)}</p>`;
+}
+const wonShort = n => n >= 100000000 ? `${+(n / 100000000).toFixed(1)}억` : n >= 10000 ? `${Math.round(n / 10000).toLocaleString('ko-KR')}만원` : won(n);
+function buyFacility(k) {
+  const f = FACS.find(x => x.k === k);
+  if (!f || facLv(k) >= FAC_MAX) return;
+  const c = facCost(k);
+  if (state.cash < c) { Sound.fail(); toast(`${wonShort(c - state.cash)}이 더 필요해요`); return; }
+  state.cash -= c; state.fac[k] = facLv(k) + 1;
+  Sound.fanfare(); toast(`${f.name} ${facLv(k)}단계를 들였어요`);
+  if (live) live.target = liveTarget();
+  keepLive(); save();
+  const body = $('#bossSheetBody'), y = body ? body.scrollTop : 0;
+  RENDER.boss();
+  if ($('#bossSheetBody')) $('#bossSheetBody').scrollTop = y;
+}
+
+/* 가게 등급: 별이 모이면 오르고, 오를 때마다 매출이 조금씩 늘어난다 */
+const RANKS = [
+  { at: 0, icon: '🏠', name: '골목 버거집', bonus: 0 },
+  { at: 5, icon: '🏘️', name: '동네 맛집', bonus: 0.03 },
+  { at: 15, icon: '🚶', name: '줄 서는 집', bonus: 0.06 },
+  { at: 30, icon: '📰', name: '지역 명물', bonus: 0.1 },
+  { at: 50, icon: '🗺️', name: '전국 맛집', bonus: 0.15 },
+  { at: 80, icon: '👑', name: '전설의 버거집', bonus: 0.2 }
+];
+function rankNow() { let r = RANKS[0]; RANKS.forEach(x => { if (state && state.stars >= x.at) r = x; }); return r; }
+
+/* 오늘의 목표 셋: 매출 하나, 직접 하는 일 하나, 손님 지키기 하나 */
+function goalsOf(day) {
+  const t = live ? live.target : liveTarget();
+  const recent = (state.log || []).slice(0, 3).map(l => l.revenue || 0);
+  const avg = recent.length ? recent.reduce((a, b) => a + b, 0) / recent.length : t * 9000;
+  const round = n => Math.max(100000, Math.round(n / 100000) * 100000);
+  const hand = [
+    { id: 'serve', name: '직접 서빙', goal: Math.min(30, 8 + Math.floor(day / 3) * 2), unit: '명', now: () => live.myServe || 0 },
+    { id: 'combo', name: '연속 서빙', goal: Math.min(10, 3 + Math.floor(day / 5)), unit: '연속', now: () => live.bestCombo || 0 },
+    { id: 'tips', name: '받은 팁', goal: Math.min(60000, 12000 + day * 1500), unit: '원', now: () => live.tips || 0 }
+  ];
+  const keep = [
+    { id: 'lost', name: '놓친 손님', goal: Math.max(5, Math.round(t * 0.12)), unit: '명', now: () => live.lostCap + live.lostStock, under: true },
+    { id: 'guest', name: '손님', goal: Math.max(20, Math.round(t * 0.85)), unit: '명', now: () => live.served },
+    { id: 'rep', name: '평판', goal: Math.min(95, Math.max(60, Math.round((state.repStart == null ? state.rep : state.repStart) + 1))), unit: '점', now: () => Math.round(state.rep) }
+  ];
+  return [
+    { id: 'sales', name: '매출', goal: round(avg * 1.05), unit: '원', now: () => live.revenue },
+    hand[day % 3], keep[(day + 1) % 3]
+  ];
+}
+/* 목표치는 하루 동안 바뀌지 않게 아침에 정해 둔다 */
+function goalsToday() {
+  if (!state.goals || state.goals.day !== state.day) {
+    state.repStart = Math.round(state.rep);
+    state.goals = { day: state.day, v: goalsOf(state.day).map(g => g.goal) };
+  }
+  return goalsOf(state.day).map((g, i) => ({ ...g, goal: state.goals.v[i] || g.goal }));
+}
+const goalOk = (g, end) => g.under ? (g.now() <= g.goal && (end || live.hour >= 23.9)) : g.now() >= g.goal;
+const goalNum = (g, v) => g.unit === '원' ? (v >= 10000 ? `${Math.floor(v / 10000).toLocaleString('ko-KR')}만` : Math.round(v).toLocaleString('ko-KR')) : `${Math.round(v)}`;
+let goalSig = '';
+function paintGoals() {
+  const el = document.getElementById('hudGoals');
+  if (!el || !live) return;
+  const html = goalsToday().map(g => {
+    const v = g.now(), ok = goalOk(g), bad = g.under && v > g.goal;
+    return `<span class="${ok ? 'ok' : bad ? 'bad' : ''}"><em>${g.name}${g.under ? ` ${g.goal}${g.unit} 이하` : ''}</em><b>${ok ? '★ ' : ''}${goalNum(g, v)}${g.under ? g.unit : ` / ${goalNum(g, g.goal)}${g.unit}`}</b><i style="width:${Math.round(clamp(v / g.goal, 0, 1) * 100)}%"></i></span>`;
+  }).join('');
+  if (html === goalSig && el.firstChild) return;
+  goalSig = html; el.innerHTML = html;
+}
+function settleGoals() {
+  const list = goalsToday().map(g => ({ name: g.name, ok: goalOk(g, true) }));
+  const got = list.filter(x => x.ok).length, before = rankNow();
+  state.stars += got;
+  const after = rankNow();
+  if (got) gainRep(got * 0.5);
+  return { got, up: after !== before ? after : null, myServe: live.myServe || 0, tips: live.tips || 0 };
+}
+function goalHTML() {
+  const r = rankNow(), nx = RANKS.find(x => x.at > state.stars);
+  return `<div class="paper mb-3">${goalsToday().map(g => {
+    const ok = goalOk(g);
+    return `<div class="goal-line${ok ? ' ok' : ''}"><span class="gs" aria-hidden="true">★</span><div class="grow"><b style="font-size:14.5px">${g.name} ${g.unit === '원' ? won(g.goal) : g.goal + g.unit}${g.under ? ' 이하' : ''}</b>
+      <div class="q-bar"><i style="width:${Math.round(clamp(g.now() / g.goal, 0, 1) * 100)}%"></i></div></div><b class="num" style="font-size:13px">${goalNum(g, g.now())}</b></div>`;
+  }).join('')}</div>
+  <p class="muted" style="font-size:12.5px">자정에 해낸 목표만큼 별을 받아요.</p>
+  <h3 class="fs-6 fw-bold mb-2">${r.icon} ${r.name} · 별 ${state.stars}개${nx ? ` <span class="muted" style="font-size:12.5px">다음 등급까지 ${nx.at - state.stars}개</span>` : ''}</h3>
+  <ul class="paper rank-list">${RANKS.map(x => `<li class="${state.stars >= x.at ? 'on' : ''}"><span>${x.icon}</span><span>${x.name}</span><span>★ ${x.at}${x.bonus ? ` · 매출 +${Math.round(x.bonus * 100)}%` : ''}</span></li>`).join('')}</ul>`;
+}
+let dayCardT = 0;
+function showDayCard(r) {
+  const el = document.getElementById('bossDayCard');
+  if (!el || current !== 'boss') return;
+  el.innerHTML = `<span class="dc-day">${r.day}일차 장사 끝</span>
+    <span class="dc-stars" aria-label="별 ${r.got}개">${[0, 1, 2].map(i => `<i class="${i < r.got ? 'on' : ''}">★</i>`).join('')}</span>
+    <dl><dt>순이익</dt><dd class="${r.profit >= 0 ? 'pos' : 'neg'}">${r.profit >= 0 ? '+' : ''}${won(r.profit)}</dd><dt>손님</dt><dd>${r.served}명</dd><dt>놓친 손님</dt><dd>${r.lost}명</dd><dt>직접 서빙</dt><dd>${r.myServe}명 · 팁 ${won(r.tips)}</dd></dl>
+    ${r.up ? `<span class="dc-rank">${r.up.icon} ${r.up.name}으로 올랐어요!</span>` : ''}`;
+  el.hidden = false;
+  if (r.up || r.got === 3) Sound.fanfare();
+  clearTimeout(dayCardT); dayCardT = setTimeout(hideDayCard, r.up ? 9000 : 6500);
+}
+function hideDayCard() { const el = document.getElementById('bossDayCard'); if (el) el.hidden = true; }
+
+/* 배속 */
+function liveSpeed() { return [1, 2, 3].includes(state.speed) ? state.speed : 1; }
+function paintSpeed() { const b = document.getElementById('bossSpeed'); if (b) { b.textContent = `${liveSpeed()}배속`; b.classList.toggle('fast', liveSpeed() > 1); } }
+function cycleSpeed() { state.speed = liveSpeed() % 3 + 1; Sound.ui(); paintSpeed(); save(); }
+
+/* 돌발 상황: 하루 두세 번, 고르는 대로 결과가 갈린다. 그냥 두면 점장이 무난하게 넘긴다. */
+/* 평판은 높아질수록 더디게 오른다 */
+function gainRep(n) { state.rep = clamp(state.rep + (n > 0 ? n * clamp((106 - state.rep) / 42, 0.12, 1) : n), 0, 100); }
+function dayFx(k) { const v = live && live.fx && live.fx[k]; return isFinite(v) && v > 0 ? v : 1; }
+const evWon = n => Math.round(n * (1 + (storeCount() - 1) * 0.5) / 1000) * 1000;
+const EV = {
+  cash(n) { const v = evWon(n); state.cash += v; if (v > 0) live.revenue += v; return `${v > 0 ? '+' : '-'}${won(Math.abs(v))}`; },
+  rep(n) { gainRep(n); return `평판 ${n > 0 ? '+' : ''}${n}`; },
+  crowd(n) { for (let i = 0; i < n; i++) setTimeout(() => { if (liveScene) liveScene.add(); }, i * 700); return `손님 ${n}명`; },
+  mul(k, v) { live.fx = live.fx || {}; live.fx[k] = dayFx(k) * v; live.target = liveTarget(); return `오늘 ${k === 'demand' ? '손님' : '매출'} ${v > 1 ? '+' : ''}${Math.round((v - 1) * 100)}%`; }
+};
+const EVENTS = [
+  { id: 'group', t: '단체 손님 전화', d: '직장인 열두 명이 지금 와도 되냐고 물어요.', a: '받는다', as: '한꺼번에 몰려요', b: '정중히 거절', bs: '무난하게',
+    go: ok => ok ? [true, '우르르 들어와요!', EV.cash(60000), EV.crowd(12)] : [true, '다음에 오기로 했어요', EV.rep(0.3)] },
+  { id: 'vlog', t: '맛집 유튜버가 왔어요', d: '카메라를 켜고 메뉴판을 찍고 있어요.', a: '신메뉴 서비스', as: '-2만원', b: '평소대로', bs: '운에 맡겨요',
+    go: ok => { if (ok) { EV.cash(-20000); return Math.random() < 0.72 ? [true, '영상이 터졌어요!', EV.rep(2), EV.mul('demand', 1.2)] : [true, '좋은 후기가 올라왔어요', EV.rep(1)]; } return Math.random() < 0.5 ? [true, '담백하다는 평이에요', EV.rep(1)] : [false, '불친절하다는 댓글이 달렸어요', EV.rep(-1.2)]; } },
+  { id: 'fryer', t: '튀김기가 멈췄어요', d: '불이 안 들어와요. 감자튀김 주문은 계속 들어와요.', a: '수리 기사 부르기', as: '-9만원', b: '직접 고치기', bs: '성공 반, 실패 반',
+    go: ok => { if (ok) return [true, '금방 고쳤어요', EV.cash(-90000)]; return Math.random() < 0.52 ? [true, '사장님 손이 약손이네요!', EV.rep(0.8)] : [false, '더 고장 났어요', EV.rep(-1), EV.cash(-120000)]; } },
+  { id: 'rain', t: '갑자기 비가 와요', d: '손님들이 문 앞에서 망설여요.', a: '우산 빌려주기', as: '-3만원', b: '비 오는 날 할인', bs: '손님 +15%, 매출 -5%',
+    go: ok => ok ? [true, '우산 덕에 칭찬받았어요', EV.cash(-30000), EV.rep(1.5)] : [true, '빗길에도 손님이 와요', EV.mul('demand', 1.15), EV.mul('price', 0.95)] },
+  { id: 'lettuce', t: '양상추 값이 뛰었어요', d: '도매상이 오늘만 두 배라고 해요.', a: '그대로 산다', as: '-7만원', b: '조금 덜 넣는다', bs: '들키면 평판이 깎여요',
+    go: ok => { if (ok) return [true, '맛은 지켰어요', EV.cash(-70000), EV.rep(0.6)]; return Math.random() < 0.55 ? [true, '아무도 눈치채지 못했어요', EV.cash(20000)] : [false, '양상추 어디 갔냐는 말이 나왔어요', EV.rep(-1.8)]; } },
+  { id: 'rival', t: '건너편에 새 버거집이 열었어요', d: '반값 행사를 한대요.', a: '우리도 할인', as: '손님 +25%, 매출 -10%', b: '맛으로 승부', bs: '평판이 높을수록 유리',
+    go: ok => ok ? [true, '줄이 길어졌어요', EV.mul('demand', 1.25), EV.mul('price', 0.9)] : (Math.random() * 100 < state.rep ? [true, '단골은 우리 편이에요', EV.rep(1.4)] : [false, '손님이 조금 빠졌어요', EV.mul('demand', 0.88)]) },
+  { id: 'bday', t: '오늘 직원 생일이에요', d: '다들 모르는 척하고 있어요.', a: '케이크 깜짝 파티', as: '-2만 5천원', b: '축하 인사', bs: '마음만',
+    go: ok => { addStaffXp(state.vizStore, ok ? 30 : 6); return ok ? [true, '직원들 경험치가 쑥 올랐어요', EV.cash(-25000)] : [true, '수줍게 웃었어요', '직원 경험치 조금']; } },
+  { id: 'wallet', t: '테이블에 지갑이 있어요', d: '방금 나간 손님 것 같아요.', a: '뛰어가서 돌려주기', as: '잠깐 자리를 비워요', b: '카운터에 보관', bs: '찾으러 오겠죠',
+    go: ok => ok ? [true, '손님이 고맙다며 후기를 남겼어요', EV.rep(1.3)] : [true, '저녁에 찾아갔어요', EV.rep(0.3)] },
+  { id: 'tv', t: '방송국에서 촬영을 하고 싶대요', d: '한 시간쯤 주방을 찍는다고 해요.', a: '찍어 주세요', as: '대박 아니면 북새통', b: '다음 기회에', bs: '무난하게',
+    go: ok => { if (!ok) return [true, '조용히 장사했어요', EV.rep(0.2)]; return Math.random() < 0.6 ? [true, '방송 타고 손님이 몰려요!', EV.rep(2), EV.mul('demand', 1.3), EV.crowd(6)] : [false, '촬영 때문에 주문이 밀렸어요', EV.rep(-1.5)]; } },
+  { id: 'school', t: '옆 학교 시험이 끝났어요', d: '학생들이 우르르 몰려나와요.', a: '학생 할인', as: '손님 10명, 매출 -4%', b: '평소대로', bs: '손님 4명',
+    go: ok => ok ? [true, '매장이 북적여요', EV.crowd(10), EV.mul('price', 0.96)] : [true, '몇 명은 들어왔어요', EV.crowd(4)] },
+  { id: 'inspect', t: '위생 점검이 곧 와요', d: '더러운 테이블이 많으면 걸려요.', a: '지금 대청소', as: '-1만원', b: '그대로 맞이하기', bs: '깨끗하면 보너스',
+    go: ok => { if (ok) { if (liveScene) liveScene.cleanAll(); return [true, '반짝반짝 통과!', EV.cash(-10000), EV.rep(0.8)]; } const n = liveScene && liveScene.dirtyCount ? liveScene.dirtyCount() : 0; return n <= 1 ? [true, '평소 실력으로 통과!', EV.cash(100000), EV.rep(1.2)] : [false, `더러운 테이블 ${n}개가 걸렸어요`, EV.rep(-1.6)]; } },
+  { id: 'deliver', t: '배달 주문이 쏟아져요', d: '근처 회사에서 버거 서른 개를 시켰어요.', a: '받는다', as: '큰돈, 가끔 실수', b: '홀에 집중', bs: '매장 손님이 먼저',
+    go: ok => { if (!ok) return [true, '홀 손님이 편안해해요', EV.rep(0.7)]; const c = EV.cash(180000); return Math.random() < 0.72 ? [true, '전부 제시간에 보냈어요!', c] : [false, '몇 개가 식어서 갔어요', c, EV.rep(-1.2)]; } },
+  { id: 'taste', t: '새 소스를 개발했어요', d: '주방에서 맛 좀 보라고 불러요.', a: '손님께 시식', as: '-4만원', b: '더 연구하기', bs: '무난하게',
+    go: ok => { if (!ok) return [true, '다음에 더 좋아질 거예요', EV.rep(0.2)]; EV.cash(-40000); return Math.random() < 0.65 ? [true, '이거 뭐예요? 반응이 좋아요', EV.mul('price', 1.08)] : [true, '호불호가 갈렸어요', EV.rep(0.3)]; } },
+  { id: 'granny', t: '단골 할머니가 오셨어요', d: '오늘은 손주 것까지 두 개래요.', a: '하나는 서비스', as: '-8천원', b: '반갑게 인사', bs: '늘 드시던 대로',
+    go: ok => ok ? [true, '동네에 소문이 났어요', EV.cash(-8000), EV.rep(1)] : [true, '웃으며 가셨어요', EV.rep(0.4)] }
+];
+const EV_HOURS = [8.5, 14.5, 19.5], EV_LIMIT = 16;
+let evNow = null;
+function stepEvents(dt) {
+  if (!live || current !== 'boss') return;
+  if (evNow) {
+    if (evNow.done) { evNow.left -= dt / liveSpeed(); if (evNow.left <= 0) { evNow = null; paintEvent(); } return; }
+    if (bossSheetKey) return;                 /* 시트를 보는 동안은 기다려 준다 */
+    evNow.left -= dt / liveSpeed();
+    const bar = document.querySelector('#bossEvent .ev-time');
+    if (bar) bar.style.transform = `scaleX(${clamp(evNow.left / EV_LIMIT, 0, 1).toFixed(3)})`;
+    if (evNow.left <= 0) answerEvent(1, true);
+    return;
+  }
+  live.evDone = live.evDone || [];
+  const slot = EV_HOURS.findIndex((h, i) => !live.evDone.includes(i) && live.hour >= h && live.hour < h + 3);
+  if (slot < 0) return;
+  live.evDone.push(slot);
+  if (slot === 1 && state.day % 2 === 0) return;   /* 짝수 날은 두 번만 */
+  const seen = state.evSeen || [];
+  const e = pick(EVENTS.filter(x => !seen.includes(x.id)));
+  state.evSeen = [e.id, ...seen].slice(0, 7);
+  evNow = { e, left: EV_LIMIT };
+  Sound.order(); paintEvent(); keepLive(); save();
+}
+function answerEvent(i, auto) {
+  if (!evNow || evNow.done) return;
+  const r = evNow.e.go(i === 0);
+  evNow = { e: evNow.e, done: true, ok: r[0], title: r[1], notes: r.slice(2).filter(Boolean), auto, left: 3.6 };
+  if (r[0]) Sound.perfect(); else Sound.wrong();
+  noteLive(`${evNow.e.t} — ${r[1]}`);
+  paintEvent(); paintLive(); keepLive(); save();
+}
+function paintEvent() {
+  const el = document.getElementById('bossEvent');
+  if (!el) return;
+  if (!evNow) { el.hidden = true; el.innerHTML = ''; return; }
+  const e = evNow.e;
+  el.className = `ev-card${evNow.done ? ' done' + (evNow.ok ? '' : ' bad') : ''}`;
+  el.innerHTML = evNow.done
+    ? `<h3>${evNow.title}</h3>${evNow.notes.length ? `<p style="margin:3px 0 0">${evNow.notes.join(' · ')}</p>` : ''}`
+    : `<i class="ev-time"></i><h3>${e.t}</h3><p>${e.d}</p><div class="ev-opts"><button type="button" data-ev="0">${e.a}<small>${e.as}</small></button><button type="button" data-ev="1">${e.b}<small>${e.bs}</small></button></div>`;
+  el.hidden = false;
 }
 
 /* ---------- 출석체크 · 일일/주간/월간 퀘스트 (알바·손님·사장 통합) ---------- */
@@ -6382,6 +6860,7 @@ bossEl.addEventListener('click', e => {
   const a = b.dataset.act, id = b.dataset.id;
   if (a === 'viz') { setVizStore(+b.dataset.n); return; }
   if (a === 'panel') { openBossSheet(b.dataset.k); return; }
+  if (a === 'facup') { buyFacility(b.dataset.k); return; }
   if (a === 'tab') { bossTab = b.dataset.k; Sound.ui(); openBossSheet(b.dataset.k); return; }
   if (a === 'buy') {
     const room = STOCK_MAX - state.stock[id];

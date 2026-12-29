@@ -3,10 +3,12 @@
    - HTML·매니페스트는 네트워크 우선(최신 유지), 실패하면 캐시
    - 그 외(CDN 라이브러리·폰트·아이콘)는 캐시 우선
    버전 키를 올리면 이전 캐시는 activate 단계에서 지워진다. */
-const VERSION = 'burger-sim-v18';
+const VERSION = 'burger-sim-v19';
 const SHELL = [
   './',
   './index.html',
+  './css/plus.css?v=19',
+  './js/plus.js?v=19',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

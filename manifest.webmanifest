@@ -12,7 +12,7 @@
     "standalone",
     "minimal-ui"
   ],
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#E6EFEA",
   "theme_color": "#D93A2B",
   "categories": [
@@ -40,6 +40,12 @@
     }
   ],
   "shortcuts": [
+    {
+      "name": "러시 타임",
+      "short_name": "러시",
+      "url": "./#rush",
+      "description": "빠르게 쌓기"
+    },
     {
       "name": "사장으로 운영",
       "short_name": "사장",

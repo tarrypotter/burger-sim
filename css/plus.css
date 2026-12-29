@@ -176,7 +176,7 @@ button.reg:active{background:#FFF2CC}
   .m-work .game-shell{--side:62vw}
   .m-work .work-panel[data-mode=cook]{overflow:hidden}.m-work .work-panel .tp-head{margin-bottom:3px}
   .m-work .work-panel[data-mode=cook] .cook{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:4px 10px}
-  .m-work .cook>*{grid-column:1;min-width:0}.m-work .cook>.ing-grid{grid-column:2;grid-row:1/4;align-content:start;grid-template-columns:repeat(auto-fill,minmax(62px,1fr))}.m-work .cook>.actions{grid-column:2;grid-row:4;align-self:end}
+  .m-work .cook>*{grid-column:1;min-width:0}.m-work .cook>.ing-grid{grid-column:2;grid-row:1/4;align-content:start;grid-template-columns:repeat(auto-fill,minmax(62px,1fr))}.m-work .cook>.actions{grid-column:2;grid-row:3/5;align-self:end}.m-work .cook-btn{white-space:nowrap;letter-spacing:-.04em}.pad-main,.pad-main *{white-space:nowrap}
   .m-work .work-panel .plate-wrap{min-height:0;height:auto}.m-work .cook-q{display:none}
   .m-boss .hud-rep,.m-boss .hud-goals{display:none}.game-hud .hud-stats{flex:1 1 260px}.m-boss .game-hud,.m-work .game-hud{padding:4px 10px;flex-wrap:nowrap}.hud-row .hud-store{max-width:130px}
   .dock-btn{min-height:36px;font-size:12px}.dock-btn span{font-size:15px}.m-work .work-panel .ing{min-height:36px;font-size:12px}.m-work .work-panel[data-mode]{padding:7px 9px}.work-panel .steps{max-height:24px}
@@ -188,3 +188,4 @@ button.reg:active{background:#FFF2CC}
 #s-work{padding-bottom:0}
 @media (max-width:639px){.lab-r{display:flex;flex-direction:column}.lab-r.t .lab-sell{order:-1;margin:0 0 14px!important}}
 @media (min-width:640px) and (min-height:521px){.rush{max-width:940px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,620px);align-content:center;gap:14px 16px;padding:18px}.r-top{grid-column:1/-1}.r-keys{grid-auto-rows:1fr}.r-keys.n6,.r-keys.n8,.r-keys.n10{grid-template-columns:repeat(2,1fr)}.r-keys b{font-size:17px}.r-list li{font-size:18px}.r-end{display:flex}}
+@media (max-height:520px){.kiosk-head{display:none}.mode-tab{display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 4px;min-height:44px}.mode-tab small{display:none}.mode-tab span{font-size:18px}}

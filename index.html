@@ -111,7 +111,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .status-row b{display:block;font-size:17px}
 .status-row span{font-size:12px;color:#6E6459}
 /* burger layers */
-.stack{--w:180px;font-size:10px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start}
+.stack{--w:180px;font-size:11.5px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start}
 .layer{width:var(--w);flex:0 0 auto;position:relative;margin-top:-.3em}
 .layer.drop{animation:drop .3s var(--spring) both}
 @keyframes drop{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
@@ -136,21 +136,21 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .side-ic{font-size:19px;line-height:1}
 /* work mode */
 @media (max-width:370px){
-  .ing{font-size:10px;border-radius:8px}
+  .ing{font-size:11.5px;border-radius:8px}
   .swatch{width:28px}
   .swatch .layer{--w:26px}
 }
 .hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .hud div{background:var(--ink);color:#fff;border-radius:10px;padding:6px 8px;text-align:center}
 .hud b{font-size:20px;display:block;line-height:1.2}
-.hud span{font-size:11px;opacity:.75}
+.hud span{font-size:12px;opacity:.75}
 .hud .warn{background:var(--ketchup)}
 .patience{height:8px;background:#EEE7DA;border-radius:99px;overflow:hidden;margin-top:10px}
 .patience i{display:block;height:100%;background:var(--pickle);border-radius:99px;transform-origin:left;transition:background .3s;will-change:transform}
 .patience.low i{background:var(--ketchup)}
 .steps{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
 .steps li{font-size:13px;font-weight:600;border:1.5px solid var(--line);border-radius:8px;padding:2px 8px 2px 4px;display:flex;align-items:center;gap:5px;background:#fff}
-.steps li em{font-style:normal;font-size:11px;width:18px;height:18px;border-radius:50%;background:#EEE7DA;display:grid;place-items:center}
+.steps li em{font-style:normal;font-size:12px;width:18px;height:18px;border-radius:50%;background:#EEE7DA;display:grid;place-items:center}
 .steps li.done{border-color:var(--pickle);background:#EAF4E6}
 .steps li.done em{background:var(--pickle);color:#fff}
 .steps li.bad{border-color:var(--ketchup);background:#FBE9E6}
@@ -166,9 +166,9 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .flash.good{background:#EAF4E6;color:var(--pickle)}
 .flash.bad{background:#FBE9E6;color:var(--ketchup-d)}
 .ing-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.ing{border:2px solid var(--ink);background:var(--paper);border-radius:10px;padding:5px 1px 3px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;font-weight:700;color:var(--ink);transition:transform .08s;white-space:nowrap}
+.ing{border:2px solid var(--ink);background:var(--paper);border-radius:10px;padding:5px 1px 3px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:700;color:var(--ink);transition:transform .08s;white-space:nowrap}
 .ing:active{transform:scale(.94);background:#FFF2CC}
-.ing small{font-weight:500;color:#7A6F64;font-size:11px}
+.ing small{font-weight:500;color:#7A6F64;font-size:12px}
 .ing.low small{color:var(--ketchup);font-weight:800}
 .ing[aria-pressed="true"]{background:#FFF2CC;border-color:var(--ketchup)}
 .ing:disabled{opacity:.4}
@@ -232,16 +232,16 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .pos{color:var(--pickle)} .neg{color:var(--ketchup-d)}
 .loan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .loan-grid > div{background:rgba(255,255,255,.75);border-radius:10px;padding:7px 4px;min-width:0}
-.loan-grid span{font-size:11px;color:#6E6459;display:block;line-height:1.3}
+.loan-grid span{font-size:12px;color:#6E6459;display:block;line-height:1.3}
 .loan-grid b{font-size:15px;display:block;line-height:1.35;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .loan-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
 .loan-picks .btn{padding:10px 4px;font-size:15px;box-shadow:0 3px 0 var(--ink)}
 .loan-mini{display:flex;align-items:center;gap:10px;padding:10px 12px}
 .team-dot{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--ink)}
-.team-chip{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:99px;color:#fff;display:inline-block;line-height:1.4}
+.team-chip{font-size:11.5px;font-weight:800;padding:1px 6px;border-radius:99px;color:#fff;display:inline-block;line-height:1.4}
 .staff-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
 .staff-sum > div{background:var(--ink);color:#fff;border-radius:10px;padding:7px 3px;text-align:center;min-width:0}
-.staff-sum span{font-size:11px;opacity:.75;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.staff-sum span{font-size:12px;opacity:.75;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .staff-sum b{font-size:15px;display:block;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 /* 하루 영업 연출 */
 .phase-line{margin-top:10px;font-weight:800;font-size:15px}
@@ -249,7 +249,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .daybar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mustard),var(--ketchup));transition:width .12s linear}
 .run-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .run-stats > div{background:var(--ink);color:#fff;border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:4px}
-.run-stats span{font-size:11.5px;opacity:.75;white-space:nowrap}
+.run-stats span{font-size:12px;opacity:.75;white-space:nowrap}
 .run-stats b{font-size:16px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .run-log{min-height:132px;padding:8px 12px;overflow:hidden}
 .log-item{font-size:13.5px;line-height:1.5;padding:3px 0;border-bottom:1px dashed #EEE7DA;animation:login .22s var(--ease-out) both}
@@ -261,14 +261,14 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .mode-tab.on{background:var(--mustard)}
 .mode-tab span{font-size:20px;display:block;line-height:1.2}
 .mode-tab b{display:block;font-size:14px}
-.mode-tab small{display:block;font-size:10.5px;color:#5B5249;line-height:1.3}
+.mode-tab small{display:block;font-size:11.5px;color:#5B5249;line-height:1.3}
 .part-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .part-card{position:relative;display:flex;align-items:center;gap:9px;text-align:left;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:11px 10px;box-shadow:0 3px 0 var(--ink);color:var(--ink)}
 .part-card:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .part-ic{font-size:24px;line-height:1}
 .part-card b{display:block;font-size:14.5px}
-.part-card small{display:block;color:#6E6459;font-size:11px;line-height:1.35}
-.part-tag{position:absolute;top:5px;right:7px;font-size:9.5px;font-weight:800;background:var(--mustard);border-radius:99px;padding:1px 6px;font-style:normal}
+.part-card small{display:block;color:#6E6459;font-size:12px;line-height:1.35}
+.part-tag{position:absolute;top:5px;right:7px;font-size:11px;font-weight:800;background:var(--mustard);border-radius:99px;padding:1px 6px;font-style:normal}
 @keyframes login{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 /* toast */
 /* toast: 하단 안전 위치(독/트레이 위) — 화면 중앙 콘텐츠를 가리지 않는다 */
@@ -286,9 +286,9 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
   *{transition-duration:.01ms!important}
 }
 /* ---------- 시즌 배지 · 지점 배지 · 가이드 알림 · 내 캐릭터 조작 ---------- */
-.season-badge{font-size:10px;font-weight:900;color:#fff;background:linear-gradient(90deg,#B3261B,#E9A614);padding:1px 6px;border-radius:99px;vertical-align:middle;white-space:nowrap;letter-spacing:-.01em}
+.season-badge{font-size:11.5px;font-weight:900;color:#fff;background:linear-gradient(90deg,#B3261B,#E9A614);padding:1px 6px;border-radius:99px;vertical-align:middle;white-space:nowrap;letter-spacing:-.01em}
 .menu-item.season{box-shadow:0 0 0 2px #E9A614 inset}
-.store-badge{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:99px;border:1.5px solid var(--ink);background:#fff;display:inline-block;line-height:1.5;margin-right:4px;white-space:nowrap}
+.store-badge{font-size:11.5px;font-weight:800;padding:1px 6px;border-radius:99px;border:1.5px solid var(--ink);background:#fff;display:inline-block;line-height:1.5;margin-right:4px;white-space:nowrap}
 .store-badge.dt{background:#E6F1FF}
 .store-badge.hall{background:#EEF8EA}
 .store-badge.own{background:#FFF3D6}
@@ -305,11 +305,11 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .live-now{display:flex;align-items:center;gap:7px;min-width:0}
 .live-now b{font-size:14px;white-space:nowrap}
 .live-now .num{font-variant-numeric:tabular-nums;font-size:13px;background:rgba(255,255,255,.15);border-radius:8px;padding:1px 7px}
-.live-now em{font-style:normal;font-size:10.5px;opacity:.72;white-space:nowrap;margin-left:auto}
+.live-now em{font-style:normal;font-size:11.5px;opacity:.72;white-space:nowrap;margin-left:auto}
 .live-dot{width:7px;height:7px;border-radius:50%;background:#7FE0A0;box-shadow:0 0 0 3px rgba(127,224,160,.22);animation:pulse 1.8s infinite;flex:0 0 auto}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 .live-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px;text-align:left}
-.live-nums span{display:block;font-size:10px;opacity:.72;white-space:nowrap}
+.live-nums span{display:block;font-size:11.5px;opacity:.72;white-space:nowrap}
 .live-nums b{font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .live-log{margin-top:8px;padding:7px 10px;background:rgba(255,255,255,.72);border:2px solid var(--ink);border-radius:12px;font-size:12.5px;line-height:1.45;min-height:42px}
 .live-log div{padding:1px 0;border-bottom:1px dashed #EEE7DA}
@@ -319,12 +319,12 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .quest-card .quest-ic{font-size:26px;line-height:1}
 .quest-card .grow{flex:1;min-width:0}
 .quest-card b{display:block;font-size:15px}
-.quest-card small{display:block;color:#6E6459;font-size:11.5px;line-height:1.35}
+.quest-card small{display:block;color:#6E6459;font-size:12px;line-height:1.35}
 .quest-card .quest-go{font-size:12px;font-weight:800;background:var(--ink);color:#fff;border-radius:99px;padding:5px 10px;white-space:nowrap}
 .att-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 6px}
 .att-cell{border:2px solid var(--ink);border-radius:10px;padding:6px 3px;text-align:center;background:#fff}
-.att-cell small{display:block;font-size:10px;color:#6E6459}
-.att-cell b{display:block;font-size:11.5px;margin-top:1px;white-space:nowrap}
+.att-cell small{display:block;font-size:11.5px;color:#6E6459}
+.att-cell b{display:block;font-size:12px;margin-top:1px;white-space:nowrap}
 .att-cell.done{background:#EAF4E6}
 .att-cell.today{background:var(--mustard)}
 .qscope{display:flex;gap:6px;margin:14px 0 10px}
@@ -335,22 +335,22 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .q-item.done{opacity:.62}
 .q-top{display:flex;align-items:center;gap:6px}
 .q-top b{font-size:13.5px;flex:1;min-width:0;line-height:1.3}
-.q-tag{font-size:10px;font-weight:800;border-radius:99px;padding:1px 6px;background:#EEE7DA;white-space:nowrap}
+.q-tag{font-size:11.5px;font-weight:800;border-radius:99px;padding:1px 6px;background:#EEE7DA;white-space:nowrap}
 .q-bar{height:8px;background:#EEE7DA;border-radius:99px;overflow:hidden;margin:6px 0 4px}
 .q-bar i{display:block;height:100%;background:var(--pickle)}
-.q-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;color:#6E6459}
+.q-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#6E6459}
 .q-foot .btn{padding:4px 10px;font-size:12px}
 .mgmt-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #EEE7DA}
 .mgmt-row:last-child{border-bottom:0}
 .mgmt-row .grow{flex:1;min-width:0}
-.mgmt-badge{font-size:10px;font-weight:800;background:var(--ink);color:#fff;border-radius:99px;padding:1px 7px}
+.mgmt-badge{font-size:11.5px;font-weight:800;background:var(--ink);color:#fff;border-radius:99px;padding:1px 7px}
 #questBtn{font-size:17px;line-height:1}
-#questDot{position:absolute;top:3px;right:3px;min-width:15px;height:15px;border-radius:99px;background:var(--ketchup);color:#fff;font-size:10px;font-weight:800;line-height:15px;text-align:center;padding:0 4px}
+#questDot{position:absolute;top:3px;right:3px;min-width:15px;height:15px;border-radius:99px;background:var(--ketchup);color:#fff;font-size:11.5px;font-weight:800;line-height:15px;text-align:center;padding:0 4px}
 .menu-cat{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 12px;padding:0}
 .menu-cat button{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:8px 2px;font-weight:800;font-size:12.5px;color:var(--ink);min-height:40px;white-space:nowrap;line-height:1.1}
 .menu-cat button[aria-selected="true"]{background:var(--ink);color:#fff}
 .menu-cat .cat-emoji{margin-right:2px}
-@media (max-width:365px){.menu-cat button{font-size:11.5px;padding:8px 1px}.menu-cat .cat-emoji{display:none}}
+@media (max-width:365px){.menu-cat button{font-size:12px;padding:8px 1px}.menu-cat .cat-emoji{display:none}}
 .set-pick{display:grid;gap:6px;margin-top:8px}
 .set-pick button{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:7px 9px;text-align:left;font-size:12.5px;color:var(--ink)}
 .set-pick button b{margin-left:auto;white-space:nowrap}
@@ -364,8 +364,8 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .pl-left{grid-column:1;grid-row:2}
 .pl-down{grid-column:2;grid-row:2}
 .pl-right{grid-column:3;grid-row:2}
-.pl-hint{font-size:11.5px;color:#7A716A;line-height:1.3;min-width:0}
-@media (max-width:400px){.pl-hint{font-size:11px}}
+.pl-hint{font-size:12px;color:#7A716A;line-height:1.3;min-width:0}
+@media (max-width:400px){.pl-hint{font-size:12px}}
 
 /* ================= 지점 전환 · 2D 조작 · 키오스크 (2026-12) ================= */
 /* 상단 알약과 퀘스트 배지가 겹치지 않게 */
@@ -375,16 +375,16 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .store-switch{display:flex;flex-wrap:Wrap;gap:6px;overflow:visible;padding:2px 0 6px;scrollbar-width:none;margin-bottom:2px}
 .store-switch::-webkit-scrollbar{display:none}
 .store-chip{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:99px;padding:7px 11px;font-size:12px;font-weight:800;line-height:1.2;display:flex;align-items:center;gap:5px;min-height:38px}
-.store-chip small{font-size:10px;font-weight:700;opacity:.7}
+.store-chip small{font-size:11.5px;font-weight:700;opacity:.7}
 .store-chip[aria-selected="true"]{background:var(--ink);color:#fff}
 .store-chip[aria-selected="true"] small{opacity:.85}
 .store-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--mustard);display:inline-block}
 .store-info{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 2px}
 .store-info > div{background:rgba(255,255,255,.8);border:2px solid var(--ink);border-radius:10px;padding:5px 4px;text-align:center;min-width:0}
-.store-info span{display:block;font-size:10px;color:#6E6459;white-space:nowrap}
+.store-info span{display:block;font-size:11.5px;color:#6E6459;white-space:nowrap}
 .store-info b{display:block;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .store-mgmt{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 2px}
-.store-mgmt span{font-size:10.5px;font-weight:800;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:1px 7px;white-space:nowrap}
+.store-mgmt span{font-size:11.5px;font-weight:800;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:1px 7px;white-space:nowrap}
 /* 2D 캔버스 위 조작 */
 .shop-holder{position:relative}
 .player-bar{display:flex;align-items:center;gap:10px;margin:8px 0 6px}
@@ -393,7 +393,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .stick{position:relative;width:58px;height:58px;flex:0 0 auto;border-radius:50%;background:rgba(255,255,255,.75);border:2px solid var(--ink);touch-action:none;box-shadow:0 2px 0 var(--ink)}
 .stick-ring{position:absolute;inset:9px;border-radius:50%;border:2px dashed #B9AF9E;pointer-events:none}
 .stick-knob{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--ketchup);border:2px solid var(--ink);will-change:transform;pointer-events:none}
-.pl-hint{font-size:11.5px;color:#7A716A;line-height:1.3;min-width:0}
+.pl-hint{font-size:12px;color:#7A716A;line-height:1.3;min-width:0}
 .canvas-stick{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(42,36,32,.28);border:2px solid rgba(255,255,255,.75);pointer-events:none;z-index:4}
 .canvas-stick .stick-ring{inset:12px;border-color:rgba(255,255,255,.5)}
 .canvas-stick .stick-knob{background:rgba(255,253,247,.92);border-color:#2A2420}
@@ -404,58 +404,58 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 @keyframes zoneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .zone-btn{flex:1;border:2px solid var(--ink);background:var(--mustard);border-radius:12px;padding:9px 10px;font-size:14px;font-weight:900;color:var(--ink);box-shadow:0 3px 0 var(--ink);text-align:center}
 .zone-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
-.zone-tip{font-size:11px;color:#6E6459;white-space:nowrap}
+.zone-tip{font-size:12px;color:#6E6459;white-space:nowrap}
 /* 주문 전광판 */
 .board{background:#161A21;border:2px solid var(--ink);border-radius:12px;padding:8px;margin-bottom:8px;box-shadow:0 3px 0 var(--ink)}
 .board-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;color:#FFF2CC;font-size:12px;margin-bottom:6px}
 .board-top b{font-size:13px}
-.board-top span{font-size:10px;opacity:.72;text-align:right;line-height:1.25}
+.board-top span{font-size:11.5px;opacity:.72;text-align:right;line-height:1.25}
 .board-list{display:grid;gap:5px}
 .board-row{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;background:#222A34;border:1.5px solid #39424F;border-radius:9px;padding:4px 6px;color:#E9F0F7;text-align:left}
 .board-row.active{border-color:var(--mustard);background:#2E2617}
 .board-row.urgent{animation:urgPulse 1.2s infinite}
 @keyframes urgPulse{0%,100%{border-color:#39424F}50%{border-color:#D93A2B}}
-.board-no{font-size:11px;font-weight:900;background:#39424F;border-radius:6px;padding:1px 5px;color:#FFF2CC}
+.board-no{font-size:12px;font-weight:900;background:#39424F;border-radius:6px;padding:1px 5px;color:#FFF2CC}
 .board-mid{min-width:0}
-.board-mid b{display:block;font-size:11.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.board-mid small{display:block;font-size:9px;line-height:1.2;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-mid b{display:block;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-mid small{display:block;font-size:11px;line-height:1.2;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .board-bar{height:4px;background:#39424F;border-radius:9px;margin-top:3px;overflow:hidden}
 .board-bar i{display:block;height:100%;background:#7FE0A0;transform-origin:left}
 .board-bar.low i{background:#D93A2B}
-.board-pick{border:1.5px solid var(--mustard);background:transparent;color:var(--mustard);border-radius:8px;font-size:11px;font-weight:900;padding:4px 8px;white-space:nowrap}
+.board-pick{border:1.5px solid var(--mustard);background:transparent;color:var(--mustard);border-radius:8px;font-size:12px;font-weight:900;padding:4px 8px;white-space:nowrap}
 .board-row.active .board-pick{background:var(--mustard);color:#221A08;border-color:var(--mustard)}
-.board-ai{font-size:10px;color:#8FE3B0;white-space:nowrap}
+.board-ai{font-size:11.5px;color:#8FE3B0;white-space:nowrap}
 /* 그릴·튀김기 */
 .cook-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .cook-panel{border:2px solid var(--ink);border-radius:12px;background:#FFFDF7;padding:8px}
 .cook-panel.off{opacity:.55}
 .cook-panel h4{margin:0 0 5px;font-size:12px;display:flex;align-items:center;gap:5px;font-weight:900}
-.cook-panel h4 em{font-style:normal;font-size:10px;font-weight:700;color:#6E6459;margin-left:auto;white-space:nowrap}
+.cook-panel h4 em{font-style:normal;font-size:11.5px;font-weight:700;color:#6E6459;margin-left:auto;white-space:nowrap}
 .cook-track{position:relative;height:14px;background:#EEE7DA;border:2px solid var(--ink);border-radius:9px;overflow:hidden}
 .cook-fill{position:absolute;inset:0;width:0%;background:linear-gradient(90deg,#F5B82E,#E9A614)}
 .cook-win{position:absolute;top:0;bottom:0;background:rgba(63,125,69,.35);border-left:2px solid #3F7D45;border-right:2px solid #3F7D45}
 .cook-fill.burnt{background:#7A3B22}
 .cook-btn{width:100%;margin-top:6px;border:2px solid var(--ink);border-radius:9px;padding:7px 4px;font-size:12.5px;font-weight:900;background:var(--mustard);color:var(--ink);box-shadow:0 2px 0 var(--ink)}
 .cook-btn:active{transform:translateY(2px);box-shadow:none}
-.cook-q{font-size:10.5px;font-weight:800;margin-top:4px;min-height:14px}
+.cook-q{font-size:11.5px;font-weight:800;margin-top:4px;min-height:14px}
 .cook-q.perfect{color:var(--pickle)} .cook-q.bad{color:var(--ketchup-d)} .cook-q.ok{color:#8A6A1F}
 /* 선입선출 선반 */
 .fifo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
 .fifo-box{border:2px solid var(--ink);border-radius:10px;padding:5px 3px;text-align:center;background:#fff;min-width:0}
-.fifo-box small{display:block;font-size:9.5px;color:#6E6459;white-space:nowrap}
-.fifo-box b{display:block;font-size:11px;white-space:nowrap}
+.fifo-box small{display:block;font-size:11px;color:#6E6459;white-space:nowrap}
+.fifo-box b{display:block;font-size:12px;white-space:nowrap}
 .fifo-box.front{border-color:var(--ketchup)}
 .fifo-box.empty{border-style:dashed;background:#F7F3E8}
 /* 재고 보관 구역 가이드 */
 .sg-head{display:flex;align-items:center;gap:7px;margin-bottom:6px}
 .sg-head .sg-ic{font-size:22px;line-height:1;flex:0 0 auto}
 .sg-head b{display:block;font-size:13.5px;line-height:1.25;font-family:var(--display);font-weight:400}
-.sg-head small{display:block;font-size:10.5px;line-height:1.3;color:#6E6459}
+.sg-head small{display:block;font-size:11.5px;line-height:1.3;color:#6E6459}
 .zone-guide{border:1.5px solid #E8DBC0;border-radius:10px;background:#FFFBEF;padding:4px 6px;margin-bottom:6px}
-.zone-guide .zg-h{display:flex;align-items:center;gap:4px;font-size:9.5px;font-weight:900;color:#8A6A1F;line-height:1.2;margin-bottom:2px}
+.zone-guide .zg-h{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:900;color:#8A6A1F;line-height:1.2;margin-bottom:2px}
 .zone-guide .zg-h em{font-style:normal;font-weight:700;color:#9C8C74}
-.zg-row{display:flex;align-items:flex-start;gap:5px;font-size:10.5px;line-height:1.3;color:#4A3F35;margin-top:2px}
-.zg-row b{flex:0 0 44px;font-size:9.5px;font-weight:900;line-height:1.45;white-space:nowrap;border-radius:5px;padding:0 1px;text-align:center}
+.zg-row{display:flex;align-items:flex-start;gap:5px;font-size:11.5px;line-height:1.3;color:#4A3F35;margin-top:2px}
+.zg-row b{flex:0 0 44px;font-size:11px;font-weight:900;line-height:1.45;white-space:nowrap;border-radius:5px;padding:0 1px;text-align:center}
 .zg-row b.cold{color:#1D5C8A;background:#E4F0FA}
 .zg-row b.chill{color:#1E6B52;background:#E3F3EC}
 .zg-row b.room{color:#8A5A0F;background:#FBEFD4}
@@ -463,7 +463,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 /* 청소 오염도 */
 .dirt-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
 .dirt-cell{border:2px solid var(--ink);border-radius:10px;padding:6px;background:#fff;text-align:left;color:var(--ink);min-width:0}
-.dirt-cell b{display:flex;justify-content:space-between;font-size:11.5px;gap:4px}
+.dirt-cell b{display:flex;justify-content:space-between;font-size:12px;gap:4px}
 .dirt-cell b span{color:#6E6459;font-weight:800}
 .dirt-bar{height:7px;background:#EEE7DA;border-radius:9px;overflow:hidden;margin-top:4px}
 .dirt-bar i{display:block;height:100%;background:#7FB069}
@@ -474,43 +474,43 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .kiosk-head{background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .kiosk-head .k-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .kiosk-head b{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.2}
-.kiosk-head small{display:block;font-size:11px;opacity:.75;margin-top:1px}
+.kiosk-head small{display:block;font-size:12px;opacity:.75;margin-top:1px}
 .kiosk-head .k-wallet{font-size:12px;font-weight:800;background:rgba(255,255,255,.16);border-radius:99px;padding:3px 9px;white-space:nowrap}
 .kiosk-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tile{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:7px;text-align:left;color:var(--ink);min-width:0;box-shadow:0 2px 0 var(--ink)}
 .tile:active{transform:translateY(2px);box-shadow:none}
 .tile-pic{height:58px;display:grid;place-items:center;font-size:32px;line-height:1;background:#FFF6E0;border:1.5px solid #E7D9BC;border-radius:10px;position:relative;overflow:hidden}
-.tile-pic .tag{position:absolute;left:3px;top:3px;font-size:8.5px;font-weight:900;background:var(--ketchup);color:#fff;border-radius:99px;padding:1px 5px;white-space:nowrap}
+.tile-pic .tag{position:absolute;left:3px;top:3px;font-size:10.5px;font-weight:900;background:var(--ketchup);color:#fff;border-radius:99px;padding:1px 5px;white-space:nowrap}
 .tile-pic .tag.hot{background:#E9A614;color:#2A2420}
 .tile b{display:block;font-size:12.5px;line-height:1.25;overflow-wrap:anywhere}
-.tile small{display:block;font-size:10px;color:#6E6459;line-height:1.3;height:2.7em;overflow:hidden}
+.tile small{display:block;font-size:11.5px;color:#6E6459;line-height:1.3;height:2.7em;overflow:hidden}
 .tile.sold{opacity:.6}
 .tile.sold .tile-pic{filter:grayscale(.9);background:#EFECE4}
 .tile.sold b{color:#7A6F64}
-.tile-pic .tag.soldtag{background:#2A2420;color:#FFD9C9;font-size:9.5px;left:auto;right:3px}
+.tile-pic .tag.soldtag{background:#2A2420;color:#FFD9C9;font-size:11px;left:auto;right:3px}
 .tile .price{font-size:13px;font-weight:900;color:var(--ketchup-d)}
 .tray-bar{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:540px;z-index:6;padding:9px 16px calc(9px + env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--ink);display:flex;align-items:center;gap:8px;box-shadow:0 -6px 16px rgba(42,36,32,.12)}
 .tray-bar:empty{display:none}
 #s-guest{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 
-.tray-bar .t-sum{flex:1;min-width:0;font-size:11.5px;color:#5B5249;line-height:1.25}
+.tray-bar .t-sum{flex:1;min-width:0;font-size:12px;color:#5B5249;line-height:1.25}
 .tray-bar .t-sum b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
 .tray-bar .btn{padding:9px 14px;font-size:14px;white-space:nowrap}
 /* 옵션 시트 (키오스크) */
 .opt-sec{margin-top:12px}
 .opt-sec h4{font-size:13px;font-weight:900;margin:0 0 6px;display:flex;align-items:center;gap:6px}
-.opt-sec h4 em{font-style:normal;font-weight:700;font-size:11px;color:#6E6459;margin-left:auto}
+.opt-sec h4 em{font-style:normal;font-weight:700;font-size:12px;color:#6E6459;margin-left:auto}
 .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .opt-pick{display:flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:7px 8px;font-size:12px;font-weight:700;color:var(--ink);min-width:0;line-height:1.25}
 .opt-pick input{width:18px;height:18px;accent-color:var(--ketchup);flex:0 0 auto;margin:0}
 .opt-pick span{min-width:0}
-.opt-pick small{display:block;font-size:10px;color:#6E6459;font-weight:600}
+.opt-pick small{display:block;font-size:11.5px;color:#6E6459;font-weight:600}
 .opt-pick:has(input:checked){background:#FFF2CC;border-color:var(--ketchup)}
 .opt-line{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:8px 10px;font-size:13px;font-weight:700;margin-bottom:6px}
 .opt-line input{width:19px;height:19px;accent-color:var(--ketchup);flex:0 0 auto}
 .opt-line span{margin-left:auto;font-weight:800;color:#6E6459;white-space:nowrap}
 .sheet-foot{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;margin:14px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--ink)}
-.sheet-foot .f-sum{flex:1;min-width:0;font-size:11.5px;color:#6E6459;line-height:1.25}
+.sheet-foot .f-sum{flex:1;min-width:0;font-size:12px;color:#6E6459;line-height:1.25}
 .sheet-foot .f-sum b{display:block;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums}
 .sheet-foot .btn{padding:10px 16px;font-size:15px;white-space:nowrap}
 /* 키오스크 옵션 시트가 길어도 하단 버튼이 잘리지 않게 */
@@ -545,7 +545,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .service-pick button{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--ink);border-radius:14px;background:var(--paper);padding:11px 12px;color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 .service-pick button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .service-pick b{display:block;font-size:14.5px}
-.service-pick small{display:block;font-size:11px;color:#6E6459;line-height:1.35}
+.service-pick small{display:block;font-size:12px;color:#6E6459;line-height:1.35}
 /* 퇴식구 정리 */
 .tray-steps{display:grid;gap:7px;margin-top:8px}
 .tray-step{display:flex;align-items:center;gap:9px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:10px 11px;text-align:left;color:var(--ink);font-size:13px;font-weight:700}
@@ -573,7 +573,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .role .badge-ic{width:52px;height:52px;border-radius:14px;font-size:26px}
 .role b{font-size:17px;line-height:1.3}
 .role small{font-size:12.5px;line-height:1.4}
-.role .stat{font-size:11.5px;line-height:1.35}
+.role .stat{font-size:12px;line-height:1.35}
 .role .go{font-size:20px;color:#8C8073;line-height:1}
 .home-note{margin:14px 2px 0;font-size:12px;color:#6E6459;text-align:center;line-height:1.5}
 .home-note b{color:var(--ink)}
@@ -591,41 +591,41 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .region-card:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .region-card .rc-ic{font-size:22px;line-height:1;flex:0 0 auto}
 .region-card b{display:block;font-size:14px;line-height:1.2}
-.region-card small{display:block;font-size:11px;color:#6E6459;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.region-card .rc-go{margin-left:auto;font-size:11px;font-weight:800;color:#8C8073;flex:0 0 auto}
+.region-card small{display:block;font-size:12px;color:#6E6459;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.region-card .rc-go{margin-left:auto;font-size:12px;font-weight:800;color:#8C8073;flex:0 0 auto}
 .region-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
 .region-pick{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 6px;text-align:left;color:var(--ink);line-height:1.25}
 .region-pick b{display:block;font-size:13px}
-.region-pick small{display:block;font-size:11px;color:#6E6459}
+.region-pick small{display:block;font-size:12px;color:#6E6459}
 .region-pick.on{border-color:var(--ketchup);background:#FFF2CC;box-shadow:0 0 0 2px rgba(217,58,43,.18)}
 .region-names{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
-.region-names .btn{font-size:11.5px;padding:7px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.region-names .btn{font-size:12px;padding:7px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #rcName,#bnName{width:100%;border:2px solid var(--ink);border-radius:10px;padding:8px 10px;background:#fff;font-weight:700}
 /* 시작 전 안내 바 (시간이 흐르지 않는 구간) */
 .ready-bar{display:flex;align-items:center;gap:8px;background:#FFF2CC;border:1.5px solid #E9A614;border-radius:10px;padding:6px 8px;margin-bottom:6px;color:#3A2A12}
 .ready-bar[hidden]{display:none}
 .ready-bar .grow{min-width:0}
-.ready-bar b{display:block;font-size:11.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ready-bar small{display:block;font-size:10px;line-height:1.3;color:#6E6459;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ready-bar .btn{flex:0 0 auto;font-size:11px;padding:6px 8px;box-shadow:0 2px 0 var(--ink)}
+.ready-bar b{display:block;font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ready-bar small{display:block;font-size:11.5px;line-height:1.3;color:#6E6459;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ready-bar .btn{flex:0 0 auto;font-size:12px;padding:6px 8px;box-shadow:0 2px 0 var(--ink)}
 /* ================= 게임 셸 (사장·알바) ================= */
 .game-shell{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;background:#12171D;color:#F3EEE2;overflow:hidden}
 .game-hud{flex:0 0 auto;display:grid;gap:5px;padding:6px 10px 7px;background:linear-gradient(#232B34,#171D24);border-bottom:2px solid #07090C}
 .hud-row{display:flex;align-items:center;gap:6px;min-width:0}
-.hud-store{border:1.5px solid #3A4551;background:#1B222A;color:#F3EEE2;border-radius:9px;padding:4px 8px;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto;text-align:left;min-height:34px}
+.hud-store{border:1.5px solid #3A4551;background:#1B222A;color:#F3EEE2;border-radius:9px;padding:4px 8px;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto;text-align:left;min-height:34px}
 .hud-store small{font-weight:700;opacity:.65;margin-left:4px}
-.hud-pill{flex:0 0 auto;background:#262F39;border-radius:8px;padding:4px 7px;font-size:11px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.2}
+.hud-pill{flex:0 0 auto;background:#262F39;border-radius:8px;padding:4px 7px;font-size:12px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.2}
 .hud-pill.cash{color:#FFD98A}
 .hud-pill.lv{background:#A9261A;color:#FFF0D8}
 .hud-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .hud-stats > div{background:#1B222A;border-radius:8px;padding:3px 3px 4px;text-align:center;min-width:0}
 .hud-stats b{display:block;font-size:13px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.25;color:#F4F0E6}
-.hud-stats span{display:block;font-size:9.5px;color:#A2B0C0;white-space:nowrap;line-height:1.25;margin-top:1px}
+.hud-stats span{display:block;font-size:11px;color:#A2B0C0;white-space:nowrap;line-height:1.25;margin-top:1px}
 .hud-stats .pos{color:#9BEAB6}.hud-stats .neg{color:#FFA79B}
 /* 평판은 손님 수요·지점 개설을 좌우하는 상시 지표라 상단에 둔다 */
 .hud-rep{display:flex;align-items:center;gap:6px;background:#1B222A;border-radius:8px;padding:3px 8px 4px}
-.hud-rep .rp-lab{font-size:9.5px;font-weight:800;color:#A2B0C0;flex:0 0 auto}
-.hud-rep b{font-size:11.5px;font-weight:800;color:#FFD98A;font-variant-numeric:tabular-nums;flex:0 0 auto;min-width:34px;text-align:right}
+.hud-rep .rp-lab{font-size:11px;font-weight:800;color:#A2B0C0;flex:0 0 auto}
+.hud-rep b{font-size:12px;font-weight:800;color:#FFD98A;font-variant-numeric:tabular-nums;flex:0 0 auto;min-width:34px;text-align:right}
 .rp-bar{flex:1 1 auto;height:5px;border-radius:99px;background:#0E141A;overflow:hidden;min-width:0}
 .rp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F5B82E,#D93A2B);transition:width .3s}
 .game-stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#0B0F14 radial-gradient(circle at 50% 40%,#1B232C 0,#0B0F14 70%)}
@@ -633,9 +633,9 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .floor-switch{position:absolute;right:8px;top:8px;z-index:4;display:flex;gap:3px;background:rgba(10,14,18,.7);border:1.5px solid rgba(255,255,255,.18);padding:3px;border-radius:11px}
 .floor-switch button{width:42px;height:34px;border-radius:8px;border:0;background:transparent;color:#C9D3DE;font-weight:900;font-size:12.5px;font-variant-numeric:tabular-nums}
 .floor-switch button[aria-pressed="true"]{background:var(--mustard);color:#241D10}
-.ticker{position:absolute;left:8px;right:8px;bottom:calc(92px);z-index:3;background:rgba(10,14,18,.74);border-radius:9px;padding:5px 9px;font-size:11px;color:#DCE6F2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.ticker{position:absolute;left:8px;right:8px;bottom:calc(92px);z-index:3;background:rgba(10,14,18,.74);border-radius:9px;padding:5px 9px;font-size:12px;color:#DCE6F2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .ticker:empty{display:none}
-.guide-pin{position:absolute;left:8px;top:8px;z-index:4;max-width:60%;background:rgba(255,248,230,.94);color:#2A2420;border:1.5px solid #2A2420;border-radius:10px;padding:5px 8px;font-size:10.5px;font-weight:700;line-height:1.3;text-align:left;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.guide-pin{position:absolute;left:8px;top:8px;z-index:4;max-width:60%;background:rgba(255,248,230,.94);color:#2A2420;border:1.5px solid #2A2420;border-radius:10px;padding:5px 8px;font-size:11.5px;font-weight:700;line-height:1.3;text-align:left;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .zone-bar{position:absolute;left:8px;right:8px;top:8px;z-index:4;display:flex;align-items:center;gap:8px;margin:0}
 .zone-bar[hidden]{display:none}
 .game-shell .zone-bar{display:none!important}
@@ -646,23 +646,23 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .game-pad .stick{width:72px;height:72px;background:radial-gradient(circle at 50% 38%,#394452,#1D242C);border-color:#0A0D11;box-shadow:inset 0 2px 6px rgba(255,255,255,.12),0 3px 0 #07090C}
 .game-pad .stick-ring{inset:10px;border-color:#59636F}
 .game-pad .stick-knob{width:32px;height:32px;margin:-16px 0 0 -16px;background:var(--ketchup);border-color:#0A0D11;box-shadow:0 2px 0 #07090C}
-.game-pad .pl-auto{border-color:#0A0D11;min-height:34px;font-size:11.5px;box-shadow:0 2px 0 #07090C}
-.game-pad .pl-hint{font-size:10.5px;color:#8E9BAA;line-height:1.3}
+.game-pad .pl-auto{border-color:#0A0D11;min-height:34px;font-size:12px;box-shadow:0 2px 0 #07090C}
+.game-pad .pl-hint{font-size:11.5px;color:#8E9BAA;line-height:1.3}
 .a-btn{flex:0 0 auto;width:78px;height:78px;border-radius:50%;border:3px solid #07090C;background:radial-gradient(circle at 50% 34%,#F2554A,#B3261B);color:#FFF6E8;font-weight:900;font-size:15px;line-height:1.1;box-shadow:0 5px 0 #07090C;display:grid;place-items:center;text-align:center;padding:0}
-.a-btn small{display:block;font-size:9.5px;font-weight:800;opacity:.85}
+.a-btn small{display:block;font-size:11px;font-weight:800;opacity:.85}
 .a-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #07090C}
 .a-btn[disabled]{opacity:.5}
 .game-dock{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:5px 8px calc(6px + env(safe-area-inset-bottom));background:#0D1217;border-top:1px solid #2B333D}
-.dock-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;border:1.5px solid #2F3945;background:#1A2129;border-radius:10px;color:#D7E0EA;font-size:9.5px;font-weight:800;padding:2px}
+.dock-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;border:1.5px solid #2F3945;background:#1A2129;border-radius:10px;color:#D7E0EA;font-size:11px;font-weight:800;padding:2px}
 .dock-btn span{font-size:17px;line-height:1.1}
 .dock-btn:active{background:#2A3440}
 .dock-btn .dot{position:absolute;top:3px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--mustard);box-shadow:0 0 0 2px #0D1217}
 .dock-btn.on{background:#3A2A12;border-color:var(--mustard);color:#FFE2A0}
 /* 오늘의 목표 줄 · 배속 · 돌발 상황 · 하루 결과 */
 .hud-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border:0;background:none;padding:0;margin:0;color:#DCE6F2;text-align:left;width:100%}
-.hud-goals span{position:relative;overflow:hidden;background:#1B222A;border-radius:8px;padding:4px 7px 5px;font-size:10px;font-weight:700;line-height:1.3;min-width:0}
+.hud-goals span{position:relative;overflow:hidden;background:#1B222A;border-radius:8px;padding:4px 7px 5px;font-size:11.5px;font-weight:700;line-height:1.3;min-width:0}
 .hud-goals em{display:block;font-style:normal;color:#A2B0C0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hud-goals b{display:block;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:#F4F0E6}
+.hud-goals b{display:block;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:#F4F0E6}
 .hud-goals i{position:absolute;left:0;bottom:0;height:2.5px;background:var(--mustard);transition:width .4s}
 .hud-goals .ok{background:#1E3A2A}.hud-goals .ok b{color:#9BEAB6}.hud-goals .ok i{background:#5FCB86}
 .hud-goals .bad b{color:#FFA79B}
@@ -677,7 +677,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .ev-card p{margin:0 0 9px;font-size:13px;line-height:1.45;color:#5E554B}
 .ev-opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .ev-opts button{border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:8px 8px;min-height:48px;font-size:13.5px;font-weight:800;line-height:1.25;box-shadow:0 2px 0 var(--ink)}
-.ev-opts button small{display:block;font-size:11px;font-weight:700;color:#7A7064;margin-top:2px}
+.ev-opts button small{display:block;font-size:12px;font-weight:700;color:#7A7064;margin-top:2px}
 .ev-opts button:first-child{background:#FFF0C4}
 .ev-opts button:active{transform:translateY(2px);box-shadow:none}
 .ev-card.done{border-color:#2E7D32}.ev-card.done.bad{border-color:var(--ketchup)}
@@ -717,7 +717,7 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 @media (max-height:720px){
   .hud-goals em{display:none}
   .hud-goals span{padding:3px 6px 5px}
-  .speed-btn{top:43px;right:6px;height:28px;min-width:52px;font-size:11px}
+  .speed-btn{top:43px;right:6px;height:28px;min-width:52px;font-size:12px}
   .ev-card{bottom:76px;padding:9px 10px 10px}
 }
 @media (min-width:900px){.ev-card{bottom:104px}}
@@ -754,9 +754,9 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .work-panel[data-mode="cook"] .board{display:none}
 .task-float.collapsed .cook,.task-float.collapsed .board{display:none}
 .task-float.collapsed .tp-back,.task-float.collapsed .wp-auto{display:none}
-.tp-back{border:1.5px solid #D8D1C2;background:#F1EBDD;border-radius:8px;font-size:11px;font-weight:900;padding:4px 7px;white-space:nowrap;line-height:1.25;color:var(--ink);flex:0 0 auto}
+.tp-back{border:1.5px solid #D8D1C2;background:#F1EBDD;border-radius:8px;font-size:12px;font-weight:900;padding:4px 7px;white-space:nowrap;line-height:1.25;color:var(--ink);flex:0 0 auto}
 .tp-back[hidden]{display:none}
-.wp-auto{border:1.5px solid var(--ink);background:#2E7D32;color:#fff;border-radius:99px;font-size:10px;font-weight:900;padding:3px 7px;white-space:nowrap;line-height:1.35;flex:0 0 auto;letter-spacing:-.02em}
+.wp-auto{border:1.5px solid var(--ink);background:#2E7D32;color:#fff;border-radius:99px;font-size:11.5px;font-weight:900;padding:3px 7px;white-space:nowrap;line-height:1.35;flex:0 0 auto;letter-spacing:-.02em}
 .wp-auto[aria-pressed="false"]{background:#B3261B}
 .work-panel .board{padding:7px;margin-bottom:0}
 .work-panel .board-row{padding:3px 5px}
@@ -765,28 +765,28 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 .cook-head .ck-face{font-size:21px;line-height:1;flex:0 0 auto}
 .cook-head .ck-mid{flex:1 1 auto;min-width:0}
 .cook-head .ck-name{display:block;font-family:var(--display);font-weight:400;font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cook-head .ck-sub{display:block;font-size:10px;line-height:1.25;color:#6E6459;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cook-head .ck-sub{display:block;font-size:11.5px;line-height:1.25;color:#6E6459;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cook-head .ck-left{flex:0 0 auto;text-align:right;line-height:1.2}
-.cook-head .ck-left b{display:block;font-size:11.5px;color:var(--ketchup-d);white-space:nowrap}
-.cook-head .ck-left small{font-size:9.5px;color:#6E6459;white-space:nowrap}
+.cook-head .ck-left b{display:block;font-size:12px;color:var(--ketchup-d);white-space:nowrap}
+.cook-head .ck-left small{font-size:11px;color:#6E6459;white-space:nowrap}
 .cook-head .patience{height:6px;margin-top:3px}
 .work-panel .steps{margin:0;gap:4px;flex:0 0 auto;max-height:44px;overflow:hidden}
-.work-panel .steps li{font-size:11px;padding:1px 6px 1px 3px;border-radius:7px;border-width:1px}
-.work-panel .steps li em{width:15px;height:15px;font-size:9.5px}
+.work-panel .steps li{font-size:12px;padding:1px 6px 1px 3px;border-radius:7px;border-width:1px}
+.work-panel .steps li em{width:15px;height:15px;font-size:11px}
 .work-panel .steps li.done em{font-size:0}
-.work-panel .steps li.done em::before{content:'✓';font-size:10px}
+.work-panel .steps li.done em::before{content:'✓';font-size:11.5px}
 .work-panel .steps li.bad em{background:var(--ketchup);color:#fff;font-size:0}
-.work-panel .steps li.bad em::before{content:'✕';font-size:10px}
+.work-panel .steps li.bad em::before{content:'✕';font-size:11.5px}
 .work-panel .steps li.next{border-color:#E9A614;background:#FFF2CC;box-shadow:0 0 0 2px rgba(245,184,46,.4);animation:stepPulse 1.2s infinite}
 @keyframes stepPulse{0%,100%{box-shadow:0 0 0 2px rgba(245,184,46,.25)}50%{box-shadow:0 0 0 3px rgba(217,58,43,.45)}}
 /* 그릴·튀김기 compact */
 .work-panel .cook-row{margin:0;gap:6px;flex:0 0 auto}
 .work-panel .cook-panel{padding:5px 6px;border-radius:10px;border-width:1.5px}
-.work-panel .cook-panel h4{font-size:10.5px;margin:0 0 3px;gap:3px}
-.work-panel .cook-panel h4 em{font-size:9.5px}
+.work-panel .cook-panel h4{font-size:11.5px;margin:0 0 3px;gap:3px}
+.work-panel .cook-panel h4 em{font-size:11px}
 .work-panel .cook-track{height:11px;border-width:1.5px;border-radius:7px}
-.work-panel .cook-btn{margin-top:4px;padding:6px 2px;font-size:11.5px;border-width:1.5px;border-radius:8px;box-shadow:0 1.5px 0 var(--ink)}
-.work-panel .cook-q{font-size:9.5px;margin-top:2px;min-height:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work-panel .cook-btn{margin-top:4px;padding:6px 2px;font-size:12px;border-width:1.5px;border-radius:8px;box-shadow:0 1.5px 0 var(--ink)}
+.work-panel .cook-q{font-size:11px;margin-top:2px;min-height:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .work-panel .plate-wrap{height:52px;margin:0;flex:1 1 auto;min-height:52px;max-height:220px;justify-content:center}
 .work-panel .plate-wrap .stack{font-size:4.6px;--w:104px;max-height:44px}
 .work-panel .plate{width:132px;height:10px;border-width:1.5px;margin-top:-3px}
@@ -795,14 +795,14 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 /* 재료 팔레트 compact */
 .work-panel .ing-grid{grid-template-columns:repeat(5,1fr);gap:4px;flex:0 0 auto}
 .work-panel .ing-grid.expanded{max-height:104px;overflow-y:auto}
-.work-panel .ing{padding:2px 0 1px;font-size:9px;border-width:1.5px;border-radius:8px;gap:0;position:relative;line-height:1.15}
+.work-panel .ing{padding:2px 0 1px;font-size:11px;border-width:1.5px;border-radius:8px;gap:0;position:relative;line-height:1.15}
 .work-panel .swatch{width:100%;height:14px}
 .work-panel .swatch .layer{--w:26px;font-size:3.6px}
-.work-panel .ing .need-badge{position:absolute;top:-5px;right:-4px;min-width:13px;height:13px;padding:0 2px;border-radius:99px;background:#E9A614;color:#241D10;font-size:8.5px;font-weight:900;display:grid;place-items:center;border:1px solid var(--ink);line-height:1}
+.work-panel .ing .need-badge{position:absolute;top:-5px;right:-4px;min-width:13px;height:13px;padding:0 2px;border-radius:99px;background:#E9A614;color:#241D10;font-size:10.5px;font-weight:900;display:grid;place-items:center;border:1px solid var(--ink);line-height:1}
 .work-panel .ing .need-badge[hidden]{display:none}
 .work-panel .ing.need{background:#FFF6DC}
 .work-panel .ing.next{background:#FFE79A;border-color:var(--ketchup);box-shadow:0 0 0 2px rgba(217,58,43,.28)}
-.work-panel .ing.ing-all{background:#F1EBDD;font-size:9.5px;font-weight:900;color:#4A4138}
+.work-panel .ing.ing-all{background:#F1EBDD;font-size:11px;font-weight:900;color:#4A4138}
 .work-panel .actions{display:flex;align-items:stretch;gap:5px;margin-top:auto;padding:1px 0 0;flex:0 0 auto}
 .work-panel .actions .btn{padding:8px 2px;font-size:13.5px;border-width:1.5px;border-radius:9px;box-shadow:0 2px 0 var(--ink);min-height:36px;flex:0 0 auto}
 .work-panel .actions .btn-ico{padding:8px 10px;font-size:15px;line-height:1}
@@ -819,13 +819,13 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
   .work-panel[data-mode="cook"]{top:4px;bottom:4px;padding:5px 7px 6px}
   .work-panel .cook{gap:4px}
   .cook-head .ck-name{font-size:14.5px}
-  .work-panel .steps li{font-size:10px}
+  .work-panel .steps li{font-size:11.5px}
   .work-panel .plate-wrap{height:44px}
   .work-panel .plate-wrap .stack{max-height:36px;font-size:4.2px;--w:96px}
-  .work-panel .ing{font-size:8.5px}
+  .work-panel .ing{font-size:10.5px}
   .work-panel .swatch{height:12px}
   .work-panel .actions .btn{padding:7px 2px;font-size:12.5px;min-height:32px}
-  .work-panel .cook-btn{padding:5px 2px;font-size:11px}
+  .work-panel .cook-btn{padding:5px 2px;font-size:12px}
 }
 .pad-main{flex:1 1 auto;min-width:0}
 .pad-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
@@ -838,15 +838,16 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
   .game-pad .stick-knob{width:28px;height:28px;margin:-14px 0 0 -14px}
   .a-btn{width:66px;height:66px;font-size:14px}
   .game-dock{padding:4px 6px calc(5px + env(safe-area-inset-bottom));gap:3px}
-  .dock-btn{min-height:40px;font-size:9px}
+  .dock-btn{min-height:40px;font-size:11px}
   .dock-btn span{font-size:15px}
   /* 짧은 화면에서는 퇴근 조작부가 매장을 덜 가리게 */
   .floor-switch{top:6px;right:6px;padding:2px;border-radius:9px}
-  .floor-switch button{width:36px;height:29px;font-size:11.5px;border-radius:7px}
-  .ticker{bottom:calc(78px);font-size:10.5px;padding:4px 8px}
+  .floor-switch button{width:36px;height:29px;font-size:12px;border-radius:7px}
+  .ticker{bottom:calc(78px);font-size:11.5px;padding:4px 8px}
   .hud-rep{padding:2px 7px 3px}
 }
 </style>
+<link rel="stylesheet" href="css/plus.css?v=19">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
@@ -875,6 +876,10 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
     <section class="screen" id="s-work" aria-label="알바 모드" hidden></section>
     <section class="screen" id="s-guest" aria-label="손님 모드" hidden></section>
     <section class="screen" id="s-boss" aria-label="사장 모드" hidden></section>
+    <section class="screen" id="s-rush" aria-label="러시 타임" hidden></section>
+    <section class="screen" id="s-lab" aria-label="내 버거" hidden></section>
+    <section class="screen" id="s-deco" aria-label="가게 꾸미기" hidden></section>
+    <section class="screen" id="s-book" aria-label="단골과 기록" hidden></section>
   </main>
 
   <div class="toast-lite" id="toast" role="status" aria-live="polite"></div>
@@ -1060,7 +1065,6 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-(() => {
 'use strict';
 /* ---------- 데이터 ---------- */
 const DATA = JSON.parse(document.getElementById('game-data').textContent);
@@ -1150,7 +1154,7 @@ const seasonItems = () => seasonNow().items;
 const seasonBurgers = () => seasonItems().filter(m => m.kind === 'burger');
 const seasonSides = () => seasonItems().filter(m => m.kind === 'side');
 const seasonDrinks = () => seasonItems().filter(m => m.kind === 'drink');
-const allMenus = () => [...seasonBurgers(), ...DATA.menus];
+const allMenus = () => [...(typeof myMenus === 'function' ? myMenus() : []), ...seasonBurgers(), ...DATA.menus];
 const allSides = () => [...DATA.sides, ...seasonSides(), ...seasonDrinks()];
 const seasonIds = () => new Set(seasonItems().map(m => m.id));
 const TEAM_INFO = {
@@ -1546,7 +1550,7 @@ function layersHTML(list, dropFrom = Infinity) {
 function stackHTML(list, cls = '') { return `<div class="stack ${cls}" aria-hidden="true">${layersHTML(list)}</div>`; }
 function swatch(id) {
   const ing = ING[id];
-  return ing.layer ? `<span class="swatch" aria-hidden="true"><span class="layer l-${id}"></span></span>` : `<span class="swatch side-ic" aria-hidden="true">${ing.icon}</span>`;
+  return ing.layer ? `<span class="swatch" aria-hidden="true"><span class="layer l-${id}"></span></span>` : `<span class="swatch side-ic" aria-hidden="true">${FOOD[id] || ''}</span>`;
 }
 let toastT;
 function toast(msg) {
@@ -1579,7 +1583,7 @@ function diffText(expect, got) {
 }
 
 /* ---------- 라우터 (뒤로 가기 지원) ---------- */
-const TITLES = { home: '오늘도 버거집', work: '알바', guest: '손님', boss: '사장' };
+const TITLES = { home: '오늘도 버거집', work: '알바', guest: '손님', boss: '사장', rush: '러시 타임', lab: '내 버거', deco: '가게 꾸미기', book: '단골과 기록' };
 const RENDER = {};
 const navStack = [];
 let current = null;
@@ -1634,7 +1638,7 @@ RENDER.home = () => {
     </div>
     <button class="region-card" type="button" data-act="region">
       <span class="rc-ic" aria-hidden="true">${regionOf().icon}</span>
-      <span class="grow"><b>${regionOf().name} <span class="muted" style="font-weight:700;font-size:11.5px">${regionOf().sub}</span></b>
+      <span class="grow"><b>${regionOf().name} <span class="muted" style="font-weight:700;font-size:12px">${regionOf().sub}</span></b>
         <small>1호점 ${esc(state.stores[0].name)} · ${storeTypeOf(state.stores[0]) === 'dt' ? '🚗 DT점' : '🏪 홀 매장'} · 지점 ${state.stores.length}곳</small></span>
       <span class="rc-go">변경</span>
     </button>
@@ -1949,7 +1953,7 @@ RENDER.work = () => {
   workEl.innerHTML = `
     <div class="ticket mb-3">
       <h2 class="display fs-2 mb-2">오늘 근무</h2>
-      <p class="mb-2">맡을 파트를 고르세요. 고른 파트는 내가 직접 하고, <b>나머지는 AI 동료들이 자동으로 처리</b>해요.</p>
+      <p class="mb-2">맡을 파트를 고르세요. 고른 파트는 내가 직접 하고, <b>나머지는 동료들이 처리</b>해요.</p>
       <ul class="mb-0 ps-3 muted" style="font-size:14px">
         <li>근무 시간 ${WORK.seconds}초, 끝나면 시급 ${won(WORK.wage)}을 받아요</li>
         <li>정확하게 처리할수록 팁이 붙고 평판도 올라가요</li>
@@ -1971,7 +1975,7 @@ RENDER.work = () => {
     </div>
     <div class="paper p-2 mb-3 d-flex align-items-center gap-2">
       <span style="font-size:22px" aria-hidden="true">🤖</span>
-      <small class="muted" style="line-height:1.45">내가 고르지 않은 파트는 AI 동료가 함께 처리해 팁을 더 벌어 줘요.</small>
+      <small class="muted" style="line-height:1.45">내가 고르지 않은 파트는 동료가 함께 처리해 팁을 더 벌어 줘요.</small>
     </div>
     <div class="row g-2 text-center mb-2">
       <div class="col"><div class="paper py-2"><b class="num d-block fs-5">${state.shifts}번</b><small class="muted">근무 횟수</small></div></div>
@@ -1980,7 +1984,7 @@ RENDER.work = () => {
     </div>`;
 };
 
-/* ---------- AI 동료와 함께하는 파트별 미니 근무 ---------- */
+/* ---------- 동료와 함께하는 파트별 미니 근무 ---------- */
 let mini = null;
 /* 재고정리: 상온 / 냉장 / 냉동 3구역 + 선입선출(FIFO) */
 const STOCK_ZONE = {
@@ -2021,13 +2025,13 @@ function buildMiniUI() {
         <div class="hud-stats">
           <div><b class="num" id="mDone">0</b><span>처리</span></div>
           <div><b class="num" id="mTips">0</b><span>팁</span></div>
-          <div><b class="num" id="aiCnt">0건</b><span>AI 동료</span></div>
+          <div><b class="num" id="aiCnt">0건</b><span>동료</span></div>
           <div><b class="num" id="mMiss">0</b><span>실수</span></div>
         </div>
       </div>
       <div class="game-stage" id="workStage">
         <canvas
-          id="workShop" data-fit="height" data-pad="1" role="img" aria-label="AI 동료와 내 알바 캐릭터가 일하는 매장"></canvas>
+          id="workShop" data-fit="height" data-pad="1" role="img" aria-label="동료와 내 알바 캐릭터가 일하는 매장"></canvas>
         <div class="floor-switch" id="workFloor" role="group" aria-label="층 선택"><button type="button" data-floor="1" aria-pressed="true">1F</button><button type="button" data-floor="2" aria-pressed="false">2F</button></div>
         <div class="task-float mini-float" id="miniWrap">
           <div class="ready-bar" id="wpStart"><span class="grow"><b>아직 시간은 흐르지 않아요</b><small>첫 작업을 누르면 근무가 시작돼요 · AUTO는 알아서 처리해요</small></span></div>
@@ -2234,7 +2238,7 @@ function tapMini(id) {
     return;
   }
   /* 카운터 서빙 */
-  if (t.targets.includes(+s2)) { good(); newTask(false); if (mini.done % 3 === 0) toast('🤖 AI 동료도 같이 처리하고 있어요'); return; }
+  if (t.targets.includes(+s2)) { good(); newTask(false); if (mini.done % 3 === 0) toast('동료도 같이 처리하고 있어요'); return; }
   t.wrongs = (t.wrongs || 0) + 1;
   Sound.wrong(); state.rep = clamp(state.rep - 0.15 * wsMissMul(), 0, 100);
   if (t.wrongs >= 2) { t.wrongs = 0; addWarning(); }
@@ -2276,23 +2280,23 @@ function buildShiftUI() {
         <div class="hud-stats">
           <div><b class="num" id="hudServed">0/0</b><span>내 버거</span></div>
           <div><b class="num" id="hudTips">0</b><span>팁</span></div>
-          <div><b class="num" id="aiCnt">0건</b><span>AI 동료</span></div>
+          <div><b class="num" id="aiCnt">0건</b><span>동료</span></div>
           <div><b class="num" id="hudMiss">0</b><span>놓친 손님</span></div>
         </div>
       </div>
       <div class="game-stage" id="workStage">
-        <canvas id="workShop" data-fit="height" data-pad="1" role="img" aria-label="AI 동료와 내 알바 캐릭터가 일하는 매장"></canvas>
+        <canvas id="workShop" data-fit="height" data-pad="1" role="img" aria-label="동료와 내 알바 캐릭터가 일하는 매장"></canvas>
         <div class="floor-switch" id="workFloor" role="group" aria-label="층 선택"><button type="button" data-floor="1" aria-pressed="true">1F</button><button type="button" data-floor="2" aria-pressed="false">2F</button></div>
         <div class="task-float work-panel" id="workPanel" data-mode="board">
           <div class="tp-head">
             <button class="tp-back" type="button" data-act="board" aria-label="주문 목록으로">◀ 주문</button>
             <b id="wpTitle">🧾 주문 전광판</b>
-            <button class="wp-auto" type="button" id="wpAuto" data-act="autotoggle" aria-pressed="false">🤖 AUTO OFF</button>
+            <button class="wp-auto" type="button" id="wpAuto" data-act="autotoggle" aria-pressed="false">AUTO OFF</button>
             <button type="button" class="tp-min" data-act="tptoggle" aria-label="작업창 접기">▾</button>
           </div>
           <div class="ready-bar" id="wpStart">
             <span class="grow"><b>아직 시간은 흐르지 않아요</b><small>주문을 골라 <b>맡기</b>를 누르면 시작해요</small></span>
-            <button class="btn btn-mustard btn-sm" type="button" data-act="startauto">🤖 AUTO 시작</button>
+            <button class="btn btn-mustard btn-sm" type="button" data-act="startauto">AUTO 시작</button>
           </div>
           <div class="board" id="wpBoard">
             <div class="board-list" id="boardList"></div>
@@ -2409,7 +2413,7 @@ function paintActive() {
   }
   const remain = Math.max(0, o.expect.length - shift.stack.length);
   W.active.innerHTML = `
-    <span class="ck-face" aria-hidden="true">${o.who.face || '🙂'}</span>
+    <span class="ck-face" aria-hidden="true">${whoFace(o.who)}</span>
     <div class="ck-mid">
       <b class="ck-name">${o.take ? '🛍️ ' : ''}${MENU[o.menu] ? MENU[o.menu].name : o.menu}</b>
       <span class="ck-sub">#${String(o.no).slice(-3)} ${o.who.name}${o.note ? ' · ' + o.note : ''}${o.sides.length ? ' · ' + o.sides.map(x => (ING[x] || {}).icon || '').join('') : ''}</span>
@@ -2655,11 +2659,11 @@ function setShiftAuto(on, quiet) {
   if (!shift) return;
   shift.auto = !!on;
   const b = W && W.autoBtn;
-  if (b) { b.textContent = shift.auto ? '🤖 AUTO ON' : '🤖 AUTO OFF'; b.setAttribute('aria-pressed', shift.auto ? 'true' : 'false'); }
+  if (b) { b.textContent = shift.auto ? 'AUTO ON' : 'AUTO OFF'; b.setAttribute('aria-pressed', shift.auto ? 'true' : 'false'); }
   if (shift.scene && shift.scene.setAuto) shift.scene.setAuto(shift.auto);
   if (!quiet) {
     Sound.ui();
-    toast(shift.auto ? '🤖 AUTO ON — 주문·굽기·튀김·조립·포장까지 알아서 해요' : '🕹️ AUTO OFF — 직접 만들어요');
+    toast(shift.auto ? 'AUTO ON — 주문·굽기·튀김·조립·포장까지 알아서 해요' : '🕹️ AUTO OFF — 직접 만들어요');
   }
 }
 function toggleAuto() {
@@ -2679,7 +2683,7 @@ function startRun(withAuto) {
   const bar = $('#wpStart'); if (bar) bar.hidden = true;
   Sound.ok ? Sound.ok() : Sound.pop();
   syncHud();
-  toast(withAuto ? '🤖 AUTO ON — 알아서 맡고 조리해요. 100초 동안 쭉 돌아가요' : '🕹️ 직접 모드 — 맡은 주문을 만들어 보세요');
+  toast(withAuto ? 'AUTO ON — 알아서 맡고 조리해요. 100초 동안 쭉 돌아가요' : '🕹️ 직접 모드 — 맡은 주문을 만들어 보세요');
 }
 /* 손으로 조작하면 잠깐 AUTO를 비켜 주고, 아직 시작 전이면 그때 근무를 시작한다 */
 function touchManual() {
@@ -2732,7 +2736,7 @@ function startShift(part) {
     /* 아직 맡은 주문이 없으면 근무·주문 타이머를 멈춰 고를 시간을 준다 */
     if (!shift.activeId) { syncHud(); tick(); return; }
     shift.left -= dt;
-    /* AI 동료는 내가 고르지 않은 주문을 알아서 만들어 내보낸다 */
+    /* 동료는 내가 고르지 않은 주문을 알아서 만들어 내보낸다 */
     shift.board.slice().forEach(o => {
       if (o.id === shift.activeId) { o.left -= dt; return; }
       o.aiP += dt / o.aiTime;
@@ -2742,7 +2746,7 @@ function startShift(part) {
         shift.ai++; shift.served++;
         shift.tips += Math.round((250 + Math.random() * 250) * wsTipMul() / 100) * 100;
         state.rep = clamp(state.rep + 0.1, 0, 100);
-        toast(`🤖 AI 동료가 ${MENU[o.menu] ? MENU[o.menu].name : '주문'} 하나 완성`);
+        toast(`동료가 ${MENU[o.menu] ? MENU[o.menu].name : '주문'} 하나 완성`);
         pushBoard(4);
         paintBoard();
       }
@@ -2859,7 +2863,7 @@ function endShift(early) {
     <table class="w-100 report"><tbody>
       ${s2.part === 'burger'
         ? `<tr><td>내가 낸 버거</td><td>${s2.perfect}개</td></tr>
-      <tr><td>AI 동료가 낸 버거</td><td>${s2.ai || 0}개</td></tr>`
+      <tr><td>동료가 낸 버거</td><td>${s2.ai || 0}개</td></tr>`
         : `<tr><td>${partName} 처리</td><td>${s2.served}건</td></tr>`}
       <tr><td>${s2.part === 'burger' ? '기다리다 나간 손님' : '실수한 횟수'}</td><td class="neg">${s2.missed}${s2.part === 'burger' ? '명' : '번'}</td></tr>
       ${s2.part === 'burger' ? `<tr><td>내가 판매한 금액</td><td>${won(s2.sales)}</td></tr>` : ''}
@@ -2945,7 +2949,7 @@ const itemPrice = it => {
   if (it.extraCheese) p += DATA.extraCheesePrice;
   return p;
 };
-const cartTotal = () => guest.cart.reduce((a, it) => a + itemPrice(it), 0);
+const cartTotal = () => guest.cart.reduce((a, it) => a + itemPrice(it), 0) - couponOff();
 const setOf = id => (DATA.sets || []).find(s2 => s2.burger === id);
 const baseName = it => (MENU[it.menu] ? MENU[it.menu].name : ((ING[it.menu] && ING[it.menu].name) || '메뉴'));
 const itemName = it => {
@@ -2988,10 +2992,9 @@ RENDER.guest = () => {
 /* ---------- 키오스크(매장 식사) ---------- */
 function tileOf(it) {
   /* it: {kind:'set'|'burger'|'side'|'drink', id, name, price, desc, tag} */
-  const icon = it.kind === 'set' ? '🍟' : it.kind === 'burger' ? '🍔' : it.kind === 'drink' ? '🥤' : (it.icon || '🍗');
   const sold = !!it.sold;
   return `<button class="tile${sold ? ' sold' : ''}" type="button" data-act="${it.kind === 'set' ? 'set' : it.kind === 'side' || it.kind === 'drink' ? 'side' : 'menu'}" data-id="${it.id}"${sold ? ' disabled aria-disabled="true"' : ''}>
-    <span class="tile-pic">${icon}${sold ? '<span class="tag soldtag">품절</span>' : it.tag ? `<span class="tag ${it.hot ? 'hot' : ''}">${it.tag}</span>` : ''}</span>
+    <span class="tile-pic">${tilePic(it)}${sold ? '<span class="tag soldtag">품절</span>' : it.tag ? `<span class="tag ${it.hot ? 'hot' : ''}">${it.tag}</span>` : ''}</span>
     <b>${it.name}</b>
     <small>${sold ? '재료가 다 떨어졌어요' : (it.desc || '')}</small>
     <span class="price num">${sold ? '품절' : won(it.price)}</span>
@@ -3010,18 +3013,18 @@ function drawKiosk() {
   const st = viewedStore();
   const cat = guest.cat || 'reco';
   const season = seasonItems();
-  const recos = [...season.map(m => ({ kind: m.kind === 'burger' ? 'burger' : 'side', id: m.id, name: m.name, price: state.prices[m.id] || m.price, desc: m.desc || '', tag: '✨ 시즌', hot: true })),
+  const recos = [...myMenus().map(m => ({ kind: 'burger', id: m.id, name: esc(m.name), price: state.prices[m.id], desc: m.desc, tag: '우리 가게', hot: true })), ...season.map(m => ({ kind: m.kind === 'burger' ? 'burger' : 'side', id: m.id, name: m.name, price: state.prices[m.id] || m.price, desc: m.desc || '', tag: '시즌', hot: true })),
     ...DATA.sets.slice(0, 2).map(x => ({ kind: 'set', id: x.burger, name: x.name, price: setBasePrice(x), desc: `${MENU[x.burger].name} + ${ING[x.side].name} + ${ING[x.drink].name}`, tag: '인기', hot: true }))];
   const sets = DATA.sets.map(x => ({ kind: 'set', id: x.burger, name: x.name, price: setBasePrice(x), desc: `${MENU[x.burger].name} + ${ING[x.side].name} + ${ING[x.drink].name}`, tag: '세트' }));
-  const burgers = allMenus().map(m => ({ kind: 'burger', id: m.id, name: m.name, price: state.prices[m.id] || m.price, desc: m.desc || '', tag: seasonIds().has(m.id) ? '✨ 시즌' : '', hot: seasonIds().has(m.id) }));
-  const sides = [...allSides().filter(x => !isDrink(x.id)).map(x => ({ kind: 'side', id: x.id, name: x.name, price: state.prices[x.id] || x.price, desc: x.desc || '', icon: (ING[x.id] || {}).icon || '🍗', tag: seasonIds().has(x.id) ? '✨ 시즌' : '' }))];
-  const drinks = [...allSides().filter(x => isDrink(x.id)).map(x => ({ kind: 'drink', id: x.id, name: x.name, price: state.prices[x.id] || x.price, desc: x.desc || '', icon: '🥤', tag: seasonIds().has(x.id) ? '✨ 시즌' : '' }))];
+  const burgers = allMenus().map(m => ({ kind: 'burger', id: m.id, name: esc(m.name), price: state.prices[m.id] || m.price, desc: m.desc || '', tag: m.mine ? '우리 가게' : seasonIds().has(m.id) ? '시즌' : '', hot: m.mine || seasonIds().has(m.id) }));
+  const sides = [...allSides().filter(x => !isDrink(x.id)).map(x => ({ kind: 'side', id: x.id, name: x.name, price: state.prices[x.id] || x.price, desc: x.desc || '', icon: (ING[x.id] || {}).icon || '🍗', tag: seasonIds().has(x.id) ? '시즌' : '' }))];
+  const drinks = [...allSides().filter(x => isDrink(x.id)).map(x => ({ kind: 'drink', id: x.id, name: x.name, price: state.prices[x.id] || x.price, desc: x.desc || '', icon: '🥤', tag: seasonIds().has(x.id) ? '시즌' : '' }))];
   const list = cat === 'reco' ? recos : cat === 'set' ? sets : cat === 'burger' ? burgers : cat === 'side' ? sides : drinks;
   const list2 = list.map(it => ({ ...it, sold: itemSold(it.kind, it.id) }));
   const soldN = list2.filter(x => x.sold).length;
   guestEl.innerHTML = `
     <div class="kiosk-head">
-      <div class="k-row"><b>🍔 오늘도 버거집</b><span class="k-wallet">👛 ${won(state.wallet)}</span></div>
+      <div class="k-row"><b>${esc(shopName())}</b><span class="k-wallet">👛 ${won(state.wallet)}</span></div>
       <small>${st.n}호점 ${esc(st.name)} · 매장 평판 <span class="skill">${repStars(state.rep)}</span> · ${dowOf()}요일${soldN ? ` · <b style="color:#FFD469">품절 ${soldN}개</b>` : ''}</small>
     </div>
     <div class="mode-tabs mb-3" role="tablist" aria-label="이용 방식">
@@ -3050,7 +3053,7 @@ function openCart() {
   $('#sheetTitle').textContent = `🛒 장바구니 (${guest.cart.length})`;
   $('#sheetBody').innerHTML = `
     ${guest.cart.map((it, i) => `<div class="opt-line" style="align-items:flex-start">
-      <div style="flex:1;min-width:0"><b style="font-size:14px">${itemName(it)}</b>${itemDetail(it) ? `<small class="d-block muted" style="font-size:11.5px">${itemDetail(it)}</small>` : ''}</div>
+      <div style="flex:1;min-width:0"><b style="font-size:14px">${itemName(it)}</b>${itemDetail(it) ? `<small class="d-block muted" style="font-size:12px">${itemDetail(it)}</small>` : ''}</div>
       <b class="num" style="font-size:14px">${won(itemPrice(it))}</b>
       <button class="btn btn-line btn-sm" type="button" data-act="rmcart" data-i="${i}" aria-label="빼기">✕</button>
     </div>`).join('') || '<p class="muted">담은 메뉴가 없어요.</p>'}
@@ -3271,7 +3274,7 @@ function dtPick(text) {
 /* ---------- 결제 ---------- */
 function pay() {
   const total = cartTotal();
-  if (!total) return;
+  if (!guest.cart.length) return;
   if (total > state.wallet) {
     dialog('돈이 모자라요', `<p class="mb-0">${won(total - state.wallet)}이 더 필요해요. 알바 모드에서 일하면 시급과 팁이 지갑에 들어와요.</p>`,
       [{ label: '알바하러 가기', cls: 'btn-ketchup', fn: () => go('work') }, { label: '닫기' }]);
@@ -3331,7 +3334,7 @@ function drawKitchen() {
         <div><b>${esc(guest.staff.name)}</b> ${guest.staff.name !== '사장님' ? '알바가' : '이'} 만들고 있어요<br><small class="muted">실력 <span class="skill">${skillDots(guest.staff.skill)}</span></small></div></div>
     </div>
     <p class="text-center fw-bold mb-0">${itemName(it)} <span class="muted">(${Math.min(idx < 0 ? guest.made.length : idx + 1, guest.made.length)}/${guest.made.length})</span></p>
-    <div class="plate-wrap"><div class="stack" id="kStack">${it.justSide ? `<div style="font-size:52px;line-height:1.15" aria-hidden="true">${(ING[it.menu] && ING[it.menu].icon) || '🍽️'}</div>` : layersHTML(it.got.slice(0, it.shown))}</div><div class="plate" aria-hidden="true"></div></div>
+    <div class="plate-wrap"><div class="stack" id="kStack">${it.justSide ? `<div class="big-food">${FOOD[it.menu] || ''}</div>` : layersHTML(it.got.slice(0, it.shown))}</div><div class="plate" aria-hidden="true"></div></div>
     <p class="text-center muted mb-1" role="status">${guest.mode === 'dt' ? '드라이브 스루 차선에서 기다리는 중이에요' : guest.mode === 'take' ? '포장 봉투에 담는 중이에요' : '조금만 기다려 주세요'}</p>
     <p class="text-center muted mb-0" style="font-size:13px">결제한 ${won(guest.paid || 0)}은 가게 매출로 들어가요</p>`;
   const wrap = $('#guestShopWrap');
@@ -3342,7 +3345,7 @@ function drawKitchen() {
       cv.dataset.h = '300';
       cv.setAttribute('width', '360'); cv.setAttribute('height', '250');
       cv.setAttribute('role', 'img');
-      cv.setAttribute('aria-label', 'AI 직원들이 일하는 2층 매장');
+      cv.setAttribute('aria-label', '직원들이 일하는 2층 매장');
       guest.canvasEl = cv;
       guest.scene = makeShopScene(cv, { served: 8, revenue: 42000 }, { idle: true, store: state.vizStore, player: { badge: '🛍️ 내 손님', mode: 'guest' } });
     }
@@ -3360,7 +3363,7 @@ function paintClaim() {
       <button class="btn btn-ketchup" type="button" data-act="claim" data-c="call">직원 부르기</button>
       <button class="btn btn-line" type="button" data-act="claim" data-c="wait">조용히 더 기다리기</button>
     </div>
-    <p class="muted mb-0 mt-2" style="font-size:11.5px">${busy ? '지금 매장이 붐벼서 조리가 늦어지고 있어요.' : '직원이 확인하러 갈 수 있어요.'}</p>
+    <p class="muted mb-0 mt-2" style="font-size:12px">${busy ? '지금 매장이 붐벼서 조리가 늦어지고 있어요.' : '직원이 확인하러 갈 수 있어요.'}</p>
   </div>`;
 }
 function runKitchen() {
@@ -3418,8 +3421,8 @@ function drawResult() {
       return `<div class="paper p-3 mb-3">
         <b class="d-block mb-2">${itemName(it)}</b>
         <div class="compare">
-          <div>${it.justSide ? `<div style="font-size:44px" aria-hidden="true">${(ING[it.menu] && ING[it.menu].icon) || '🍽️'}</div>` : stackHTML(it.expect, 'small')}<small class="muted mt-2">주문한 ${it.justSide ? '메뉴' : '버거'}</small></div>
-          <div>${it.justSide ? `<div style="font-size:44px" aria-hidden="true">${(ING[it.menu] && ING[it.menu].icon) || '🍽️'}</div>` : stackHTML(it.got, 'small')}<small class="muted mt-2">받은 ${it.justSide ? '메뉴' : '버거'} ${it.gotSides.map(x => (ING[x] || {}).icon || '').join('')}</small></div>
+          <div>${it.justSide ? `<div class="big-food">${FOOD[it.menu] || ''}</div>` : stackHTML(it.expect, 'small')}<small class="muted mt-2">주문한 ${it.justSide ? '메뉴' : '버거'}</small></div>
+          <div>${it.justSide ? `<div class="big-food">${FOOD[it.menu] || ''}</div>` : stackHTML(it.got, 'small')}<small class="muted mt-2">받은 ${it.justSide ? '메뉴' : '버거'} ${it.gotSides.map(x => FOOD[x] || '').join('')}</small></div>
         </div>
         <p class="mt-2 mb-0 fw-bold ${d.length ? 'neg' : 'pos'}">${d.length ? d.join(' / ') : '주문 그대로 나왔어요'}</p>
       </div>`;
@@ -3612,7 +3615,7 @@ function applyHQPrices() {
   const { mood, factor } = hqPriceFactor();
   [...DATA.menus, ...DATA.sides].forEach(m => { state.prices[m.id] = Math.max(300, Math.round(m.price * factor / 100) * 100); });
   /* 시즌 한정 메뉴는 본사가 프리미엄을 붙여 팔아요 */
-  allMenus().forEach(m => { if (m.kind === 'burger') state.prices[m.id] = Math.max(300, Math.round(m.price * factor * 1.06 / 100) * 100); });
+  allMenus().forEach(m => { if (m.kind === 'burger' && !m.mine) state.prices[m.id] = Math.max(300, Math.round(m.price * factor * 1.06 / 100) * 100); });
   [...seasonSides(), ...seasonDrinks()].forEach(m => { state.prices[m.id] = Math.max(300, Math.round(m.price * factor / 100) * 100); });
   state.priceInfo = { day: state.day, mood: mood.name, note: mood.note, factor, season: seasonNow() };
 }
@@ -3656,7 +3659,7 @@ RENDER.boss = () => {
 };
 /* ---------- 사장 모드 게임 패널 ---------- */
 let bossSheetKey = null;
-const BOSS_TITLES = { goal: '⭐ 오늘의 목표', fac: '🛠️ 매장 설비', open: '📊 영업 현황', hq: '🎁 본사 · 사장 지원', stores: '🏪 지점 · 개점', loan: '💵 돈 · 대출', price: '🏷️ 가격', stock: '📦 재고', staff: '👥 직원 · 관리진', review: '⭐ 리뷰', growth: '⚡ 성장', more: '⋯ 더보기', help: '❓ 이렇게 해요' };
+const BOSS_TITLES = { goal: '⭐ 오늘의 목표', fac: '🛠️ 매장 설비', open: '📊 영업 현황', hq: '🎁 본사 · 사장 지원', stores: '🏪 지점 · 개점', loan: '💵 돈 · 대출', price: '🏷️ 가격', stock: '📦 재고', staff: '👥 직원 · 관리진', review: '⭐ 리뷰', growth: '⚡ 성장', more: '사장실', help: '❓ 이렇게 해요' };
 function openBossSheet(k) { bossSheetKey = k; renderBossSheet(k); Sound.ui(); }
 function closeBossSheet() { bossSheetKey = null; const el = $('#bossSheet'); if (el) el.hidden = true; }
 function renderBossSheet(k) {
@@ -3664,17 +3667,7 @@ function renderBossSheet(k) {
   if (!el || !body) return;
   title.textContent = BOSS_TITLES[k] || '';
   let html = '';
-  if (k === 'more') html = `<div class="service-pick">
-      <button type="button" data-act="panel" data-k="open"><span style="font-size:24px">📊</span><span><b>영업 현황</b><small>오늘 실적·시간대·지난 장사 기록</small></span></button>
-      <button type="button" data-act="panel" data-k="goal"><span style="font-size:24px">⭐</span><span><b>오늘의 목표 · 가게 등급</b><small>별 ${state.stars}개 · ${rankNow().name}</small></span></button>
-      <button type="button" data-act="panel" data-k="hq"><span style="font-size:24px">🎁</span><span><b>본사 지원</b><small>${hqLeft('supply') + hqLeft('labor') + hqLeft('marketing') ? `오늘 받을 지원 ${hqLeft('supply') + hqLeft('labor') + hqLeft('marketing')}개` : '오늘 지원은 다 받았어요'}</small></span></button>
-      <button type="button" data-act="panel" data-k="growth"><span style="font-size:24px">⚡</span><span><b>성장 · 레벨</b><small>사장·알바·지점 AI 레벨과 다음 효과</small></span></button>
-      <button type="button" data-act="panel" data-k="price"><span style="font-size:24px">🏷️</span><span><b>가격</b><small>메뉴 가격 조정과 평판 영향</small></span></button>
-      <button type="button" data-act="panel" data-k="loan"><span style="font-size:24px">💵</span><span><b>돈 · 대출</b><small>대출 받기·갚기, 하루 고정비</small></span></button>
-      <button type="button" data-act="panel" data-k="review"><span style="font-size:24px">💬</span><span><b>리뷰</b><small>손님이 남긴 별점과 한마디</small></span></button>
-      <button type="button" data-act="panel" data-k="help"><span style="font-size:24px">❓</span><span><b>이렇게 해요</b><small>2D 조작·층 이동·주문 흐름을 한 번에</small></span></button>
-      <button type="button" data-act="reset"><span style="font-size:24px">↺</span><span><b>게임 초기화</b><small>모든 기록을 처음 상태로</small></span></button>
-    </div>`;
+  if (k === 'more') html = moreHTML();
   else if (k === 'help') html = helpHTML();
   else if (k === 'stores') html = `<div class="store-switch" id="storeSwitch" role="tablist" aria-label="지점 전환"></div><div id="storeMgmt" class="store-mgmt"></div>` + BOSS.stores();
   else if (k === 'growth') html = growthHTML();
@@ -3703,7 +3696,7 @@ function helpHTML() {
       ${row('🛠️', '매장 설비', '번 돈으로 서빙 카트, 키오스크, 식기세척기 같은 설비를 들여요. 손님을 덜 놓쳐서 평판이 올라가요.')}
       ${row('⭐', '평판', '화면 위 평판 막대가 손님 수와 새 지점 조건을 좌우해요. 손님을 오래 기다리게 하거나 자리를 못 치우면 줄고, 주문을 잘 해내면 올라가요.')}
     </div>
-    <p class="muted mb-0" style="font-size:12.5px;line-height:1.5">영업은 멈추지 않고 24시간 돌아가요. 가만히 둬도 점장·부점장·매니저·알바 AI가 매장을 굴려요. 사장님은 급한 곳만 도와주면 돼요.</p>`;
+    <p class="muted mb-0" style="font-size:12.5px;line-height:1.5">영업은 멈추지 않고 24시간 돌아가요. 가만히 둬도 점장·부점장·매니저·알바가 매장을 굴려요. 사장님은 급한 곳만 도와주면 돼요.</p>`;
 }
 function growthHTML() {
   const wl = workLvOf(), bl = bossLvOf();
@@ -3720,7 +3713,7 @@ function growthHTML() {
       <small class="muted d-block" style="line-height:1.5">손님 주문·일일 정산으로 경험치를 쌓아요. 레벨이 오르면 AUTO 이동·작업이 빨라지고, 부점장이 더 좋은 지원자를 골라요.</small>
     </div>
     <div class="paper p-3">
-      <b class="d-block mb-2">👥 지점 AI 레벨</b>
+      <b class="d-block mb-2">👥 지점 직원 레벨</b>
       ${state.stores.map(st => `<div class="row-item px-0"><div class="grow"><b>${st.n}호점 ${esc(st.name)}</b><small>${managersOfStore(st.n).map(m => `${roleOf(m).icon} ${esc(m.name)} Lv.${m.lv || 1}`).join(' · ')}</small></div><span class="q-tag">알바 평균 Lv.${avgStaffLv(st.n)}</span></div>`).join('')}
       <small class="muted d-block mt-2" style="line-height:1.5">고정 관리진 4명(점장·부점장·매니저 2)은 해고되지 않고 계속 성장해요. 일반 알바만 부점장이 뽑고 교체해요.</small>
     </div>`;
@@ -3818,7 +3811,7 @@ function autoRestock() {
   });
   if (spent) {
     save();
-    toast(`🤖 자동 발주 — ${bought.slice(0, 3).join(', ')}${bought.length > 3 ? ' 외' : ''} (${won(spent)})`);
+    toast(`자동 발주 — ${bought.slice(0, 3).join(', ')}${bought.length > 3 ? ' 외' : ''} (${won(spent)})`);
   }
   return spent;
 }
@@ -3860,7 +3853,7 @@ const BOSS = {
           <h2 class="display fs-3 mb-0">${state.day}일차 운영</h2>
           <b class="num muted" style="font-size:13px">${dowOf()}요일</b>
         </div>
-        <p class="mb-2 mt-1" style="font-size:13.5px">영업은 자정에 알아서 넘어갑니다. 팝업으로 멈추지 않고 계속 돌아가요.</p>
+        
         <table class="w-100 report"><tbody>
           <tr><td>오늘 손님 <span class="muted" style="font-size:12px">(예상 ${live ? live.target : 0}명)</span></td><td>${live ? live.served : 0}명</td></tr>
           <tr><td>하루 수용 인원</td><td>${cap}명</td></tr>
@@ -3869,7 +3862,7 @@ const BOSS = {
         </tbody></table>
         <p class="muted mt-2 mb-0" style="font-size:12.5px;line-height:1.5">하루 고정비 — 인건비 ${won(wages())}(${state.staff.length + managersOf().length}명 · ${DATA.dayHours}시간) · 월세 ${won(DATA.rent)}${storeDaily() ? ` · 지점 운영비 ${won(storeDaily())}` : ''}${state.loan > 0 ? ` · 대출 이자 ${won(loanInterest())}` : ''}. 자정에 한꺼번에 정산돼요.</p>
         <p class="muted mb-0" style="font-size:13px">직원 효과 — 사이드 판매 +${Math.round(bon.sales * 100)}% · 실수 ${Math.round(mistakeRate() * 100)}% · 평판 +${bon.rep.toFixed(1)}/일</p>
-        <p class="mb-0 mt-1" style="font-size:13px">✨ 시즌 한정 ${season.items.length}종 판매 중 · ${season.endsOn}일차까지 (D-${Math.max(0, season.endsOn - state.day)}) · 본사 표준가 ${Math.round((state.priceInfo ? state.priceInfo.factor : 1) * 100)}%</p>
+        <p class="mb-0 mt-1" style="font-size:13px">시즌 한정 ${season.items.length}종 판매 중 · ${season.endsOn}일차까지 (D-${Math.max(0, season.endsOn - state.day)}) · 본사 표준가 ${Math.round((state.priceInfo ? state.priceInfo.factor : 1) * 100)}%</p>
       </div>
       <div class="paper loan-mini mb-3">
         <span style="font-size:24px" aria-hidden="true">🏪</span>
@@ -3942,14 +3935,14 @@ const BOSS = {
         <p class="muted mb-0" style="font-size:12.5px;line-height:1.5">평판 ${Math.round(state.rep)}점 · 매장 ${storeCount()}곳 · 시즌 한정 ${season.items.length}종 반영${state.hq.boost ? ' · 본사 마케팅 +2%' : ''}</p>
       </div>
       <h3 class="fs-6 fw-bold mb-2">단품</h3>
-      <div class="paper mb-4">${allMenus().map(m => rowOf(m, seasonIds().has(m.id) ? ' <span class="season-badge">✨ 시즌</span>' : '')).join('')}</div>
+      <div class="paper mb-4">${allMenus().map(m => rowOf(m, seasonIds().has(m.id) ? ' <span class="season-badge">시즌</span>' : '')).join('')}</div>
       <h3 class="fs-6 fw-bold mb-2">세트</h3>
       <div class="paper mb-4">${(DATA.sets || []).map(st => `<div class="row-item"><div class="grow"><b>${st.name}</b><small>${MENU[st.burger] ? MENU[st.burger].name : ''} + ${ING[st.side] ? ING[st.side].name : st.side} + ${ING[st.drink] ? ING[st.drink].name : st.drink}</small></div><b class="num">${won(setPriceOf(st))}</b></div>`).join('')}</div>
       <h3 class="fs-6 fw-bold mb-2">사이드·음료</h3>
-      <div class="paper mb-4">${allSides().map(m => rowOf(m, seasonIds().has(m.id) ? ' <span class="season-badge">✨ 시즌</span>' : '')).join('')}</div>
-      <h3 class="fs-6 fw-bold mb-2">✨ 시즌 한정 메뉴 <span class="muted" style="font-size:13px">(${season.endsOn}일차까지 · D-${Math.max(0, season.endsOn - state.day)})</span></h3>
+      <div class="paper mb-4">${allSides().map(m => rowOf(m, seasonIds().has(m.id) ? ' <span class="season-badge">시즌</span>' : '')).join('')}</div>
+      <h3 class="fs-6 fw-bold mb-2">시즌 한정 메뉴 <span class="muted" style="font-size:13px">(${season.endsOn}일차까지 · D-${Math.max(0, season.endsOn - state.day)})</span></h3>
       <div class="paper">
-        ${season.items.map(m => `<div class="row-item"><span style="font-size:22px" aria-hidden="true">${m.kind === 'burger' ? '🍔' : (m.icon || '🍽️')}</span><div class="grow"><b>${m.name} <span class="season-badge">✨ 시즌 한정</span></b><small>${m.desc || ''}</small></div><b class="num">${won(state.prices[m.id] || m.price)}</b></div>`).join('')}
+        ${season.items.map(m => `<div class="row-item"><span style="font-size:22px" aria-hidden="true">${m.kind === 'burger' ? '🍔' : (m.icon || '🍽️')}</span><div class="grow"><b>${m.name} <span class="season-badge">시즌 한정</span></b><small>${m.desc || ''}</small></div><b class="num">${won(state.prices[m.id] || m.price)}</b></div>`).join('')}
         <div class="row-item muted" style="font-size:13px">본사가 3일마다 새 시즌 메뉴로 교체해요. 지금은 ${season.items.length}종이 팔리고 있어요.</div>
       </div>`;
   },
@@ -3957,7 +3950,7 @@ const BOSS = {
     return `<p class="muted" style="font-size:14px">알바가 쌓는 재료, 손님 주문, 하루 장사가 모두 이 재고를 써요. 창고에는 재료를 ${STOCK_MAX}개까지 쌓을 수 있어요.</p>
       <div class="paper p-3 mb-3">
         <div class="d-flex align-items-center justify-content-between gap-2">
-          <div class="grow"><b style="font-size:15px">🤖 자동 발주 ${state.autoOrder ? 'ON' : 'OFF'}</b>
+          <div class="grow"><b style="font-size:15px">자동 발주 ${state.autoOrder ? 'ON' : 'OFF'}</b>
             <small class="d-block muted" style="font-size:12.5px;line-height:1.4">${state.autoOrder ? `재료가 기준치(${AUTO_LOW}개) 아래로 내려가면 마감 때 ${AUTO_TARGET}개까지 자금이 닿는 만큼 알아서 채워요.` : '꺼 두면 부족할 때 알림만 띄워요. 발주는 직접 눌러 주세요.'}</small></div>
           <button class="btn ${state.autoOrder ? 'btn-ketchup' : 'btn-line'} btn-sm px-3" type="button" data-act="autoorder">${state.autoOrder ? '끄기' : '켜기'}</button>
         </div>
@@ -3989,7 +3982,7 @@ const BOSS = {
       <p class="muted mb-2" style="font-size:12.5px;line-height:1.45">점장은 재고·매장 컨디션을, 부점장은 면접·채용을, 매니저 2명은 현장 실무와 알바 교육을 맡아요. 네 명 모두 경험치를 쌓아 레벨이 오르고, 해고되지 않아요.</p>
       <div class="paper mb-2 p-0">${managersOfStore(vs.n).map(m => {
         const r = roleOf(m), lv = entLv(m), roleDesc = r.key === 'head' ? '재고·자동 발주·매장 컨디션 관리' : r.key === 'deputy' ? '면접·알바 채용/교체 관리' : '현장 실무 + 알바 교육';
-        return `<div class="mgmt-row"><span style="font-size:22px" aria-hidden="true">${r.icon}</span><div class="grow"><b>${esc(m.name)} <span class="mgmt-badge">${r.name} Lv.${lv}</span></b><small class="d-block muted">${roleDesc}</small><div class="q-bar" style="margin:4px 0 0"><i style="width:${Math.round((m.xp || 0) / staffXpNeed(lv) * 100)}%"></i></div></div><span class="muted" style="font-size:11.5px">고정</span></div>`;
+        return `<div class="mgmt-row"><span style="font-size:22px" aria-hidden="true">${r.icon}</span><div class="grow"><b>${esc(m.name)} <span class="mgmt-badge">${r.name} Lv.${lv}</span></b><small class="d-block muted">${roleDesc}</small><div class="q-bar" style="margin:4px 0 0"><i style="width:${Math.round((m.xp || 0) / staffXpNeed(lv) * 100)}%"></i></div></div><span class="muted" style="font-size:12px">고정</span></div>`;
       }).join('')}</div>
       <div class="paper p-3 mb-3 d-flex align-items-center gap-2">
         <div class="grow"><b style="font-size:13.5px">🧑‍💼 부점장 자동 인사</b><small class="d-block muted" style="line-height:1.4">${state.hrAuto === false ? '꺼짐 — 사장이 직접 뽑고 잘라요' : '켜짐 — 사장이 손대지 않아도 부점장이 ★1~2를 정리하고 좋은 알바를 채용해요'}</small></div>
@@ -4002,7 +3995,7 @@ const BOSS = {
           : `카운터·DT 응대 · 번호판 서빙 · 평판 +${ts.rep.toFixed(1)}/일`;
         return `<h3 class="fs-6 fw-bold mb-1 d-flex align-items-center gap-2"><span class="team-dot" style="background:${t.color}"></span>${t.icon} ${t.name} ${members.length}명</h3>
           <p class="muted mb-2" style="font-size:12.5px">${effect}</p>
-          <div class="paper mb-3">${members.length ? members.map(row).join('') : `<div class="row-item muted">아직 ${t.name}이 없어요. AI 지원 인력과 관리진이 대신 돕고 있어요.</div>`}</div>`;
+          <div class="paper mb-3">${members.length ? members.map(row).join('') : `<div class="row-item muted">아직 ${t.name}이 없어요. 지원 인력과 관리진이 대신 돕고 있어요.</div>`}</div>`;
       }).join('')}
       <div class="d-flex align-items-center justify-content-between mb-2">
         <h3 class="fs-6 fw-bold mb-0">오늘의 지원자 <span class="muted" style="font-size:13px">(${state.candidates.length}명)</span></h3>
@@ -4154,10 +4147,14 @@ function shopCtx(canvas) {
   /* 세계(360x420)를 잘리지 않게 contain으로 맞춘다. 하단 조작 패드 자리는 비워 둔다 */
   const padReserve = canvas.dataset.pad ? Math.min(58, cssH * 0.17) : 0;
   const availH = Math.max(120, cssH - padReserve);
-  const k = Math.min(cssW / SHOP_W, availH / SHOP_H);
-  const ox = (cssW - SHOP_W * k) / 2;
+  const two = canvas.dataset.pad && cssW / availH > 1.55;
+  const wW = two ? SHOP_W * 2 + 10 : SHOP_W;
+  const k = Math.min(cssW / wW, availH / SHOP_H);
+  const ox = (cssW - wW * k) / 2;
   const oy = canvas.dataset.pad ? Math.max(0, (availH - SHOP_H * k) / 2) : (availH - SHOP_H * k) / 2;
   g.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
+  canvas._v = { k, ox, oy, two };
+  const fsw = canvas.parentElement && canvas.parentElement.querySelector('.floor-switch'); if (fsw) fsw.hidden = !!two;
   g.textBaseline = 'middle';
   g.clearRect(-ox / k, -oy / k, cssW / k, cssH / k);
   g.fillStyle = '#0D1116'; g.fillRect(-ox / k, -oy / k, cssW / k, cssH / k);
@@ -4450,18 +4447,24 @@ function robotVac(g, x, y, t) {
   g.fillStyle = '#39424D'; g.beginPath(); g.ellipse(x, y - 1, 7.4, 3.6, 0, 0, 7); g.fill();
   g.fillStyle = Math.sin(t * 5) > 0 ? '#8FE3B0' : '#4E9E72'; g.fillRect(x - 1, y - 2.6, 2, 1.4);
 }
+function paintBrick(g, d) {
+  if (d.t !== 'brick') return;
+  g.strokeStyle = 'rgba(255,236,220,.4)'; g.lineWidth = 1;
+  for (let y = 0, i = 0; y < 90; y += 9, i++) { g.beginPath(); g.moveTo(0, y); g.lineTo(SHOP_W, y); g.stroke(); for (let x = i % 2 ? 11 : 0; x < SHOP_W; x += 22) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 9); g.stroke(); } }
+}
 function paintFloor1(g, t, isDT) {
   /* 벽 */
   g.fillStyle = '#F6EEDD'; g.fillRect(0, 0, SHOP_W, SHOP_H);
-  g.fillStyle = '#F1E3C9'; g.fillRect(0, 0, SHOP_W, 96);
+  const dw = deco('wall'), df = deco('floor'), dn = deco('neon');
+  g.fillStyle = dw.c[0]; g.fillRect(0, 0, SHOP_W, 96); paintBrick(g, dw);
   g.strokeStyle = 'rgba(190,160,120,.35)'; g.lineWidth = 1;
   for (let x = 0; x < SHOP_W; x += 20) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 96); g.stroke(); }
-  g.fillStyle = '#E2CFAC'; g.fillRect(0, 90, SHOP_W, 8);
+  g.fillStyle = dw.c[1]; g.fillRect(0, 90, SHOP_W, 8);
   /* 바닥 타일 */
   const T = 30;
   for (let y = 98; y < SHOP_H; y += T) {
     for (let x = 0; x < SHOP_W; x += T) {
-      g.fillStyle = ((x / T + (y - 98) / T) % 2 < 1) ? '#F8F3E7' : '#EDE4D1';
+      g.fillStyle = ((x / T + (y - 98) / T) % 2 < 1) ? df.c[0] : df.c[1];
       g.fillRect(x, y, T, T);
     }
   }
@@ -4491,16 +4494,16 @@ function paintFloor1(g, t, isDT) {
   g.fillStyle = '#221C18'; rr(g, 108, 12, 148, 66, 5); g.fill();
   g.strokeStyle = '#F5B82E'; g.lineWidth = 1.6; rr(g, 108, 12, 148, 66, 5); g.stroke();
   g.font = 'bold 11px "Black Han Sans","Pretendard",sans-serif'; g.textAlign = 'center'; g.fillStyle = '#FFF2CC';
-  g.fillText('오늘도 버거집', 182, 26);
+  g.fillText(shopName(), 182, 26, 140);
   g.font = 'bold 6.5px "Pretendard",sans-serif'; g.fillStyle = '#FFD469';
-  g.fillText('🍔 BURGER   🍟 FRIES   🥤 DRINK', 182, 40);
+  g.fillText('BURGER   FRIES   DRINK', 182, 40);
   g.fillStyle = '#E9E3D4'; g.fillRect(116, 48, 132, 1.4);
   g.fillStyle = '#C9D3DE'; g.font = 'bold 6px "Pretendard",sans-serif';
   g.fillText('세트 9,800원 · 라지 +800원 · 시즌 한정 준비', 182, 58);
   g.fillStyle = '#8FE3B0'; g.fillText('24시간 영업 · 지금 OPEN', 182, 69);
   /* 네온 */
   g.save(); g.font = 'bold 15px "Black Han Sans","Pretendard",sans-serif'; g.textAlign = 'center';
-  g.shadowColor = '#FF5FA2'; g.shadowBlur = 9 + Math.sin(t * 2) * 3; g.fillStyle = '#FFD3E6';
+  g.shadowColor = dn.c[0]; g.shadowBlur = 9 + Math.sin(t * 2) * 3; g.fillStyle = dn.c[1];
   g.fillText('BURGER', 300, 30);
   g.shadowColor = '#6FE3FF'; g.shadowBlur = 7; g.font = 'bold 8px "Pretendard",sans-serif'; g.fillStyle = '#CFF6FF';
   g.fillText('1F  COUNTER', 300, 46); g.restore();
@@ -4633,10 +4636,11 @@ function paintFloor1(g, t, isDT) {
 function paintFloor2(g, t) {
   /* 벽 */
   g.fillStyle = '#F7EFE0'; g.fillRect(0, 0, SHOP_W, SHOP_H);
-  g.fillStyle = '#EFE0C6'; g.fillRect(0, 0, SHOP_W, 96);
+  const dw = deco('wall'), dn = deco('neon');
+  g.fillStyle = dw.c[0]; g.fillRect(0, 0, SHOP_W, 96); paintBrick(g, dw);
   g.strokeStyle = 'rgba(198,170,132,.4)'; g.lineWidth = 1;
   for (let x = 0; x < SHOP_W; x += 24) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 96); g.stroke(); }
-  g.fillStyle = '#E4D0AC'; g.fillRect(0, 90, SHOP_W, 8);
+  g.fillStyle = dw.c[1]; g.fillRect(0, 90, SHOP_W, 8);
   /* 우드 플랭크 바닥 */
   g.fillStyle = '#E9D3AE'; g.fillRect(0, 98, SHOP_W, SHOP_H - 98);
   for (let y = 98; y < SHOP_H; y += 24) {
@@ -4660,7 +4664,7 @@ function paintFloor2(g, t) {
   });
   /* 큰 네온 */
   g.save(); g.font = 'bold 17px "Black Han Sans","Pretendard",sans-serif'; g.textAlign = 'center';
-  g.shadowColor = '#FF5FA2'; g.shadowBlur = 12 + Math.sin(t * 2) * 4; g.fillStyle = '#FFD3E6';
+  g.shadowColor = dn.c[0]; g.shadowBlur = 12 + Math.sin(t * 2) * 4; g.fillStyle = dn.c[1];
   g.fillText('BURGER  DINING', 180, 30);
   g.shadowColor = '#6FE3FF'; g.shadowBlur = 8; g.font = 'bold 8px "Pretendard",sans-serif'; g.fillStyle = '#CFF6FF';
   g.fillText('2F  HALL', 180, 46); g.restore();
@@ -4864,7 +4868,7 @@ function makeShopScene(canvas, res, opts) {
     const st = TEAM_STYLE[r.team] || TEAM_STYLE.burger;
     const base = {
       sid: s.id, icon: r.icon, role: r.key, team: r.team, x: 120, y: FLOOR_Y(1), floor: 1, walk: false, phase: Math.random() * 6,
-      skin: SKINS[i % SKINS.length], hair: HAIRS[i % HAIRS.length], shirt: st.shirt, apron: st.apron,
+      skin: SKINS[i % SKINS.length], hair: HAIRS[i % HAIRS.length], shirt: deco('wear').p ? deco('wear').c[0] : st.shirt, apron: deco('wear').p ? deco('wear').c[1] : st.apron,
       hat: st.hat, cap: st.cap, seed: i * 1.7, state: 'idle', timer: Math.random() * 2, cook: 0, carry: null, smoke: 0,
       lv: s.lv || 1, spdMul: (1 + 0.05 * ((s.lv || 1) - 1)) * (r.team === 'burger' ? 1 + fPrep * 0.08 : r.team === 'stock' ? 1 : r.key === 'clean' ? 1 + fClean * 0.14 : 1 + fServe * 0.14)
     };
@@ -5047,7 +5051,7 @@ function makeShopScene(canvas, res, opts) {
     }
   }
 
-  /* ---- 혼잡도 감지 → AI 지원 인력 자동 투입 ---- */
+  /* ---- 혼잡도 감지 → 지원 인력 자동 투입 ---- */
   const helpers = [];
   let calmT = 0, helpT = 0;
   function addHelper() {
@@ -5055,17 +5059,17 @@ function makeShopScene(canvas, res, opts) {
     const st = TEAM_STYLE[roleOf({ role: r }).team] || TEAM_STYLE.burger;
     const h = {
       icon: '\u{1F916}', role: r, team: roleOf({ role: r }).team, helper: true, x: 176, y: FLOOR_Y(1), floor: 1, walk: false,
-      phase: Math.random() * 6, skin: '#DCE6F5', hair: '#7C8AA5', shirt: st.shirt, apron: st.apron,
+      phase: Math.random() * 6, skin: '#DCE6F5', hair: '#7C8AA5', shirt: deco('wear').p ? deco('wear').c[0] : st.shirt, apron: deco('wear').p ? deco('wear').c[1] : st.apron,
       hat: st.hat, cap: st.cap, seed: Math.random() * 3, state: 'idle', timer: 0, cook: 0, carry: null, smoke: 0
     };
     if (roleOf({ role: r }).team === 'burger') cooks.push(h);
     else if (r === 'clean') cleaners.push(h);
     else servers.push(h);
     helpers.push(h);
-    fx.push({ kind: 'txt', x: h.x, y: FLOOR_Y(1) - 34, txt: 'AI 지원 투입!', t: 0, color: '#DCE6F5' });
+    fx.push({ kind: 'txt', x: h.x, y: FLOOR_Y(1) - 34, txt: '지원 투입!', t: 0, color: '#DCE6F5' });
     fx.push({ kind: 'spark', x: h.x, y: FLOOR_Y(1) - 16, t: 0 });
     Sound.fanfare();
-    if (!liveMode && typeof toast === 'function') toast('\u{1F525} 피크타임! AI 지원 인력 자동 투입');
+    if (!liveMode && typeof toast === 'function') toast('\u{1F525} 피크타임! 지원 인력 자동 투입');
   }
   function removeHelper() {
     const h = helpers.pop();
@@ -5351,15 +5355,16 @@ function makeShopScene(canvas, res, opts) {
       if (!wasDrag) {
         const r = canvas.getBoundingClientRect();
         if (!r.width) return;
-        const px = (e.clientX - r.left) * (SHOP_W / r.width);
-        const py = (e.clientY - r.top) * (SHOP_H / r.height);
+        const v = canvas._v || { k: r.width / SHOP_W, ox: 0, oy: 0 };
+        const wx = (e.clientX - r.left - v.ox) / v.k, py = (e.clientY - r.top - v.oy) / v.k;
+        const vf = v.two ? (wx > SHOP_W + 5 ? 2 : 1) : SHOP.viewFloor, px = v.two && vf === 2 ? wx - SHOP_W - 10 : wx;
         me.auto = false; me.keys = {};
         if (me.syncAuto) me.syncAuto();
         if (opts && opts.onAuto) opts.onAuto(false);
         const stair = px > 312 && py < 330;
-        const near = liveMode ? customers.filter(c => c.mine && c.floor === SHOP.viewFloor).sort((a, b) => Math.hypot(a.x - px, a.y - py) - Math.hypot(b.x - px, b.y - py))[0] : null;
-        if (stair) { me.wantFloor = me.floor === 1 ? 2 : 1; me.target = null; }
-        else me.target = { floor: SHOP.viewFloor, x: near && Math.hypot(near.x - px, near.y - 10 - py) < 40 ? near.x : Math.max(18, Math.min(SHOP_W - 26, px)), work: true };
+        const near = liveMode ? customers.filter(c => c.mine && c.floor === vf).sort((a, b) => Math.hypot(a.x - px, a.y - py) - Math.hypot(b.x - px, b.y - py))[0] : null;
+        if (stair) { me.wantFloor = v.two ? (vf === 1 ? 2 : 1) : me.floor === 1 ? 2 : 1; me.target = null; }
+        else me.target = { floor: vf, x: near && Math.hypot(near.x - px, near.y - 10 - py) < 40 ? near.x : Math.max(18, Math.min(SHOP_W - 26, px)), work: true };
         me.nextTxt = '';
         Sound.ui();
       }
@@ -5741,6 +5746,17 @@ function makeShopScene(canvas, res, opts) {
   }
 
   function draw(t) {
+    const v = canvas._v;
+    if (!v || !v.two) { drawFloor(t, true); return; }
+    const keep = SHOP.viewFloor;
+    [1, 2].forEach(f => {
+      SHOP.viewFloor = f;
+      g.save(); g.translate(f === 2 ? SHOP_W + 10 : 0, 0); g.beginPath(); g.rect(0, 0, SHOP_W, SHOP_H); g.clip();
+      drawFloor(t, f === keep); g.restore();
+    });
+    SHOP.viewFloor = keep;
+  }
+  function drawFloor(t, mine) {
     g.clearRect(0, 0, SHOP_W, SHOP_H);
     SHOP.hour = hourAt(time);
     tables.forEach(tb => { tb.busy = false; });
@@ -5785,7 +5801,7 @@ function makeShopScene(canvas, res, opts) {
         g.beginPath(); g.ellipse(p.x, p.y, 8, 3, 0, 0, 7); g.stroke();
         g.fillStyle = '#2F6FD0'; rr(g, p.x - 7, p.y - 27, 15, 7, 2); g.fill();
         g.fillStyle = '#EAF4FF'; g.font = 'bold 5px "Pretendard",sans-serif'; g.textAlign = 'center';
-        g.fillText('AI 지원', p.x, p.y - 23);
+        g.fillText('지원', p.x, p.y - 23);
         g.restore();
       }
       if (p.mgmt) {
@@ -5826,7 +5842,7 @@ function makeShopScene(canvas, res, opts) {
       }
     });
     /* 이펙트 */
-    fx.forEach(f => {
+    (mine ? fx : []).forEach(f => {
       const a = Math.max(0, 1 - f.t / 1.5);
       if (f.kind === 'money') {
         g.globalAlpha = a; g.fillStyle = '#2E7D32'; g.font = 'bold 9px "Pretendard",sans-serif'; g.textAlign = 'center';
@@ -5849,7 +5865,7 @@ function makeShopScene(canvas, res, opts) {
     });
     /* 들고 있는 쟁반의 주인이 다른 층에 있으면 계단을 가리킨다 */
     const tt = trayTarget();
-    if (tt && tt.floor !== SHOP.viewFloor) {
+    if (tt && tt.floor !== SHOP.viewFloor && mine) {
       const by = 104 - Math.abs(Math.sin(t * 5)) * 5;
       paintBubble(g, 334, by, tt.floor === 2 ? '2층 손님 ↑' : '1층 손님 ↓', '#FFD469');
     }
@@ -6062,7 +6078,7 @@ function ensureLiveWrap() {
       <button class="dock-btn" type="button" data-act="panel" data-k="fac"><span>🛠️</span>설비</button>
       <button class="dock-btn" type="button" data-act="panel" data-k="stock"><span>📦</span>재고</button>
       <button class="dock-btn" type="button" data-act="panel" data-k="staff"><span>👥</span>직원</button>
-      <button class="dock-btn" type="button" data-act="panel" data-k="more"><span>⋯</span>더보기</button>
+      <button class="dock-btn" type="button" data-act="panel" data-k="more"><span>📋</span>사장실</button>
     </div>
     <div class="game-sheet" id="bossSheet" hidden>
       <div class="gs-card"><div class="gs-head"><b id="bossSheetTitle"></b><button class="gs-close" type="button" aria-label="닫기">✕</button></div><div class="gs-body" id="bossSheetBody"></div></div>
@@ -6094,7 +6110,7 @@ function paintStoreSwitch() {
   if (btn) btn.innerHTML = `🏪 ${st.n}호점 ${esc(st.name)}<small>${storeTypeOf(st) === 'dt' ? 'DT' : '홀'}·${storeOwnOf(st) === 'franchise' ? '가맹' : '직영'}</small>`;
   const mg = liveWrap.querySelector('#storeMgmt');
   if (mg) {
-    mg.innerHTML = managersOfStore(st.n).map(m => `<span>${roleOf(m).icon} ${roleOf(m).name} ${esc(m.name)} <b style="font-size:9.5px;opacity:.8">Lv.${m.lv || 1}</b></span>`).join('')
+    mg.innerHTML = managersOfStore(st.n).map(m => `<span>${roleOf(m).icon} ${roleOf(m).name} ${esc(m.name)} <b style="font-size:11px;opacity:.8">Lv.${m.lv || 1}</b></span>`).join('')
       + `<span>🙋 직원 ${staffOfStore(st.n).length}명</span>`;
   }
   const nm = liveWrap.querySelector('#lStore');
@@ -6274,7 +6290,7 @@ function closeDay() {
   if (msg.length) toast(msg.join(' · '));
   if (rescue) Sound.loan(); else Sound.cash();
   noteLive(`🌅 ${state.day}일차 시작 — 어제 손님 ${servedDay}명 · 놓침 ${lostDay}명 · 순이익 ${won(profit)}`);
-  if (autoSpent) noteLive(`🤖 자동 발주 ${won(autoSpent)}`);
+  if (autoSpent) noteLive(`자동 발주 ${won(autoSpent)}`);
   if (current === 'boss') { const y = $('#main').scrollTop; RENDER.boss(); $('#main').scrollTop = y; }
   showDayCard({ day: finishedDay, profit, revenue, served: servedDay, lost: lostDay, ...goalResult });
 }
@@ -6291,7 +6307,7 @@ function resetLiveDay() {
   paintLive();
 }
 
-/* --- 부점장 AI 인사: AUTO ON일 때만 직원을 정리하고 뽑는다 --- */
+/* --- 부점장 인사: AUTO ON일 때만 직원을 정리하고 뽑는다 --- */
 function deputyHR() {
   if (!live || state.hrAuto === false || current !== 'boss') return;
   if (document.hidden) return;
@@ -6315,8 +6331,8 @@ function deputyHRStore(st) {
       state.staff = state.staff.filter(x => x.id !== low.id);
       state.staff.push({ ...ace, store: st.n, id: 's' + Date.now() + Math.floor(Math.random() * 99), lv: 1, xp: 0 });
       bump('boss_hire', 1);
-      toast(`👔 ${st.name} 부점장 AI: ★${starsOf(low)} ${low.name} 정리 → ★${starsOf(ace)} ${ace.name} 채용!`);
-      noteLive(`👔 ${st.n}호점 부점장 AI 교체 — ${low.name} → ${ace.name}(★${starsOf(ace)})`);
+      toast(`👔 ${st.name} 부점장: ★${starsOf(low)} ${low.name} 정리 → ★${starsOf(ace)} ${ace.name} 채용!`);
+      noteLive(`👔 ${st.n}호점 부점장 교체 — ${low.name} → ${ace.name}(★${starsOf(ace)})`);
       Sound.fanfare(); save();
       if (current === 'boss') { const y = $('#main').scrollTop; RENDER.boss(); $('#main').scrollTop = y; }
       return true;
@@ -6328,8 +6344,8 @@ function deputyHRStore(st) {
       state.candidates = state.candidates.filter(c => c.id !== good.id);
       state.staff.push({ ...good, store: st.n, id: 's' + Date.now() + Math.floor(Math.random() * 99), lv: 1, xp: 0 });
       bump('boss_hire', 1);
-      toast(`👔 ${st.name} 부점장 AI: ★${starsOf(good)} ${good.name} 채용 (${list.length + 1}/${cap})`);
-      noteLive(`👔 ${st.n}호점 부점장 AI 채용 — ${good.name}(★${starsOf(good)})`);
+      toast(`👔 ${st.name} 부점장: ★${starsOf(good)} ${good.name} 채용 (${list.length + 1}/${cap})`);
+      noteLive(`👔 ${st.n}호점 부점장 채용 — ${good.name}(★${starsOf(good)})`);
       Sound.pop(); save();
       if (current === 'boss') { const y = $('#main').scrollTop; RENDER.boss(); $('#main').scrollTop = y; }
       return true;
@@ -6837,11 +6853,11 @@ function renderQuestSheet() {
         const cls = n === todayIdx ? ' today' : (n <= doneDays ? ' done' : '');
         return `<div class="att-cell${cls}"><small>${n}일</small><b>${won(r.wallet)}</b><small>현금 ${won(r.cash)}</small></div>`;
       }).join('')}</div>
-      <p class="muted mb-0" style="font-size:11.5px;line-height:1.45">보상은 내 지갑과 가게 현금·평판에 함께 들어가요. 7일을 채우면 다음 주기로 다시 시작해요.</p>
+      <p class="muted mb-0" style="font-size:12px;line-height:1.45">보상은 내 지갑과 가게 현금·평판에 함께 들어가요. 7일을 채우면 다음 주기로 다시 시작해요.</p>
     </div>
     <div class="qscope" role="tablist">${['daily', 'weekly', 'monthly'].map(s => `<button type="button" role="tab" aria-selected="${s === questScope}" data-act="qscope" data-s="${s}">${QUEST_NAME[s]}</button>`).join('')}</div>
     ${questListHTML(questScope)}
-    <p class="muted mb-0" style="font-size:11.5px;line-height:1.45">일일은 하루(게임 1일), 주간은 7일, 월간은 30일마다 새로 시작해요. 보상은 한 번만 받을 수 있어요.</p>`;
+    <p class="muted mb-0" style="font-size:12px;line-height:1.45">일일은 하루(게임 1일), 주간은 7일, 월간은 30일마다 새로 시작해요. 보상은 한 번만 받을 수 있어요.</p>`;
 }
 function openQuestSheet() { syncQuests(); renderQuestSheet(); sheet.show(); Sound.ui(); }
 $('#questBtn').addEventListener('click', openQuestSheet);
@@ -6897,7 +6913,7 @@ bossEl.addEventListener('click', e => {
   else if (a === 'autoorder') {
     state.autoOrder = !state.autoOrder;
     Sound.ui();
-    toast(state.autoOrder ? '🤖 자동 발주를 켰어요' : '자동 발주를 껐어요');
+    toast(state.autoOrder ? '자동 발주를 켰어요' : '자동 발주를 껐어요');
     if (state.autoOrder) autoRestock();
   }
   else if (a === 'hrauto') {
@@ -6997,20 +7013,8 @@ bossEl.addEventListener('click', e => {
   save(); RENDER.boss();
 });
 
-window.addEventListener('hashchange', route);
-route();
-/* 첫 실행: 권역과 1호점을 미리 채워 둔 채로 한 번에 시작할 수 있게 안내 */
-if (firstRun) setTimeout(() => { try { openRegionSheet(true); } catch (err) {} }, 500);
-
-/* ---------- PWA ---------- */
-/* SW는 https(깃허브 페이지스)와 로컬 미리보기(localhost·127.0.0.1)에서만 등록한다 */
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
-  });
-}
-})();
 </script>
+<script src="js/plus.js?v=19"></script>
 <!-- TW HUB에서 열었을 때: 허브로 돌아가는 닫기 버튼 (?from=tw-hub) -->
 <style>.twhub-back{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));z-index:2147483647;width:44px;height:44px;display:grid;place-items:center;padding:0;margin:0;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(15,17,21,.74);color:#fff;font:700 17px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.35)}.twhub-back:focus-visible{outline:3px solid #ff6a2c;outline-offset:3px}.twhub-back:active{transform:scale(.94)}</style>
 <script>/* TW HUB ?from=tw-hub → 닫기 (허브 안이면 부모에게 닫기 요청, 새 창이면 허브로 이동) */ (function(){try{ if(!/[?&]from=tw-hub/.test(location.search)) return; if(window.self!==window.top) return; /* 허브 뷰어(iframe) 안에서는 허브 상단 바의 X만 남긴다 */ var b=document.createElement('button'); b.type='button'; b.className='twhub-back'; b.textContent='✕'; b.setAttribute('aria-label','닫기'); b.title='TW HUB로 돌아가기'; b.onclick=function(){ try{ if(window.parent&&window.parent!==window){ window.parent.postMessage({type:'twhub-close'},'*'); return; } }catch(e){} location.href='https://tarrypotter.github.io/tw-hub/'; }; document.body.appendChild(b); }catch(e){}})();</script>

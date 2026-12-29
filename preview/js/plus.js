@@ -157,7 +157,7 @@ serve = function () {
   const o = activeOrder(), n = shift ? shift.perfect : 0, s = shift ? shift.served : 0;
   serve0();
   if (o && shift && shift.served > s) {
-    if (shift.perfect > n) { if (o.who.reg) regHit(o.who.reg, 1); taste(o.menu, 'made'); }
+    if (shift.perfect > n) { if (o.who.reg && (!shift.auto || Math.random() < .3)) regHit(o.who.reg, 1); taste(o.menu, 'made'); }
     checkAch();
   }
 };
@@ -175,7 +175,7 @@ function labTaste(mid) {
   const n = k => mid.filter(x => x === k).length, has = k => mid.includes(k), good = [], bad = [];
   const meat = mid.filter(x => ['patty', 'chicken_patty', 'shrimp_patty', 'bulgogi'].includes(x)).length;
   const veg = ['lettuce', 'tomato', 'onion', 'pickle', 'mushroom', 'coleslaw'].filter(has), sauce = n('sauce') + n('spicy');
-  let v = 34;
+  let v = 28;
   if (meat === 1) v += 14; else if (meat === 2) { v += 17; good.push('고기가 든든해요'); } else if (meat === 3) v += 10; else if (meat > 3) { v -= 6; bad.push('고기가 너무 많아 입이 안 벌어져요'); }
   else if (veg.length >= 4) { v += 13; good.push('채소만으로도 꽉 찬 맛'); } else { v -= 10; bad.push('가운데가 허전해요'); }
   if (n('cheese') === 1 || n('cheese') === 2) v += 8; else if (n('cheese') > 3) { v -= 7; bad.push('치즈가 다른 맛을 덮어요'); }
@@ -197,6 +197,7 @@ function labTaste(mid) {
   if (has('shrimp_patty') && has('bulgogi')) { v -= 9; bad.unshift('바다 맛과 불고기가 따로 놀아요'); }
   if (has('coleslaw') && has('mushroom')) { v -= 6; bad.unshift('물기가 많아 질척해요'); }
   if (has('sauce') && has('spicy') && has('bulgogi')) { v -= 5; bad.unshift('양념이 너무 세요'); }
+  if (v > 70) v = 70 + (v - 70) * 0.66;
   const score = clamp(Math.round(v), 8, 100);
   return { score, good: good.slice(0, 3), bad: bad.slice(0, 2) };
 }
@@ -483,7 +484,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
 const liveOrder0 = liveOrder;
 liveOrder = function (n) {
   const r = liveOrder0(n);
-  if (!r.leave && Math.random() < 0.022) { const l = regPool(); if (l.length) regHit(pick(l).id, 1, 'boss'); }
+  if (!r.leave && Math.random() < 0.012) { const l = regPool(); if (l.length) regHit(pick(l).id, 1, 'boss'); }
   return r;
 };
 const closeDay0 = closeDay;

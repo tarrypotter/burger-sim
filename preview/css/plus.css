@@ -154,7 +154,7 @@ button.reg:active{background:#FFF2CC}
   .r-end{display:flex;max-width:460px}.r-end>b{font-size:44px}.r-end dl{padding:10px 16px;gap:4px 14px;margin:2px 0}
 }
 /* 넓은 화면: 매장은 왼쪽, 패널은 오른쪽에 붙여 둔다 */
-@media (min-width:900px),(min-width:700px) and (max-height:520px){
+@media (min-width:900px),(min-width:600px) and (max-height:520px){
   .m-boss .game-shell,.m-work .game-shell{--side:clamp(300px,31vw,430px);display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:auto minmax(0,1fr) auto}
   .m-boss .game-hud,.m-work .game-hud{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:stretch;padding:7px 12px}
   .game-hud .hud-row{flex:0 1 auto}.game-hud .hud-stats{flex:1 1 340px}.game-hud .hud-rep{flex:1 1 150px}.game-hud .hud-goals{flex:1 1 330px}
@@ -170,12 +170,21 @@ button.reg:active{background:#FFF2CC}
   .dock-btn{flex-direction:row;gap:7px;font-size:13px}
   .m-boss .toast-lite,.m-work .toast-lite{left:calc((100% - clamp(300px,31vw,430px))/2)}
 }
-@media (min-width:700px) and (max-height:520px){
+@media (min-width:600px) and (max-height:520px){
   .app.m-boss,.app.m-work{--top:calc(44px + env(safe-area-inset-top))}
   .m-boss .game-shell,.m-work .game-shell{--side:min(46vw,390px)}
+  .m-work .game-shell{--side:62vw}
+  .m-work .work-panel[data-mode=cook]{overflow:hidden}.m-work .work-panel .tp-head{margin-bottom:3px}
+  .m-work .work-panel[data-mode=cook] .cook{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:4px 10px}
+  .m-work .cook>*{grid-column:1;min-width:0}.m-work .cook>.ing-grid{grid-column:2;grid-row:1/4;align-content:start;grid-template-columns:repeat(auto-fill,minmax(62px,1fr))}.m-work .cook>.actions{grid-column:2;grid-row:4;align-self:end}
+  .m-work .work-panel .plate-wrap{min-height:0;height:auto}.m-work .cook-q{display:none}
   .m-boss .hud-rep,.m-boss .hud-goals{display:none}.game-hud .hud-stats{flex:1 1 260px}.m-boss .game-hud,.m-work .game-hud{padding:4px 10px;flex-wrap:nowrap}.hud-row .hud-store{max-width:130px}
   .dock-btn{min-height:36px;font-size:12px}.dock-btn span{font-size:15px}.m-work .work-panel .ing{min-height:36px;font-size:12px}.m-work .work-panel[data-mode]{padding:7px 9px}.work-panel .steps{max-height:24px}
-  .ticker{display:none}
+  .ticker,.pad-hint{display:none}.ev-card{bottom:6px;z-index:12}
 }
 @media (min-width:900px) and (min-height:521px){.app.m-work .topbar h1,.app.m-boss .topbar h1{font-size:23px}.hud-pill,.hud-store{font-size:14px;padding:7px 11px}.hud-stats b{font-size:16px}.hud-stats span,.hud-goals em,.hud-rep .rp-lab{font-size:12.5px}.hud-goals b{font-size:14px}.hud-rep{min-width:150px}}
 @media (max-width:360px){.tiles{gap:7px}.tiles button{padding:10px 8px;min-height:86px}.tiles b{font-size:13px}.mode-tab small{display:none}.r-keys b{font-size:13px}.seg button{font-size:13.5px}}
+
+#s-work{padding-bottom:0}
+@media (max-width:639px){.lab-r{display:flex;flex-direction:column}.lab-r.t .lab-sell{order:-1;margin:0 0 14px!important}}
+@media (min-width:640px) and (min-height:521px){.rush{max-width:940px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,620px);align-content:center;gap:14px 16px;padding:18px}.r-top{grid-column:1/-1}.r-keys{grid-auto-rows:1fr}.r-keys.n6,.r-keys.n8,.r-keys.n10{grid-template-columns:repeat(2,1fr)}.r-keys b{font-size:17px}.r-list li{font-size:18px}.r-end{display:flex}}

@@ -225,7 +225,7 @@ RENDER.lab = () => {
       <div class="lab-tools"><button class="btn btn-line" type="button" data-p="lab-undo"${d.mid.length ? '' : ' disabled'}>한 장 빼기</button><button class="btn btn-line" type="button" data-p="lab-clear"${d.mid.length ? '' : ' disabled'}>비우기</button><button class="btn btn-mustard" type="button" data-p="lab-taste"${d.mid.length ? '' : ' disabled'}>맛보기</button></div>
       ${t ? `<ul class="lab-say">${t.good.map(x => `<li class="g">${x}</li>`).join('')}${t.bad.map(x => `<li class="b">${x}</li>`).join('')}</ul>` : ''}
     </section>
-    <section class="pcol">
+    <section class="pcol lab-r${t ? ' t' : ''}">
       <div class="lab-grid">${LAB_PARTS.map(k => { const n = d.mid.filter(x => x === k).length; return `<button type="button" class="lab-ing" data-p="lab-add" data-k="${k}">${swatch(k)}<b>${ING[k].name}</b><small class="num">${won(ING[k].cost)}</small>${n ? `<em>${n}</em>` : ''}</button>`; }).join('')}</div>
       ${t ? `<div class="paper p-3 mt-3 lab-sell"><label>이름<input id="labName" type="text" maxlength="14" value="${esc(d.name)}" placeholder="버거 이름"></label><button class="chip" type="button" data-p="lab-idea">다른 이름</button>
         <label class="wide">가격 <b class="num" id="labPriceT">${won(d.price)}</b><input id="labPrice" type="range" min="${Math.ceil(cost * 1.2 / 100) * 100}" max="${Math.round(labFair(d.mid, t.score) * 1.6 / 100) * 100}" step="100" value="${d.price}"></label>
@@ -339,7 +339,7 @@ function drawRush(fx, pts) {
   const el = $('#s-rush'); if (!el || !rush) return;
   const o = rush.o;
   el.innerHTML = `<div class="rush">
-    <div class="r-top"><span class="r-life">${[0, 1, 2].map(i => `<i class="${i < rush.life ? 'on' : ''}">${li('heart')}</i>`).join('')}</span><b class="num r-score">${rush.score.toLocaleString()}</b><span class="r-n num">${rush.n}번째</span></div>
+    <div class="r-top"><span class="r-life">${[0, 1, 2].map(i => `<i class="${i < rush.life ? 'on' : ''}">${li('heart')}</i>`).join('')}</span><b class="num r-score">${rush.score.toLocaleString()}</b><span class="r-n num">${rush.n + 1}번째</span></div>
     <div class="r-card${fx ? ' in' : ''}${o.gold ? ' gold' : ''}">
       <div class="r-who">${whoFace(o.who)}<div><b>${esc(o.who.name)}</b>${o.gold ? '<small>점수 세 배 손님</small>' : ''}</div><em id="rCombo">${rush.combo > 1 ? rush.combo + '연속' : ''}</em></div>
       <div class="r-time"><i id="rBar"></i></div>
@@ -494,7 +494,7 @@ closeDay = function () {
 };
 const resetGame0 = resetGame;
 resetGame = function () { state.lab.list.forEach(x => { delete MENU[x.id]; }); resetGame0(); achSeen = new Set(); away = null; labDraft = { mid: ['patty', 'cheese'], name: '', price: 0, id: '', tasted: null }; save(); };
-const isWide = () => matchMedia('(min-width:900px)').matches || matchMedia('(min-width:700px) and (max-height:520px)').matches;
+const isWide = () => matchMedia('(min-width:900px)').matches || matchMedia('(min-width:600px) and (max-height:520px)').matches;
 function moreHTML() {
   const b = (k, i, t, s, p) => `<button type="button" ${p ? `data-p="${p}" data-k="${k}"` : `data-act="panel" data-k="${k}"`}><span class="mi">${li(i)}</span><span><b>${t}</b><small>${s}</small></span></button>`;
   const left = hqLeft('supply') + hqLeft('labor') + hqLeft('marketing'), rdy = achReady().length;
